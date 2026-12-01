@@ -213,11 +213,12 @@ python -m unittest discover -s tests -p "test_*.py" -v
 
 ```text
 android-master/
+├── LICENSE                            # Apache License 2.0 (repository license)
+├── APACHE-2.0-LICENSE.txt             # Apache License 2.0 (exact upstream bytes)
 ├── plugin.json                        # Antigravity plugin manifest (v1.7.0)
 ├── README.md                          # Documentation, installation & usage guide
 ├── NOTICE.md                          # Attribution & raw SHA-256 verification ledger
 ├── UPSTREAM-SOURCES.md                # Pinned upstream Git SHAs & research records
-├── APACHE-2.0-LICENSE.txt             # Apache License 2.0 (exact upstream bytes)
 ├── assets/
 │   └── logo.svg                       # Plugin icon
 ├── rules/
@@ -257,6 +258,8 @@ The **simplicity guard** applies to product features and visual complexity just 
 
 ## License & Provenance
 
-- **License:** Apache License, Version 2.0 — see [APACHE-2.0-LICENSE.txt](APACHE-2.0-LICENSE.txt).
+- **License:** Apache License, Version 2.0 — see [LICENSE](LICENSE) and [APACHE-2.0-LICENSE.txt](APACHE-2.0-LICENSE.txt).
+- **Copyright:** Copyright 2026 Prem raj (`Prem736raj`) for original plugin code and documentation; bundled upstream files retain their original Apache-2.0 licensing.
 - **Attributions & SHA-256 checksums:** See [NOTICE.md](NOTICE.md).
 - **Upstream Git commit pins & primary official docs:** See [UPSTREAM-SOURCES.md](UPSTREAM-SOURCES.md).
+- **Trademarks:** Android and Jetpack Compose are trademarks of Google LLC. This is an independent community plugin and is not affiliated with, sponsored by, or endorsed by Google LLC.

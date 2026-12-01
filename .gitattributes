@@ -1,4 +1,5 @@
 * text=auto
+LICENSE -text
 APACHE-2.0-LICENSE.txt -text
 skills/android-master/scripts/analyze.py text eol=lf
 skills/android-master/scripts/convert_pb_to_json.py text eol=lf
