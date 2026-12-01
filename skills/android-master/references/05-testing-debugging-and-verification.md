@@ -1,0 +1,110 @@
+# Testing, Debugging & Verification Playbook
+
+> Consult `https://github.com/android/nowinandroid` for working Hilt, screenshot, and baseline-profile test setups.
+
+---
+
+## 1. Vertical-Slice TDD, Fakes & Compose v2 Test Seams
+
+### Vertical Slicing & Honest Tests
+- **Vertical Slices, Never Horizontal**: Avoid writing giant test suites against imagined APIs upfront. Loop **one tracer bullet at a time**: identify the public seam → write one failing test (Red) → minimal implementation (Green) → targeted checks → next slice. Keep cleanup separate from red→green.
+- **Name the Break & Avoid Test Anti-Patterns**: State the production bug each assertion catches. Avoid mirror assertions (recomputing expected values with prod logic), change-detector tests pinning internal constants, or verifying mocks instead of behavior.
+- Scale TDD to behavioral risk. A reversible spacing/copy edit needs rendering or existing targeted checks, not a new test that merely pins its new constant; state transitions, persistence, authorization and regressions warrant behavior tests.
+
+### 4-Tier Dependency Matrix & Fakes Over Mocks
+1. **In-process** (domain logic, reducers): test directly through module interface.
+2. **Local-substitutable** (Room, SQLDelight, Ktor): keep seam internal; test via `Room.inMemoryDatabaseBuilder`, `JdbcSqliteDriver.IN_MEMORY`, or Ktor `MockEngine`.
+3. **Remote but owned** (your backend): define a Port interface; test with an in-memory Fake (`MutableStateFlow` + error/latency toggles).
+4. **True external** (Play Billing, analytics, OS sheets): inject a narrow Port; mock or use a typed boundary Fake.
+- When deepening shallow modules, delete obsolete shallow unit tests once the deepened seam is covered.
+
+### Kotlin, Coroutines & Compose UI Seams (`Compose 1.11+` v2 APIs)
+- **Coroutines & Flow**: Use `runTest` + `StandardTestDispatcher` / `UnconfinedTestDispatcher` (never `Thread.sleep` or `runBlocking` in coroutine tests) and **Turbine** (`flow.test { ... }`).
+- **Compose v2 Testing (`Compose 1.11+`)**: Dependency upgrades do **not** migrate v1 imports automatically—import the v2 packages explicitly (`StandardTestDispatcher` scheduling instead of eager v1 `UnconfinedTestDispatcher`):
+  ```kotlin
+  import androidx.compose.ui.test.junit4.v2.createComposeRule
+  import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+  import androidx.compose.ui.test.v2.runComposeUiTest
+  import androidx.compose.ui.test.v2.runAndroidComposeUiTest
+  ```
+  Remember `waitForIdle()` drains Compose's frame/test clock, not necessarily external independent test schedulers—advance virtual time explicitly (`advanceUntilIdle()` / `mainClock.advanceTimeBy(...)`).
+- **Stateless UI & Interactions**: Test stateless `*Content(state, onAction)` with `ui-test-manifest` in `debugImplementation`; query by text/semantics before `testTag`. Inject explicit `MutableInteractionSource` to emit `HoverInteraction`/`PressInteraction`/`FocusInteraction`/`DragInteraction` (`runBlocking` is allowed strictly here on the test thread for interaction emission). Use `performKeyInput` for focus/keyboard, `StateRestorationTester` for save/restore, and `DeviceConfigurationOverride` (`ForcedSize`, `FontScale`, `DarkMode`, `LayoutDirection`) for responsive/a11y checks.
+- **Process Death, Permissions & Release Smoke**: Include real device/instrumented checks for process-death state restoration (`am kill` / `SavedStateHandle`), runtime permission denial/revocation flows, and **minified release APK smoke tests** (verifying R8/serialization).
+- **Hilt**: Prefer `@TestInstallIn` over `@UninstallModules` (`HiltAndroidRule` at `order = 0`).
+- **Failure Capture & Screenshots**:
+  - *Failure Capture (`Compose UI 1.13+`)*: Resolve `TestFailurePolicy` and its owning test-config API against the exact resolved Compose UI testing artifact signature rather than assuming preview-release constructors.
+  - *Screenshot Tests*: For native AGP screenshot test suites (AGP `>= 9.5.0-alpha03`, Gradle `9.6.0+`), enable `android.experimental.enableScreenshotTest=true` + `android.experimental.testSuiteSupport=true` in `gradle.properties` (where required by your AGP build), and define a named `screenshotTests` suite targeting the actual build variant(s) (`@PreviewTest` in `src/<suite>/kotlin/...`):
+    ```kotlin
+    android {
+        testOptions {
+            screenshotTests.create("screenshotTest") {
+                engineVersion = "0.0.1-alpha16"
+                targetVariants.add("debug")
+                dependencies {
+                    implementation(libs.androidx.compose.ui.tooling)
+                    implementation("com.android.tools.screenshot:screenshot-validation-api:0.0.1-alpha16")
+                }
+            }
+        }
+    }
+    ```
+    Discover the generated test-suite Gradle task names cleanly; preserve `com.android.compose.screenshot` (`screenshotTestImplementation` / `validateDebugScreenshotTest`) only on un-migrated projects using the deprecated standalone plugin (never enable both). This DSL is experimental: verify the [current guide](https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites) against the resolved AGP. Keep an existing compatible screenshot harness rather than upgrading the build solely for this example.
+
+### Accessibility and Visual Evidence
+- On API **34+** instrumented tests, use compatible `ui-test-junit4-accessibility` or `ui-test-accessibility`, resolve `enableAccessibilityChecks()` against the actual v1/v2 test receiver, and trigger a UI action or `tryPerformAccessibilityChecks()`. These checks are **not supported on Robolectric**. Verify labels, contrast, touch targets and traversal, then test real TalkBack/keyboard interactions; automated checks do not prove the whole experience accessible. [Official guide](https://developer.android.com/develop/ui/compose/accessibility/testing).
+- Screenshot fixtures should represent real content and affected loading/empty/error states. Select light/dark, narrow/expanded, font scale and locale cases based on the change ([01 visual matrix](./01-compose-design-and-polish.md#0-design-intent---working-screen---visual-review)). Pin renderer/device/font configuration for comparisons. Inspect the rendered images and diffs; never bulk-accept changed goldens just to make tests green. Preview/layoutlib images do not prove system-bar/IME animation, GPU effects or hardware behavior.
+- Use `StateRestorationTester` for composable saved state only; it does not emulate the app/platform lifecycle. Test process recreation separately with the task backgrounded and a controlled device procedure (do not equate force-stop with ordinary system process death). [State restoration scope](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/StateRestorationTester).
+
+---
+
+## 2. Pre-Fix Evidence, Debugging & Root-Cause Tracing
+
+- **Strongest Pre-Fix Evidence**: Before patching, gather the strongest practical pre-fix evidence—a failing unit/Compose test, compiler diagnostic, lint/static finding, documented CVE, or deterministic repro loop (seconds, not minutes). Where a runtime repro isn't feasible (device-only OEM quirk, unavailable backend, dependency CVE), state the limitation explicitly rather than fabricating one.
+- **Flaky Bugs & Minimisation**: Amplify timing/concurrency failures (repeat loops, stress, condition-based `waitUntil`), strip inputs down to a minimal regression fixture, rank 3–5 falsifiable hypotheses testing one variable at a time, and trace corrupted values backward to the source rather than patching downstream symptoms.
+- **3-Strike Escalation**: If `>= 3` fixes fail or cause regressions elsewhere, stop speculative patching, re-examine architectural assumptions and gather stronger evidence. Involve the user when a missing product constraint or consequential design choice prevents progress; do not ask for routine re-authorization. Clean up temporary `[DEBUG-...]` probes before finishing.
+
+---
+
+## 3. Proportional Verification Gate
+
+- Select verification checks **proportional to risk and changed behavior** (don't claim a doc change needs a full device suite, and don't claim a single unit test covers an IPC or R8 release change).
+- **Gate**: Identify the proving Gradle/Lint/test commands → run them after your final edit → read full output & exit code → report exact scope, observed results, and any unrun checks (or host toolchain gaps).
+- **Non-Destructive Regression Sensitivity Proof**: When proving a regression test catches the bug, use an isolated git worktree, temporary test fixture, or narrowly scoped reversible edit—**never** `git reset`/`checkout`/`stash` over unrelated user changes.
+
+---
+
+## 4. High-Risk Diff Review & Chesterton's Fence Simplification
+
+- **Lightweight Adversarial Check (High-Risk Diffs Only)**: For security boundaries, concurrency, DB migrations, or tricky invariants, re-read **only the final diff + stated contract** skeptically (ignoring your earlier implementation narrative), checking **Spec Compliance** separately from **Code Standards** (Fowler smells like *Middle Man*, *Primitive Obsession*, *Shotgun Surgery*).
+- **Chesterton's Fence Simplification**: Before rewriting or deleting working code, inspect callers, error paths, pinning tests, and `git blame` rationale. Scan for (1) existing helpers to reuse, (2) flatter control flow, (3) dead/redundant work, and (4) cleaner clarity—changing **one piece at a time** while keeping behavior and error semantics intact.
+
+---
+
+## 5. Helper Script Contracts
+
+Resolve helpers from the installed skill's `scripts/` directory and pass the target repository root separately. Python **3.10+**; use `py` or `python` on Windows when appropriate. Write generated reports into a fresh temporary directory outside the plugin.
+
+### Bounded Audit Pre-Screen
+
+```bash
+python /absolute/skill/scripts/android_audit.py /target/repo --diff --strict-diff --fail-on-high --fail-unresolved
+python /absolute/skill/scripts/android_audit.py /target/repo --staged --fail-on-high --fail-unresolved
+```
+
+- `--diff [--base <commit>]` selects Git-visible working-tree changes and untracked files; it is not a commit/index check. `--staged` scans exact index blobs. Use a clean checkout and resolved release artifacts for release verification.
+- `--fail-on-high` / `--fail-on-medium` consider `confirmed` findings; `--fail-unresolved` also includes `review` candidates. `INFO` does not trigger thresholds. A token-shaped string is a **review candidate**, not proof of a live secret. Confirmation of syntax (such as `!!`) is not proof of a crash.
+- Exit **0**: configured threshold not reached; inspect `meta.status` and scope. Exit **1**: threshold reached. Exit **2**: input/coverage/parse failure, including selected conflicts, hidden index flags, unreadable files or unsupported Java Unicode preprocessing. Never interpret exit 2 as a clean audit.
+- `--max-file-bytes` bounds each eligible text payload. Binary keystores are metadata-only presence checks; contents are not fetched. `--allow-oversized-skip` can permit partial scans; inspect `PARTIAL_ALLOWED` and skipped counts, and do not call partial coverage complete. An otherwise empty full scan still fails.
+- `--json` emits schema `1.6.0`, coverage metadata, `thresholdReached`, total/confirmed counts and findings. [audit_rules.json](../scripts/audit_rules.json) is the rule catalog. The helper does not resolve Kotlin/Java symbols, variants, merged manifests, dataflow or visual appearance. Delegate authoritative checks to project-compatible Android Lint/security lints, Detekt, Compose lints, Gitleaks and Gradle/runtime verification.
+
+### R8 Reports and Routing Fixtures
+
+- Follow [03's R8 workflow](./03-compose-performance-r8-anr.md). Install `scripts/requirements-r8.txt` into an isolated environment; `r8_report_guard.py` validates the bundled protobuf report schema and score/blast-radius references before invoking the unmodified upstream analyzer. Invalid/no-data reports exit **2**. Scores describe that report, not a universal performance grade; source ownership is heuristic and dependency caches are never editable project inputs.
+- Export local routing cases with `python /absolute/skill/scripts/export_skill_reach.py --output /temporary/queries.jsonl`. Abstention cases become `out_of_scope` with a null oracle; `neighbor_negative` in Skill Reach requires an actual other-skill oracle. Invalid local fixtures exit **2**. The bundled tests validate structure and regressions; they do not prove live skill activation or reference loading. For an empirical evaluation, discover the installed [Skill Reach](https://github.com/google/skill-reach) CLI/version and inspect invocation/file-read traces, including expected and forbidden references. Do not claim live routing was tested when only exporting fixtures.
+
+## Evaluate app-building behavior, not only routing
+
+For skill maintenance, load the on-demand [app evaluation protocol](../../../evals/README.md) and [three case contracts](../../../evals/cases.json): expense screen, IME/accessibility repair, and minified-release R8 failure. `prepare_app_eval.py` creates a fresh external workspace from original fixtures plus a trusted external Gradle wrapper; it neither runs tests nor grades the result.
+
+Keep **compilation**, **behavior**, **inspected visual quality** and **observed reference loading** as separate results. Preserve failing seed evidence, acceptance tests and final diffs; inspect actual read traces for progressive disclosure. Use an explicitly targeted emulator and preserve fresh command output/results: JUnit XML for Gradle-connected tests, raw runner output for direct instrumentation, and JSON plus APK hashes for external CLI smokes. Missing device/render/trace access remains `blocked` or `not_run`, even if the plugin's Python suite passes. These intentionally incomplete fixture sources must never be copied as production guidance. For shipping changes, also preserve [release diagnostics provenance](./03-compose-performance-r8-anr.md#production-diagnostics-and-release-provenance).
+

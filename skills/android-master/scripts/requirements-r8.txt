@@ -1,0 +1,3 @@
+# Compatible runtime dependency range for android/skills R8 protobuf analyzer
+# Prefer installing inside an isolated venv; lock exact hashes in CI if required.
+protobuf>=6.33.4,<7.0.0

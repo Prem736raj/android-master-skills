@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "android-master",
+  "displayName": "Android Master",
+  "version": "1.7.0",
+  "description": "Android app engineering with deliberate Compose/Material 3 UI/UX, adaptive accessibility, Kotlin architecture, security, measured performance, and evidence-backed verification.",
+  "homepage": "https://github.com/Prem736raj/android-master-skills",
+  "repository": "https://github.com/Prem736raj/android-master-skills",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build or polish this Android screen with a clear design direction, complete UI states, adaptive layouts, and inspected screenshots",
+    "Audit this Android codebase using android-security-lints, Detekt, Compose lints, and android_audit.py",
+    "Design and implement this Android feature using vertical-slice TDD and verified Gradle checks"
+  ],
+  "author": {
+    "name": "Local Custom Bundle"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "android",
+    "kotlin",
+    "jetpack-compose",
+    "material-3",
+    "security",
+    "performance",
+    "r8",
+    "kmp"
+  ]
+}

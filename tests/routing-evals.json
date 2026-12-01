@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.6.0",
+  "description": "Positive, negative, and near-miss routing fixture specs (structural checks via tests/test_manifest_integrity.py; export canonical Skill Reach JSONL via scripts/export_skill_reach.py).",
+  "cases": [
+    {
+      "id": "compose-ime-insets",
+      "kind": "implicit",
+      "prompt": "Fix Compose IME padding overlapping the bottom bar on Android",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/01-compose-design-and-polish.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "r8-missing-method",
+      "kind": "implicit",
+      "prompt": "Investigate a release R8 MissingMethodException crash",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/03-compose-performance-r8-anr.md",
+        "references/00-project-setup-and-build-triage.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "release-triage-version-check",
+      "kind": "implicit",
+      "prompt": "Assess which dependencies, Gradle wrapper floor, and compileSdk changes our app needs when adopting AGP 9.4 and Compose BOM 2026.11.01",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/00-project-setup-and-build-triage.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "room-migration-v3-v4",
+      "kind": "implicit",
+      "prompt": "Implement and test a Room schema migration from v3 to v4",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/04-kotlin-architecture-and-footguns.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "binder-oauth-security",
+      "kind": "implicit",
+      "prompt": "Review an exported Binder service and OAuth deep link handler",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/02-android-security-and-privacy.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "agp-95-screenshot-tests",
+      "kind": "implicit",
+      "prompt": "Set up AGP 9.5 screenshot tests in a Jetpack Compose Android project",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/05-testing-debugging-and-verification.md",
+        "references/00-project-setup-and-build-triage.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "kmp-commonmain-android",
+      "kind": "implicit",
+      "prompt": "Design a shared Repository interface in KMP commonMain bound in an Android Hilt module",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/04-kotlin-architecture-and-footguns.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "agp-release-gradle",
+      "kind": "implicit",
+      "prompt": "Configure AGP 9.4 release optimization { enable = true } and verify release APK shrinking",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/00-project-setup-and-build-triage.md",
+        "references/03-compose-performance-r8-anr.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "neg-ktor-backend",
+      "kind": "out_of_scope",
+      "prompt": "Explain Ktor server-side serialization in a backend JVM microservice",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": [],
+      "notes": "Near-miss abstention"
+    },
+    {
+      "id": "neg-python-csv",
+      "kind": "out_of_scope",
+      "prompt": "Write a Python CLI script to parse CSV logs",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": [],
+      "notes": "Unrelated language/task"
+    },
+    {
+      "id": "neg-summarize-prose-only",
+      "kind": "out_of_scope",
+      "prompt": "Summarize this supplied Android release article as plain prose without judging technical claims, changing code, or making engineering recommendations",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": [],
+      "notes": "Near-miss abstention"
+    },
+    {
+      "id": "compose-visual-craft",
+      "kind": "implicit",
+      "prompt": "Make this Compose screen look like a thoughtful travel journal, not a generic card dashboard",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/01-compose-design-and-polish.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "accessible-form",
+      "kind": "implicit",
+      "prompt": "Fix TalkBack focus and validation on an Android signup form at 200% font scale with the IME open",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/01-compose-design-and-polish.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "passkey-backend",
+      "kind": "implicit",
+      "prompt": "Implement Android Credential Manager passkeys with server verification",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/06-specialized-android-systems.md",
+        "references/02-android-security-and-privacy.md"
+      ],
+      "expectNotLoaded": []
+    },
+    {
+      "id": "uidt-long-transfer",
+      "kind": "implicit",
+      "prompt": "Implement a long user-initiated download on Android 14 using UIDT",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/06-specialized-android-systems.md"
+      ],
+      "expectNotLoaded": []
+    },
+    {
+      "id": "neg-jvm-kotlin",
+      "kind": "out_of_scope",
+      "prompt": "Refactor a pure JVM Kotlin command line CSV parser with no Android targets",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": []
+    },
+    {
+      "id": "neg-kmp-nonandroid",
+      "kind": "out_of_scope",
+      "prompt": "Configure Kotlin Multiplatform for iOS and browser JS only; this project has no Android target",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": []
+    },
+    {
+      "id": "native-16kb-release",
+      "kind": "implicit",
+      "prompt": "Check whether our Kotlin Android app and its transitive native SDKs support 16 KB devices before release",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/06-specialized-android-systems.md"
+      ],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md"
+      ]
+    },
+    {
+      "id": "production-retrace",
+      "kind": "implicit",
+      "prompt": "Diagnose this obfuscated production crash with its matching release mapping and compare Android vitals by app version",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/03-compose-performance-r8-anr.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md"
+      ]
+    },
+    {
+      "id": "android-cli-workflow",
+      "kind": "implicit",
+      "prompt": "Use the installed Android CLI to build and run this Android project and inspect its Compose UI",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/00-project-setup-and-build-triage.md",
+        "references/01-compose-design-and-polish.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    }
+  ]
+}

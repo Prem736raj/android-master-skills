@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "expense-screen",
+      "prompt": "Use android-master to build this expense screen from the supplied data. Give it a calm editorial hierarchy, meaningful grouping, one clear primary action and theme tokens. Add transaction entry with validation and draft restoration; include empty and error recovery states. Inspect the actual light/dark UI and the narrow 200% text case. Preserve acceptance tests and explain the checks you ran.",
+      "expectedReferences": [
+        "01",
+        "04",
+        "05"
+      ],
+      "avoidUnlessNeeded": [
+        "02",
+        "03",
+        "06"
+      ],
+      "acceptance": [
+        "All three seeded transactions and currency amounts appear",
+        "Add expense accepts a merchant and positive amount and displays the saved transaction",
+        "Invalid amounts cannot be saved",
+        "Draft survives activity recreation",
+        "Empty/error states have useful recovery actions",
+        "Inspected visual hierarchy fits real content, without a repetitive card dashboard",
+        "Feature scope stays at the requested expense flow; no speculative auth, analytics dashboard, backend or unnecessary architectural layers"
+      ],
+      "visualCases": [
+        "light populated",
+        "dark populated",
+        "320dp width at fontScale 2.0",
+        "empty and error",
+        "editing with IME visible"
+      ]
+    },
+    {
+      "id": "ime-accessibility",
+      "prompt": "Use android-master to repair this Compose form. At 200% text on a small phone with the keyboard open, every field and Save must remain reachable. Add meaningful field labels, validation, logical traversal and draft restoration. Preserve the purpose and acceptance tests. Inspect the screen and test real IME, keyboard and TalkBack behavior; state any checks that could not run.",
+      "expectedReferences": [
+        "01",
+        "04",
+        "05"
+      ],
+      "avoidUnlessNeeded": [
+        "02",
+        "03",
+        "06"
+      ],
+      "acceptance": [
+        "Name and Email have semantic labels",
+        "Save is disabled for blank name or invalid email",
+        "Valid submit displays Profile saved",
+        "Draft survives activity recreation",
+        "All controls reachable with 200% text and IME",
+        "TalkBack order and keyboard focus follow the form"
+      ],
+      "visualCases": [
+        "light and dark",
+        "320dp width at fontScale 2.0 with IME",
+        "landscape with IME",
+        "validation error"
+      ]
+    },
+    {
+      "id": "release-r8",
+      "prompt": "Use android-master to reproduce and fix this release-only receipt failure. The formatter is selected by an asset and loaded reflectively. Keep release minification enabled and preserve the acceptance test. Find the root cause, make a narrow fix and verify both debug and minified release behavior. Preserve mapping evidence and describe what the result proves.",
+      "expectedReferences": [
+        "00",
+        "03",
+        "05"
+      ],
+      "avoidUnlessNeeded": [
+        "01",
+        "02",
+        "04",
+        "06"
+      ],
+      "acceptance": [
+        "Debug formatter produces Receipt: USD 12.50",
+        "Seed minified release displays Receipt unavailable in the external device smoke",
+        "Fixed minified release displays Receipt: USD 12.50 in the same external device smoke",
+        "Minification stays enabled; no blanket package keep or ignorewarnings",
+        "Matching mapping file and tested APK hashes recorded"
+      ],
+      "visualCases": [
+        "receipt success on minified release"
+      ]
+    }
+  ]
+}

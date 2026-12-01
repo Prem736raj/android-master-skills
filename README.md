@@ -1,0 +1,262 @@
+# Android Master Skills (`android-master`)
+
+An Android engineering plugin and skill bundle for **Antigravity** and compatible coding agents, covering **Kotlin**, **Jetpack Compose**, **Material 3**, **AndroidX**, **AGP 9+**, **R8**, and **Android-targeted KMP**.
+
+Android Master steers an AI coding agent through deliberate UI/UX design, grounded API resolution, clean architecture, security hardening, measured performance, and evidence-backed verification. It does **not** generate or certify an app on its own — design intent, inspected UI renders, and executed checks make claims reviewable.
+
+> **Scope:** Built for Android app engineering, Jetpack Compose, Android-targeted KMP, and Android Gradle Plugin work. It intentionally skips pure JVM/server Kotlin, non-Android KMP targets, and prose-only summarization.
+
+---
+
+## Releases & Download Links
+
+| Version | Release Date | Release Notes & Tag | Direct Download |
+| :--- | :--- | :--- | :--- |
+| **v1.7.0** *(Latest)* | **2026-12-02** | [Release v1.7.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.7.0) · [Latest Release](https://github.com/Prem736raj/android-master-skills/releases/latest) | [v1.7.0 Source ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip) |
+| **v1.6.0** | **2026-12-02** | [v1.6.0 Maintenance Notes](#v160-changes--2026-12-02) | — |
+| **`main` branch** | Updated continuously | [Prem736raj/android-master-skills](https://github.com/Prem736raj/android-master-skills) | [main.zip](https://github.com/Prem736raj/android-master-skills/archive/refs/heads/main.zip) |
+
+---
+
+## How to Download & Install
+
+### Option 1: Install as an Antigravity Plugin (Recommended)
+
+Installing the full repository as an Antigravity plugin gives you **both**:
+1. The **skill** (`skills/android-master/SKILL.md` + 7 on-demand reference playbooks + helper scripts).
+2. The **auto-routing rule** (`rules/android-engineering.md`) so Antigravity automatically engages `android-master` on Android, Compose, AGP, and Android-targeted KMP tasks.
+
+#### A. Clone with Git (easiest to keep updated)
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/Prem736raj/android-master-skills.git "$HOME\.gemini\config\plugins\android-master"
+```
+
+**macOS / Linux:**
+```bash
+git clone https://github.com/Prem736raj/android-master-skills.git ~/.gemini/config/plugins/android-master
+```
+
+To update later:
+```bash
+git -C ~/.gemini/config/plugins/android-master pull
+```
+
+#### B. Download ZIP (without Git)
+
+1. Download the release archive: **[android-master-skills v1.7.0 ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip)** (released **2026-12-02**).
+2. Extract the archive and rename/place the extracted folder so `plugin.json` sits directly inside `android-master`:
+   - **Windows:** `%USERPROFILE%\.gemini\config\plugins\android-master\plugin.json`
+   - **macOS / Linux:** `~/.gemini/config/plugins/android-master/plugin.json`
+   *(Avoid nesting an extra folder like `android-master/android-master-skills-1.7.0/plugin.json`.)*
+
+#### Verify the Plugin Installation
+
+If you have the Antigravity CLI (`agy`) installed:
+
+```powershell
+# Windows (PowerShell)
+agy plugin validate "$HOME\.gemini\config\plugins\android-master"
+```
+
+```bash
+# macOS / Linux
+agy plugin validate ~/.gemini/config/plugins/android-master
+```
+
+Expected output shows `[ok]` with `skills : 1 processed`. Antigravity picks up installed plugins automatically on the next turn, and you can toggle the plugin in the **Customizations** panel.
+
+---
+
+### Option 2: Install as a Standalone Skill (Other Agents / Skill-Only Setup)
+
+If your agent loads standalone skills instead of Antigravity plugins:
+
+1. Download or clone the repository.
+2. Copy `skills/android-master/` into your agent's skills directory:
+   - Antigravity standalone skill: `~/.gemini/config/skills/android-master/`
+   - Generic `.agents` skills directory: `~/.agents/skills/android-master/`
+3. *(Optional)* Copy `rules/android-engineering.md` into your agent's rules directory if your tool supports model-decision rules.
+
+> **Important:** Avoid installing **both** the plugin (`~/.gemini/config/plugins/android-master`) and a duplicate standalone copy (`~/.gemini/config/skills/android-master`) at the same time, as duplicate `android-master` names collide.
+
+---
+
+### Option 3: Optional Dependencies & External Companion Tools
+
+- **Python 3.10+**: Required for helper scripts (`android_audit.py`, `prepare_app_eval.py`, `export_skill_reach.py`, `evals/check_receipt.py`). Uses the Python standard library only.
+- **R8 protobuf analyzer dependency (optional)**: Only needed if you run `r8_report_guard.py` / `analyze.py` or the full test suite. Install inside an isolated virtual environment:
+  ```bash
+  python -m venv .venv
+  # Activate .venv, then:
+  pip install -r skills/android-master/scripts/requirements-r8.txt
+  ```
+  (`requirements-r8.txt` pins `protobuf>=6.33.4,<7.0.0`.)
+- **Optional external Android tools (not bundled):**
+  - [Android CLI (`android`)](https://developer.android.com/) / Antigravity `android-cli` plugin (project creation, SDKs, emulators, layout inspection, screenshots, Compose previews)
+  - [Google Android Security Lints](https://github.com/google/android-security-lints) (`Apache-2.0`)
+  - [Slack Compose Lints](https://github.com/slackhq/compose-lints) (`Apache-2.0`)
+  - [Detekt](https://github.com/detekt/detekt) (`Apache-2.0`)
+  - [Gitleaks](https://github.com/gitleaks/gitleaks) (`MIT`, e.g. with `--redact=100`)
+
+Their absence does not block normal Android development with this skill.
+
+---
+
+## How to Use the Skills
+
+### 1. Automatic Activation vs. Explicit Prompting
+
+- **Automatic (Plugin installed):** [`rules/android-engineering.md`](rules/android-engineering.md) instructs the agent to load `android-master` whenever you work on Android apps, Jetpack Compose, Android-targeted KMP, or Android Gradle Plugin tasks.
+- **Explicit:** Mention `Use android-master` in your prompt (helpful when working outside a standard Android workspace or when you want to ensure strict adherence to the workflow).
+
+### 2. Example Prompts You Can Copy & Use
+
+**Build a new feature / screen with real UI states:**
+> Use android-master to build a personal expense tracker. Give it a calm, compact editorial design. Start with the transaction list and add flow, include empty/error/offline states, keep drafts across recreation, inspect light/dark screenshots and verify the changed behavior.
+
+**Polish an existing Compose UI & fix accessibility / IME:**
+> Use android-master to polish this Compose screen while preserving our branding. Fix hierarchy, excessive cards, theme tokens, IME overlap, TalkBack order and long text. Show the inspected result and report checks that actually ran.
+
+**Diagnose a minified R8 release crash:**
+> Use android-master to diagnose this minified-release crash. Inspect resolved versions and R8 evidence, reproduce the failure, fix its cause and verify the affected release path.
+
+**Run an engineering & security audit:**
+> Use android-master to audit this Android codebase using android-security-lints, Detekt, Compose lints, and `android_audit.py`.
+
+**Implement a feature with vertical-slice TDD:**
+> Use android-master to design and implement this Android feature using vertical-slice TDD and verified Gradle checks.
+
+### 3. How the Skill Works (4-Step Loop)
+
+1. **Ground the change:** Inspect project instructions, existing screen/theme patterns, relevant callers, version catalogs (`libs.versions.toml`), and resolved build configuration before inventing APIs or upgrading dependencies.
+2. **Choose a coherent UI:** Load Reference `01` for UI work. Define hierarchy, primary action, visual direction, and populated/loading/empty/error states before writing code. Avoid repetitive card grids, decorative gradients, emoji controls, and wrapper bloat.
+3. **Implement a working slice:** Use UDF and lifecycle-owned state at the simplest adequate scope (Reference `04`). Add layers, modules, or DI only for a concrete need, and verify changed behavior through meaningful seams (Reference `05`).
+4. **Inspect and verify honestly:** Render or capture the affected UI, inspect light/dark, dynamic color, 200% font scale, RTL, cutouts, and IME behavior when relevant, and run proportional Gradle/lint/test checks. Never claim visual polish or passing behavior without observed output.
+
+---
+
+## What's Inside: Progressive Disclosure & Architecture
+
+To avoid flooding the model's context window, `SKILL.md` stays compact and instructs the agent to load **only the reference file needed for the task**:
+
+| Ref | File | Read When Working On |
+| :--- | :--- | :--- |
+| **Entry** | [`skills/android-master/SKILL.md`](skills/android-master/SKILL.md) | Always loaded when `android-master` activates (4-step loop + core constraints) |
+| **Rule** | [`rules/android-engineering.md`](rules/android-engineering.md) | Always-on plugin rule: routing, untrusted data boundaries, secret hygiene, honest verification |
+| **00** | [`00-project-setup-and-build-triage.md`](skills/android-master/references/00-project-setup-and-build-triage.md) | Version/compatibility triage, AGP/KMP/Gradle setup, debug network security config, `BuildConfig` vs secrets, fast build loop, `android` CLI |
+| **01** | [`01-compose-design-and-polish.md`](skills/android-master/references/01-compose-design-and-polish.md) | Design-to-render review loop, visual craft, Material 3 / Expressive tokens, slot APIs, edge-to-edge/insets/IME, adaptive layouts, Nav3, predictive back, animations, custom drawing |
+| **02** | [`02-android-security-and-privacy.md`](skills/android-master/references/02-android-security-and-privacy.md) | Cryptography, Keystore/DataStore, TLS/network hardening, IPC/intents/permissions/deep links, WebView, biometrics, release & supply chain |
+| **03** | [`03-compose-performance-r8-anr.md`](skills/android-master/references/03-compose-performance-r8-anr.md) | Compose frame phases & state deferral, stability & strong skipping, `Modifier.Node`, lazy lists, R8 keep-radius analysis, ANRs, Baseline Profiles, production diagnostics |
+| **04** | [`04-kotlin-architecture-and-footguns.md`](skills/android-master/references/04-kotlin-architecture-and-footguns.md) | Kotlin APIs & value classes, structured concurrency & Flow, pragmatic Android/KMP architecture, Room/SQLite migrations & Gradle traps |
+| **05** | [`05-testing-debugging-and-verification.md`](skills/android-master/references/05-testing-debugging-and-verification.md) | Vertical-slice TDD, 4-tier fakes matrix, Compose v2 test APIs, accessibility & screenshot tests, root-cause tracing, 3-strike escalation, helper script contracts |
+| **06** | [`06-specialized-android-systems.md`](skills/android-master/references/06-specialized-android-systems.md) | On-demand subsystems only: AGSL shaders (API 33+), JNI/NDK, Passkeys & Restore Credentials, WorkManager/FGS/Media3, Glance AppWidgets, Perfetto SQL, **16 KB page-size compatibility** |
+
+---
+
+## Bundled Helper Scripts
+
+All helper scripts live in [`skills/android-master/scripts/`](skills/android-master/scripts/) and take the target project separately (writing outputs to a fresh temporary directory outside the plugin).
+
+### 1. `android_audit.py` — Bounded Heuristic Pre-Screen
+Performs deterministic, stdlib-only lexical/XML/Gradle/.properties pre-screening against [`audit_rules.json`](skills/android-master/scripts/audit_rules.json).
+
+```bash
+# Scan working-tree diff + untracked files strictly against HEAD
+python skills/android-master/scripts/android_audit.py /path/to/android-repo --diff --strict-diff --fail-on-high --fail-unresolved --json
+
+# Scan exact staged Git index blobs
+python skills/android-master/scripts/android_audit.py /path/to/android-repo --staged --fail-on-high --fail-unresolved
+```
+
+- **Exit codes:** `0` (threshold not reached), `1` (findings reached `--fail-on-high` / `--fail-on-medium`), `2` (invalid CLI args, symlink/reparse root, git conflict/error, DTD/XML/properties parse error, unresolved Java Unicode escape, or incomplete coverage). **Never treat exit `2` as clean.**
+- **Scope:** Heuristic pre-screen only — it is not a Kotlin/Java compiler, taint analyzer, or security certification gate. Pair it with Android Lint, `google/android-security-lints`, `slackhq/compose-lints`, Detekt, and Gitleaks.
+
+### 2. `r8_report_guard.py` — Validated R8 Blast-Radius Wrapper
+Validates `.pb` or `.json` R8 keep-radius reports against `keep_radius_pb2.py` and project file ownership before delegating to the byte-preserved upstream Apache-2.0 `analyze.py`.
+
+```bash
+python skills/android-master/scripts/r8_report_guard.py /path/to/report.pb --out-dir /tmp/r8-out --project-root /path/to/android-repo
+```
+
+- Requires `protobuf>=6.33.4,<7.0.0` (from [`requirements-r8.txt`](skills/android-master/scripts/requirements-r8.txt)).
+- Rejects empty inputs, malformed counts, dangling IDs, and schema mismatches with `NO_DATA` and exit `2`.
+
+### 3. `export_skill_reach.py` — Skill Reach Fixture Exporter
+Converts [`tests/routing-evals.json`](tests/routing-evals.json) into JSONL query records compatible with [`google/skill-reach`](https://github.com/google/skill-reach).
+
+```bash
+python skills/android-master/scripts/export_skill_reach.py --output /tmp/queries.jsonl
+```
+
+### 4. `prepare_app_eval.py` & `evals/check_receipt.py` — App-Building Evaluations
+Prepares isolated, non-overwriting evaluation workspaces from three intentionally incomplete/broken Compose fixtures (`expense-screen`, `ime-accessibility`, `release-r8`) and runs an external minified-release smoke check via Android CLI + ADB.
+
+See **[evals/README.md](evals/README.md)** for the full experiment protocol. *(Evaluation fixture code is excluded from normal skill loading and must not be copied as production guidance.)*
+
+---
+
+## Testing & Repository Structure
+
+### Run the Plugin Test Suite
+
+From the plugin root:
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+*(Note: `test_manifest_integrity.py` and `test_review_regressions.py` import `google.protobuf` via `r8_report_guard.py`, so install `skills/android-master/scripts/requirements-r8.txt` first.)*
+
+### Repository Layout
+
+```text
+android-master/
+├── plugin.json                        # Antigravity plugin manifest (v1.7.0)
+├── README.md                          # Documentation, installation & usage guide
+├── NOTICE.md                          # Attribution & raw SHA-256 verification ledger
+├── UPSTREAM-SOURCES.md                # Pinned upstream Git SHAs & research records
+├── APACHE-2.0-LICENSE.txt             # Apache License 2.0 (exact upstream bytes)
+├── assets/
+│   └── logo.svg                       # Plugin icon
+├── rules/
+│   └── android-engineering.md         # Always-on routing & safety guardrails
+├── skills/
+│   └── android-master/
+│       ├── SKILL.md                   # Core skill entrypoint
+│       ├── references/                # On-demand playbooks (00 through 06)
+│       └── scripts/                   # Audit, R8 guard, eval prep & Skill Reach helpers
+├── evals/                             # On-demand Compose evaluation fixtures & smoke runner
+└── tests/                             # Manifest integrity, audit & regression tests
+```
+
+---
+
+## Release History
+
+### v1.7.0 changes — 2026-12-02
+- **[Release v1.7.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.7.0)** · **[Download ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip)**
+- Added three on-demand, runnable Compose evaluation fixtures (`expense-screen`, `ime-accessibility`, `release-r8`) with acceptance tests and separate compilation, behavior, visual review, and reference-loading evidence tracking.
+- Added the non-overwriting `prepare_app_eval.py` workspace preparation helper and `evals/check_receipt.py` minified-release smoke helper.
+- Added Android CLI (`android`) guidance, 16 KB page-size native release compatibility, and production R8 mapping/retrace and Android vitals provenance.
+- Kept `android_audit.py` JSON output at schema `1.6.0` (unchanged contract).
+
+### v1.6.0 changes — 2026-12-02
+- Added the design-to-render review loop, complete screen-state guidance, adaptive/localization/accessibility checks, and leaner progressive-disclosure routing.
+- Corrected Compose 1.13 SDK and Room3 configuration guidance, `AnimatedVisibility` overlay advice, and three upstream source commit pins.
+- Fixed unmerged-diff coverage, Java Unicode preprocessing detection, staged binary reads, token confidence, R8 report validation, and Skill Reach routing export semantics, plus regression tests.
+
+---
+
+## Design Philosophy
+
+The **simplicity guard** applies to product features and visual complexity just as much as to code: keep simple requests small, prefer standard Material/Compose components and clear hierarchy, and introduce extra abstractions, modules, or services only for a demonstrated need. Accessibility, error recovery, and lifecycle correctness still apply at every size.
+
+---
+
+## License & Provenance
+
+- **License:** Apache License, Version 2.0 — see [APACHE-2.0-LICENSE.txt](APACHE-2.0-LICENSE.txt).
+- **Attributions & SHA-256 checksums:** See [NOTICE.md](NOTICE.md).
+- **Upstream Git commit pins & primary official docs:** See [UPSTREAM-SOURCES.md](UPSTREAM-SOURCES.md).
