@@ -36,3 +36,11 @@ Use the [paired study plan](evals/study-plan.json) to compare the same model/har
 Published [fixture controls](evals/results/fixture-controls-2026-12-02.json) are historical build/device observations, not an A/B skill benchmark. New results should identify date, source/artifact hashes, tool versions, actual commands, limitations and redactions. Avoid committing personal/health data, credentials or private project traces. Preserve accepted brand exceptions rather than introducing universal aesthetic bans.
 
 For bugs, include the smallest prompt/reproduction, expected versus actual behavior, versions, installation mode and redacted evidence. For guidance changes, explain the observed failure, why the advice changes a decision, how it was checked and what remains unverified.
+
+## Release documentation checklist
+
+- Update `plugin.json` for a new plugin release; keep the audit's independent schema version unchanged unless its contract changes.
+- Update the README's **What's new**, release table, versioned download links, installation examples, repository layout label and **Release History** together. Describe user-visible changes and link to detailed evidence; do not turn planned work into a shipped feature.
+- Record the actual test counts, CI run and any Android/device/visual checks that ran. Keep historical controls and unrun model studies labeled separately.
+- Build both ZIPs from the exact release commit, verify their checksums and contents, and attach the ZIPs, SHA-256 sidecars and manifest to matching GitHub release notes. Test download links after publication.
+- Preserve published tags and assets. Documentation corrections can land on `main`; if a downloadable package needs correction, publish a new version rather than silently replacing the old release.
