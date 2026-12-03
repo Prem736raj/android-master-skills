@@ -58,7 +58,7 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
             self.assertIn(expected_digest, upstream, f"Digest missing from UPSTREAM-SOURCES.md: {rel}")
 
     def test_routing_fixtures_and_canonical_skill_reach_schema(self):
-        evals = json.loads((PLUGIN_ROOT / "tests" / "routing-evals.json").read_text(encoding="utf-8"))
+        evals = json.loads((SKILL_DIR / "assets" / "routing-evals.json").read_text(encoding="utf-8"))
         cases = evals["cases"]
         ids = [c.get("id") for c in cases]
         self.assertTrue(all(ids))
@@ -129,7 +129,7 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
     def test_skill_links_and_plugin_manifest_consistency(self):
         manifest = json.loads((PLUGIN_ROOT / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "android-master")
-        self.assertEqual(manifest["version"], "1.7.0")
+        self.assertEqual(manifest["version"], "1.8.0")
         self.assertIsInstance(manifest["author"], dict)
         self.assertTrue((PLUGIN_ROOT / manifest["logo"]).is_file())
         skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")

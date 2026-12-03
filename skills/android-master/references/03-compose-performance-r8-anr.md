@@ -1,5 +1,7 @@
 # Compose Performance, R8 Optimization & ANR Prevention Playbook
 
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Jetpack Compose Frame Pipeline & State Deferral · 2. Stability Inference, Strong Skipping & Collections · 3. Custom Modifiers (`Modifier.Node`), Lazy Lists & Subcomposition · 4. R8 Optimization, AGP 9+ Rules & `r8-analyzer` · 5. ANR Prevention, Sync Barrier Leaks & Benchmarks · Production diagnostics and release provenance.
+
 > **Version check required:** Confirm Compose runtime, AGP, Gradle, and `compileSdk` in `libs.versions.toml` / `dependencyInsight` before applying version-gated APIs. Consult `https://github.com/android/nowinandroid` for benchmark and baseline-profile reference setups.
 
 ---

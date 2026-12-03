@@ -24,7 +24,7 @@ class AppEvaluationPreparationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             bootstrap = self.bootstrap(root)
-            cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))["cases"]
+            cases = json.loads((prepare_app_eval.EVALS / "cases.json").read_text(encoding="utf-8"))["cases"]
             for case in cases:
                 target = prepare_app_eval.prepare(case["id"], root / case["id"], bootstrap)
                 self.assertTrue((target / "app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt").is_file())

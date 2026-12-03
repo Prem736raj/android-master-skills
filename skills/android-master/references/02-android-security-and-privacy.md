@@ -1,5 +1,7 @@
 # Android Security, Privacy & Resilience Playbook
 
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Cryptography & On-Device Storage · 2. Network & TLS Hardening · 3. IPC, Intents, Permissions, Providers, Services & Deep Links · 4. WebView, Biometrics, Release & Supply Chain.
+
 > Pair code reviews with `https://github.com/google/android-security-lints` (compatible Android Lint security checks) and `https://github.com/gitleaks/gitleaks` (`gitleaks dir --redact=100 .` / `gitleaks git --redact=100 .`) rather than relying solely on heuristic scans.
 
 ---

@@ -19,8 +19,10 @@ Copied byte-for-byte (LF bytes from commit `7f7b21730a605d112ca9f79b6e40105ce7b6
 
 - Copyright 2026 Prem raj (`Prem736raj`).
 - Original plugin code and documentation are distributed under the Apache License, Version 2.0; see [LICENSE](LICENSE) and [APACHE-2.0-LICENSE.txt](APACHE-2.0-LICENSE.txt). Upstream bundled artifacts retain their existing licensing and byte identity.
-- All Markdown guidance (`SKILL.md`, `rules/android-engineering.md`, `references/*.md`), manifests (`plugin.json`, `scripts/audit_rules.json`), `scripts/android_audit.py`, `scripts/r8_report_guard.py`, `scripts/export_skill_reach.py`, `scripts/prepare_app_eval.py`, original Kotlin/Gradle evaluation fixtures in `evals/`, and tests are original works authored cleanly for this plugin; zero code or verbatim prose from GPL-3.0 repositories (including `maxrave-dev/kotlin-footguns`) or unlicensed repositories (including `multica-ai/andrej-karpathy-skills`) is included.
+- All Markdown guidance (`SKILL.md`, `rules/android-engineering.md`, `references/*.md`), manifests (`plugin.json`, `scripts/audit_rules.json`), `scripts/android_audit.py`, `scripts/r8_report_guard.py`, `scripts/export_skill_reach.py`, `scripts/prepare_app_eval.py`, original Kotlin/Gradle evaluation fixtures in `skills/android-master/assets/evals/`, and tests are original works authored cleanly for this plugin; zero code or verbatim prose from GPL-3.0 repositories (including `maxrave-dev/kotlin-footguns`) or unlicensed repositories (including `multica-ai/andrej-karpathy-skills`) is included.
 
 ## Trademarks & Non-Affiliation
 
 - Android and Jetpack Compose are trademarks of Google LLC. This plugin is an independent community work and is not affiliated with, sponsored by, or endorsed by Google LLC.
+
+Standalone distributions retain their own `skills/android-master/LICENSE.txt` and `NOTICE.md`. v1.8.0 adds original release packaging, CI, portable-install tests and guidance; the upstream analyzer bytes are unchanged.

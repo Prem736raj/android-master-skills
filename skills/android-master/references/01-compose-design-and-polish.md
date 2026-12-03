@@ -1,10 +1,38 @@
 # Jetpack Compose UI Design, Polish & Anti-AI-Slop Playbook
 
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 0. Design Intent -> Working Screen -> Visual Review · 1. Anti-AI-Slop Visual Craft & Material 3 Tokens · 2. Composable API & Slot Design · 3. Edge-to-Edge, Insets, Adaptive Layouts, Navigation 3 & Predictive Back · 4. Animations & Custom Drawing · 5. Selected Compose Visual & Interaction Pitfalls.
+
 > **Version check required:** Verify resolved Compose UI, Material 3, Navigation 3, and `compileSdk` versions in `libs.versions.toml` / `dependencyInsight` before using version-gated APIs. Enforce component/modifier lint contracts via `https://github.com/slackhq/compose-lints` where compatible.
 
 ---
 
 ## 0. Design Intent -> Working Screen -> Visual Review
+
+### Match the Requested Kind of Change
+
+| Intent | Deliverable and preserved boundaries |
+| :--- | :--- |
+| Review/audit | Report observed issues, evidence and unrun checks. Make edits only when the request also authorizes fixes. |
+| Polish/fix | Improve clarity, hierarchy, tokens, accessibility and defects while retaining recognizable branding and working flows. |
+| Simplify | Reduce visual noise, redundant steps and unnecessary abstractions while preserving the requested outcomes. |
+| Redesign | Change composition or identity when requested; retain required content, accessibility and behavior. |
+
+Infer intent from the request and existing project. Routine fixes do not require repeated approval. For an unresolved consequential product decision, ask one focused question while continuing independent work. A small screen can use an inline brief; a large multi-session app can reuse an existing product/design note recording audience, primary tasks, theme decisions and accepted exceptions. Keep those notes current instead of creating a documentation framework for every feature.
+
+### Native UI Critique Rubric
+
+Review the affected task before reading detector output, so lexical findings do not substitute for observing the app. For each relevant dimension, record a concrete observation, impact, evidence/configuration and smallest useful fix:
+
+| Dimension | What to inspect |
+| :--- | :--- |
+| Purpose and hierarchy | The primary task/action is apparent; competing emphasis has a reason. |
+| Content and composition | Real content fits; grouping and density support the task; surfaces convey meaning. |
+| Interaction and feedback | Actions are discoverable, reachable and reversible when appropriate; progress/errors preserve useful context. |
+| Accessibility and adaptation | Labels, focus, contrast, scaling, window changes and IME behavior work in the affected configurations. |
+| Product identity | Type, color roles, shapes, icons and motion form a coherent system appropriate to this app. |
+| Simplicity | Features and visible controls earn their place; essential recovery, data integrity and accessibility remain intact. |
+
+Use impact-based findings, not a universal numerical beauty score. Standard Material components/system fonts can be the right choice. Committed screenshots may be stale: record the build/state/device/theme that produced the inspected image. Mark unseen or unexercised behavior unverified; the Python pre-screen and a web-markup detector cannot establish Compose pixel quality. After fixing an observed issue, inspect the changed state again rather than restarting an unrelated stylistic rewrite.
 
 ### Establish a Direction Without Slowing the User Down
 - **Match product scope and visual complexity.** A simple request can be a polished screen with one clear action. Improve typography, alignment, spacing and feedback before adding dashboards, custom controls or animation systems. Include features needed for the stated outcome; keep optional ideas as suggestions. Useful empty/error states and accessible interaction remain part of the requested feature, not an excuse to invent extra product flows.

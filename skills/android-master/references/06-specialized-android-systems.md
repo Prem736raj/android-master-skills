@@ -1,5 +1,7 @@
 # Specialized Android Subsystems (On-Demand Only)
 
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. AGSL Shaders (`API 33+` Only) · 2. JNI / NDK Security & Threading · 3. Passkeys, Restore Credentials & Verified Email (`androidx.credentials`) · 4. WorkManager, Foreground Services & Media3 / ExoPlayer · 5. Glance AppWidgets, XML-to-Compose Migration & Device AI · 6. Perfetto SQL & ANR Trace Forensics · 16 KB page-size release compatibility.
+
 Read **only the matching section** below if the task actually uses these specialized subsystems.
 
 ---

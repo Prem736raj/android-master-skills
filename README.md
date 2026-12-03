@@ -8,11 +8,22 @@ Android Master steers an AI coding agent through deliberate UI/UX design, ground
 
 ---
 
+## Quick start
+
+With the Antigravity CLI installed, run from outside an existing managed plugin folder:
+
+```text
+agy plugin install https://github.com/Prem736raj/android-master-skills
+```
+
+Then ask: **Use android-master to build or improve this Android feature.** For manual Git installations, use the update command below instead of reinstalling over the working folder.
+
 ## Releases & Download Links
 
 | Version | Release Date | Release Notes & Tag | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **v1.7.0** *(Latest)* | **2026-12-02** | [Release v1.7.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.7.0) · [Latest Release](https://github.com/Prem736raj/android-master-skills/releases/latest) | [v1.7.0 Source ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip) |
+| **v1.8.0** *(Latest published)* | **2026-12-03** | [Release v1.8.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) | [Plugin ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-plugin.zip) · [Standalone ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-standalone.zip) |
+| **v1.7.0** | **2026-12-02** | [Release v1.7.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.7.0) · [Latest Release](https://github.com/Prem736raj/android-master-skills/releases/latest) | [v1.7.0 Source ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip) |
 | **v1.6.0** | **2026-12-02** | [v1.6.0 Maintenance Notes](#v160-changes--2026-12-02) | — |
 | **`main` branch** | Updated continuously | [Prem736raj/android-master-skills](https://github.com/Prem736raj/android-master-skills) | [main.zip](https://github.com/Prem736raj/android-master-skills/archive/refs/heads/main.zip) |
 
@@ -24,7 +35,7 @@ Android Master steers an AI coding agent through deliberate UI/UX design, ground
 
 Installing the full repository as an Antigravity plugin gives you **both**:
 1. The **skill** (`skills/android-master/SKILL.md` + 7 on-demand reference playbooks + helper scripts).
-2. The **auto-routing rule** (`rules/android-engineering.md`) so Antigravity automatically engages `android-master` on Android, Compose, AGP, and Android-targeted KMP tasks.
+2. The **auto-routing rule** (`rules/android-engineering.md`) so Antigravity can discover `android-master` for relevant Android tasks. Its `model_decision` trigger loads the rule on demand; activation is not guaranteed by file presence alone.
 
 #### A. Clone with Git (easiest to keep updated)
 
@@ -45,7 +56,7 @@ git -C ~/.gemini/config/plugins/android-master pull
 
 #### B. Download ZIP (without Git)
 
-1. Download the release archive: **[android-master-skills v1.7.0 ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip)** (released **2026-12-02**).
+1. Download the **[v1.8.0 plugin ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-plugin.zip)** (released **2026-12-03**).
 2. Extract the archive and rename/place the extracted folder so `plugin.json` sits directly inside `android-master`:
    - **Windows:** `%USERPROFILE%\.gemini\config\plugins\android-master\plugin.json`
    - **macOS / Linux:** `~/.gemini/config/plugins/android-master/plugin.json`
@@ -73,10 +84,12 @@ Expected output shows `[ok]` with `skills : 1 processed`. Antigravity picks up i
 
 If your agent loads standalone skills instead of Antigravity plugins:
 
-1. Download or clone the repository.
-2. Copy `skills/android-master/` into your agent's skills directory:
+1. Download the [standalone v1.8.0 ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-standalone.zip), or clone the repository. The standalone archive already contains the complete installable `android-master/` folder.
+2. Copy the **entire** `skills/android-master/` folder, including `LICENSE.txt`, `NOTICE.md` and `assets/`, into your agent's skills directory:
    - Antigravity standalone skill: `~/.gemini/config/skills/android-master/`
    - Generic `.agents` skills directory: `~/.agents/skills/android-master/`
+The copied folder contains the same routing cases and app-evaluation assets as the full plugin. No parent repository files are required by its default helper commands.
+
 3. *(Optional)* Copy `rules/android-engineering.md` into your agent's rules directory if your tool supports model-decision rules.
 
 > **Important:** Avoid installing **both** the plugin (`~/.gemini/config/plugins/android-master`) and a duplicate standalone copy (`~/.gemini/config/skills/android-master`) at the same time, as duplicate `android-master` names collide.
@@ -85,16 +98,16 @@ If your agent loads standalone skills instead of Antigravity plugins:
 
 ### Option 3: Optional Dependencies & External Companion Tools
 
-- **Python 3.10+**: Required for helper scripts (`android_audit.py`, `prepare_app_eval.py`, `export_skill_reach.py`, `evals/check_receipt.py`). Uses the Python standard library only.
+- **Python 3.10+**: Required for helper scripts (`android_audit.py`, `prepare_app_eval.py`, `export_skill_reach.py`, `assets/evals/check_receipt.py`). Uses the Python standard library only.
 - **R8 protobuf analyzer dependency (optional)**: Only needed if you run `r8_report_guard.py` / `analyze.py` or the full test suite. Install inside an isolated virtual environment:
   ```bash
   python -m venv .venv
   # Activate .venv, then:
   pip install -r skills/android-master/scripts/requirements-r8.txt
   ```
-  (`requirements-r8.txt` pins `protobuf>=6.33.4,<7.0.0`.)
+  (`requirements-r8.txt` constrains `protobuf>=6.33.4,<7.0.0`.)
 - **Optional external Android tools (not bundled):**
-  - [Android CLI (`android`)](https://developer.android.com/) / Antigravity `android-cli` plugin (project creation, SDKs, emulators, layout inspection, screenshots, Compose previews)
+  - [Android CLI (`android`)](https://developer.android.com/tools/agents/android-cli) / Antigravity `android-cli` plugin (project creation, SDKs, emulators, layout inspection, screenshots, Compose previews)
   - [Google Android Security Lints](https://github.com/google/android-security-lints) (`Apache-2.0`)
   - [Slack Compose Lints](https://github.com/slackhq/compose-lints) (`Apache-2.0`)
   - [Detekt](https://github.com/detekt/detekt) (`Apache-2.0`)
@@ -108,7 +121,7 @@ Their absence does not block normal Android development with this skill.
 
 ### 1. Automatic Activation vs. Explicit Prompting
 
-- **Automatic (Plugin installed):** [`rules/android-engineering.md`](rules/android-engineering.md) instructs the agent to load `android-master` whenever you work on Android apps, Jetpack Compose, Android-targeted KMP, or Android Gradle Plugin tasks.
+- **On-demand discovery (plugin enabled):** [`rules/android-engineering.md`](rules/android-engineering.md) describes when the agent should load `android-master` for Android apps, Jetpack Compose, Android-targeted KMP, or Android Gradle Plugin tasks.
 - **Explicit:** Mention `Use android-master` in your prompt (helpful when working outside a standard Android workspace or when you want to ensure strict adherence to the workflow).
 
 ### 2. Example Prompts You Can Copy & Use
@@ -144,7 +157,7 @@ To avoid flooding the model's context window, `SKILL.md` stays compact and instr
 | Ref | File | Read When Working On |
 | :--- | :--- | :--- |
 | **Entry** | [`skills/android-master/SKILL.md`](skills/android-master/SKILL.md) | Always loaded when `android-master` activates (4-step loop + core constraints) |
-| **Rule** | [`rules/android-engineering.md`](rules/android-engineering.md) | Always-on plugin rule: routing, untrusted data boundaries, secret hygiene, honest verification |
+| **Rule** | [`rules/android-engineering.md`](rules/android-engineering.md) | On-demand plugin rule: routing, untrusted data boundaries, secret hygiene, honest verification |
 | **00** | [`00-project-setup-and-build-triage.md`](skills/android-master/references/00-project-setup-and-build-triage.md) | Version/compatibility triage, AGP/KMP/Gradle setup, debug network security config, `BuildConfig` vs secrets, fast build loop, `android` CLI |
 | **01** | [`01-compose-design-and-polish.md`](skills/android-master/references/01-compose-design-and-polish.md) | Design-to-render review loop, visual craft, Material 3 / Expressive tokens, slot APIs, edge-to-edge/insets/IME, adaptive layouts, Nav3, predictive back, animations, custom drawing |
 | **02** | [`02-android-security-and-privacy.md`](skills/android-master/references/02-android-security-and-privacy.md) | Cryptography, Keystore/DataStore, TLS/network hardening, IPC/intents/permissions/deep links, WebView, biometrics, release & supply chain |
@@ -157,7 +170,7 @@ To avoid flooding the model's context window, `SKILL.md` stays compact and instr
 
 ## Bundled Helper Scripts
 
-All helper scripts live in [`skills/android-master/scripts/`](skills/android-master/scripts/) and take the target project separately (writing outputs to a fresh temporary directory outside the plugin).
+Core helper scripts live in [`skills/android-master/scripts/`](skills/android-master/scripts/); the receipt smoke helper ships in [`assets/evals/`](skills/android-master/assets/evals/README.md) and take the target project separately (writing outputs to a fresh temporary directory outside the plugin).
 
 ### 1. `android_audit.py` — Bounded Heuristic Pre-Screen
 Performs deterministic, stdlib-only lexical/XML/Gradle/.properties pre-screening against [`audit_rules.json`](skills/android-master/scripts/audit_rules.json).
@@ -184,13 +197,13 @@ python skills/android-master/scripts/r8_report_guard.py /path/to/report.pb --out
 - Rejects empty inputs, malformed counts, dangling IDs, and schema mismatches with `NO_DATA` and exit `2`.
 
 ### 3. `export_skill_reach.py` — Skill Reach Fixture Exporter
-Converts [`tests/routing-evals.json`](tests/routing-evals.json) into JSONL query records compatible with [`google/skill-reach`](https://github.com/google/skill-reach).
+Converts [`skills/android-master/assets/routing-evals.json`](skills/android-master/assets/routing-evals.json) into JSONL query records compatible with [`google/skill-reach`](https://github.com/google/skill-reach).
 
 ```bash
 python skills/android-master/scripts/export_skill_reach.py --output /tmp/queries.jsonl
 ```
 
-### 4. `prepare_app_eval.py` & `evals/check_receipt.py` — App-Building Evaluations
+### 4. `prepare_app_eval.py` & `assets/evals/check_receipt.py` — App-Building Evaluations
 Prepares isolated, non-overwriting evaluation workspaces from three intentionally incomplete/broken Compose fixtures (`expense-screen`, `ime-accessibility`, `release-r8`) and runs an external minified-release smoke check via Android CLI + ADB.
 
 See **[evals/README.md](evals/README.md)** for the full experiment protocol. *(Evaluation fixture code is excluded from normal skill loading and must not be copied as production guidance.)*
@@ -222,19 +235,29 @@ android-master/
 ├── assets/
 │   └── logo.svg                       # Plugin icon
 ├── rules/
-│   └── android-engineering.md         # Always-on routing & safety guardrails
+│   └── android-engineering.md         # On-demand routing & safety guardrails
 ├── skills/
 │   └── android-master/
 │       ├── SKILL.md                   # Core skill entrypoint
+│       ├── LICENSE.txt / NOTICE.md    # Legal files retained by standalone installs
+│       ├── assets/                    # Canonical evaluation fixtures and routing cases
 │       ├── references/                # On-demand playbooks (00 through 06)
 │       └── scripts/                   # Audit, R8 guard, eval prep & Skill Reach helpers
-├── evals/                             # On-demand Compose evaluation fixtures & smoke runner
+├── evals/                             # Study plan, historical results and compatibility entrypoint
+├── scripts/                           # Structural validation and release packaging
+├── .github/                           # CI, dependency updates and bug-report form
 └── tests/                             # Manifest integrity, audit & regression tests
 ```
 
 ---
 
 ## Release History
+
+### v1.8.0 changes — 2026-12-03
+- Self-contained standalone installation: legal files, routing cases and evaluation assets travel with the skill. Existing repository-level receipt commands retain a compatibility wrapper.
+- Added copied-install/archive regressions, deterministic full-plugin and standalone ZIP packaging, and an SDK-free Windows/Linux Python CI matrix.
+- Added intent-aware native UI critique, requirement-to-evidence mapping and section-level disclosure; corrected conditional-routing and optional-starter wording.
+- Published historical fixture controls separately from an explicitly unrun paired model study.
 
 ### v1.7.0 changes — 2026-12-02
 - **[Release v1.7.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.7.0)** · **[Download ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip)**
@@ -263,3 +286,14 @@ The **simplicity guard** applies to product features and visual complexity just 
 - **Attributions & SHA-256 checksums:** See [NOTICE.md](NOTICE.md).
 - **Upstream Git commit pins & primary official docs:** See [UPSTREAM-SOURCES.md](UPSTREAM-SOURCES.md).
 - **Trademarks:** Android and Jetpack Compose are trademarks of Google LLC. This is an independent community plugin and is not affiliated with, sponsored by, or endorsed by Google LLC.
+
+## Maintainer checks and distributions
+
+```text
+python scripts/package_release.py --check
+python scripts/package_release.py --output ../android-master-release
+```
+
+The output directory must be new and outside the plugin. Both ZIPs preserve source bytes and include SHA-256 sidecars; digests check integrity, not publisher identity. Run the test suite after final edits. CI tests Python 3.10/3.14 on Windows/Linux and validates copied/archived installs. Local Windows results do not establish unrun Linux jobs as passed.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for API-update, fixture and release checks; [evals/README.md](evals/README.md) for the study and observed controls. Structural tests, Android compilation, device behavior, inspected visuals and live-agent comparisons are separate evidence.

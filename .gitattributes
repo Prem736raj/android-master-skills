@@ -1,10 +1,15 @@
 * text=auto
-LICENSE -text
-APACHE-2.0-LICENSE.txt -text
-skills/android-master/scripts/analyze.py text eol=lf
-skills/android-master/scripts/convert_pb_to_json.py text eol=lf
-skills/android-master/scripts/keep_radius_pb2.py text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.svg text eol=lf
+*.kt text eol=lf
+*.kts text eol=lf
+*.properties text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+LICENSE -text
+APACHE-2.0-LICENSE.txt -text
+skills/android-master/LICENSE.txt -text

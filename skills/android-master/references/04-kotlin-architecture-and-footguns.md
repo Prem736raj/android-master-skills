@@ -1,5 +1,7 @@
 # Kotlin Idioms, Clean Architecture & Room Traps Playbook
 
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Kotlin API Design, Value Classes & Control Flow · 2. Structured Concurrency & Flow Primitives · 3. Clean Android/KMP Architecture Without Bloat · 4. Room, SQLite & Gradle Traps.
+
 > Discover whether the project already configures `https://github.com/detekt/detekt` and run its configured Gradle tasks (respecting its baseline) instead of relying solely on regex checks.
 
 ---

@@ -1,5 +1,7 @@
 # Project Setup, Version Triage & Fast Android Build Loop
 
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Version & Compatibility Triage (Check First) · 2. Debug-Only `network_security_config.xml` (Localhost / Emulator Dev) · 3. Non-Secret `BuildConfig` vs Private API Keys · 4. Choose Only the Dependencies This App Needs · 5. Fast Build, Live Edit, HotSwan, `android` CLI & Logcat Loop · Android CLI: instructions versus executable tools.
+
 Verify resolved dependencies and toolchain constraints first so code matches what the project actually compiles against.
 
 ---
@@ -75,7 +77,7 @@ Keep release strict and allow local dev hosts (`10.0.2.2` / `localhost`) **only*
 
 ---
 
-## 4. Minimal Clean Starter (Hilt + Room + Retrofit/Ktor)
+## 4. Choose Only the Dependencies This App Needs
 
 *(For rich reference examples of adaptive layouts, Hilt tests, screenshots, and baseline profiles, consult `https://github.com/android/nowinandroid`—do not copy its multi-module structure into small apps.)*
 

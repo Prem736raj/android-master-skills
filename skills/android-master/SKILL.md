@@ -1,5 +1,6 @@
 ---
 name: android-master
+license: Apache-2.0
 description: >-
   Build, polish, debug, review, and verify Android apps with Kotlin, Jetpack
   Compose, Material 3, AndroidX, AGP, R8, and Android-targeted KMP. Use for Android
@@ -16,7 +17,7 @@ Build useful Android apps with deliberate visual design, simple architecture, an
 1. **Ground the change.** Inspect the project instructions, existing screen/theme patterns, relevant callers, and actual build configuration. For a new feature, identify the user outcome and representative content. Ask only when a missing decision materially affects the result; otherwise state a reasonable assumption and proceed.
 2. **Choose a coherent UI.** For UI work, load reference **01**. Establish hierarchy, primary action, layout and visual direction before coding; preserve an existing design system. Represent relevant populated/loading/empty/error states for the affected flows. Avoid generic card grids, decorative gradients, emoji controls, arbitrary colors and wrapper bloat.
 3. **Implement a working slice.** Use UDF and lifecycle-owned state at the appropriate scope. Keep behavior in its natural owner, add layers/dependencies only for a concrete need, and check changed behavior through a meaningful seam. Start with reference **04** for architecture and **05** for tests/debugging.
-4. **Inspect and verify.** For visual changes, render/capture the affected UI, inspect it against the design intent, and correct visible defects. Run fresh checks proportional to the change. State exactly what passed and what could not run; compilation, screenshots, benchmarks, and security tools prove different things.
+4. **Inspect and verify.** For visual changes, render/capture the affected UI, inspect it against the design intent, and correct visible defects. For substantial work, map each acceptance criterion to a proving check and observed result; one check can cover a small edit. Run fresh checks proportional to the change. State exactly what passed and what could not run; compilation, screenshots, benchmarks, and security tools prove different things.
 
 ## Essential constraints
 
@@ -37,7 +38,7 @@ Build useful Android apps with deliberate visual design, simple architecture, an
 | Behavioral/a11y/screenshot tests, debugging, verification, helper contracts and app-building evaluations | [05 — Tests and verification](./references/05-testing-debugging-and-verification.md) |
 | **Only the matching section when needed:** AGSL, JNI/16 KB native releases, Passkeys/restore/email, widgets, WorkManager/UIDT/FGS/Media3, device AI, Perfetto | [06 — Specialized systems](./references/06-specialized-android-systems.md) |
 
-Do not load every reference, scan the entire repository, install tooling, or run a full device suite for an unrelated small change. Discover optional Android CLI, lint, device, or hot-reload tools before using them; absence of a companion plugin does not block ordinary development. Use the existing Gradle wrapper and platform-appropriate shell syntax.
+Find the matching heading in a reference and read that section with its relevant constraints; follow related sections only when the change needs them. Do not load every reference, scan the entire repository, install tooling, or run a full device suite for an unrelated small change. Discover optional Android CLI, lint, device, or hot-reload tools before using them; absence of a companion plugin does not block ordinary development. Use the existing Gradle wrapper and platform-appropriate shell syntax.
 
 ## Helpers on demand
 

@@ -74,3 +74,16 @@ Additional relevant concepts were checked in the already listed, pinned chrisban
 - [Gradle 9.3.1 distribution checksum](https://services.gradle.org/distributions/gradle-9.3.1-bin.zip.sha256): integrity pin for evaluation Gradle distribution.
 
 The app fixtures are separate from routing fixtures and are not evidence of live agent success. The preparation worksheet explicitly starts all four evidence dimensions as not run. No additional third-party skill or native code was vendored for this release.
+
+## v1.8.0 release-readiness improvements (2026-12-03)
+
+The December 3 read-only comparison checked metadata for 26 repositories and targeted primary-source guidance. New wording here is original; no additional skill runtime or third-party implementation was vendored.
+
+- [Agent Skills specification](https://agentskills.io/specification): keep the installable directory self-contained, with resources and license context.
+- [Antigravity rule activation](https://antigravity.google/docs/rules/): distinguish model-decision disclosure from always-on injection.
+- [Gravitas readiness](https://github.com/udaysharmadev/Gravitas/blob/35b8b155d0690018ea0dabfa133182ce536972c0/docs/production-readiness.md): criterion/evidence mapping and honest host/measurement boundaries; no runtime copied.
+- [Impeccable native critique](https://github.com/pbakaus/impeccable/blob/3f28d7b7350a9e748cb041b6471cd4b24aec5119/skill/reference/critique.md) and [Unslop Anything](https://github.com/erkamyaman/unslop-anything/tree/3f34aa62182b95a10b159a290d43c0446d472a64): target real user tasks, preserve intent/brand, inspect native evidence; no web detector is presented as Compose validation.
+- [Anthropic skill evaluation](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) and [Google Skill Reach](https://github.com/google/skill-reach): paired outcomes, repeated trials and observed activation remain distinct from fixture/schema validity.
+- [GitHub checkout](https://github.com/actions/checkout/tree/v6) and [setup-python](https://github.com/actions/setup-python/tree/v6): supported CI action versions; CI is configured, not claimed executed before publication.
+
+Runtime fixture sources were moved into skill assets without normalized-content changes. Published historical controls keep their original observation date and clearly mark model comparison and visual review as unrun. Audit JSON remains schema 1.6.0.

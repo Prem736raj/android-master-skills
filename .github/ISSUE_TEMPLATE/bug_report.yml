@@ -1,0 +1,31 @@
+name: Reproducible skill or helper problem
+description: Report incorrect guidance, installation issues, or an observed app/helper failure.
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: Prompt, task and expected result
+      description: Include the smallest prompt and the actual scope you asked for.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: Include exact commands, exit codes and relevant output; redact credentials and personal/health data.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions and installation
+      description: Skill tag/commit, agent/model, OS, plugin versus standalone, Python and relevant Android toolchain versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and evidence
+      description: Minimal code/fixture or public repository, steps, references actually read, and relevant redacted screenshots/traces. State checks you could not run.
+    validations:
+      required: true

@@ -1,0 +1,1 @@
+{"package": "dev.androidmaster.eval", "serial": "emulator-5554", "apkSha256": "bbbfc1eb09e7de336da51d0de58a49aad06d0451afb470332b59b4d132bd18e1", "expectedStateObserved": true, "observed": "Receipt: USD 12.50", "receiptAcceptancePassed": true, "scope": "Installed APK receipt behavior only; no visual-quality or accessibility grade"}

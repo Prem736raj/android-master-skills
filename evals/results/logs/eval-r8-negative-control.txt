@@ -1,0 +1,1 @@
+Expected 'Receipt: USD 12.50'; observed ['Receipt unavailable']

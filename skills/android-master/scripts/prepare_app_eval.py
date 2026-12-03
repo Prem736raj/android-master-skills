@@ -8,9 +8,26 @@ from pathlib import Path
 import shutil
 import sys
 
-EVALS = Path(__file__).resolve().parents[3] / "evals"
-PLUGIN = EVALS.parent
+SKILL = Path(__file__).resolve().parents[1]
+EVALS = SKILL / "assets" / "evals"
+# Source/plugin installs protect the whole plugin; copied skills protect their own folder.
+PLUGIN = SKILL.parent.parent if (SKILL.parent.parent / "plugin.json").is_file() else SKILL
 WRAPPER_FILES = ("gradlew", "gradlew.bat", "gradle/wrapper/gradle-wrapper.jar")
+COMMON_FILES = {
+    "settings.gradle.kts": "settings.gradle.kts",
+    "build.gradle.kts": "build.gradle.kts",
+    "gradle.properties": "gradle.properties",
+    "gradle-wrapper.properties": "gradle/wrapper/gradle-wrapper.properties",
+    "app.build.gradle.kts": "app/build.gradle.kts",
+    "proguard-rules.pro": "app/proguard-rules.pro",
+    "AndroidManifest.xml": "app/src/main/AndroidManifest.xml",
+    "MainActivity.kt": "app/src/main/kotlin/dev/androidmaster/eval/MainActivity.kt",
+}
+CASE_FILES = {
+    "EvalScreen.kt": "app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt",
+    "AcceptanceTest.kt": "app/src/androidTest/kotlin/dev/androidmaster/eval/AcceptanceTest.kt",
+    "formatter.txt": "app/src/main/assets/formatter.txt",
+}
 
 
 def prepare(case: str, destination: Path, bootstrap: Path) -> Path:
@@ -28,12 +45,19 @@ def prepare(case: str, destination: Path, bootstrap: Path) -> Path:
         if not (bootstrap / relative).is_file():
             raise ValueError(f"Missing trusted Gradle wrapper input: {relative}")
     inputs = {}
-    for source_root in (EVALS / "common", EVALS / "cases" / case):
+    for source_root, mapping in ((EVALS / "common", COMMON_FILES), (EVALS / "cases" / case, CASE_FILES)):
+        required = COMMON_FILES if source_root.name == "common" else ("EvalScreen.kt", "AcceptanceTest.kt")
+        for name in required:
+            if not (source_root / name).is_file():
+                raise ValueError(f"Incomplete fixture: {source_root / name}")
         for source in source_root.rglob("*"):
             if source.is_symlink():
                 raise ValueError(f"Symlink in fixture: {source}")
             if source.is_file():
-                relative = source.relative_to(source_root).as_posix()
+                stored = source.relative_to(source_root).as_posix()
+                if stored not in mapping:
+                    raise ValueError(f"Unknown fixture input: {stored}")
+                relative = mapping[stored]
                 if relative in inputs:
                     raise ValueError(f"Duplicate fixture destination: {relative}")
                 inputs[relative] = source

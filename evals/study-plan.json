@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "not_run",
+  "purpose": "Measure Android Master against the same agent without this skill; fixture controls alone do not establish skill benefit",
+  "caseCatalog": "../skills/android-master/assets/evals/cases.json",
+  "conditions": [
+    "baseline_without_android_master",
+    "android_master"
+  ],
+  "repetitionsPerCasePerCondition": 3,
+  "initialTrialCountPerModel": 18,
+  "execution": "Manual or an explicitly authorized external evaluation harness; this file starts no agents and makes no API calls",
+  "controls": [
+    "same model and effort",
+    "same fresh fixture inputs",
+    "identical task body in both conditions; normalize leading skill-specific invocation wording in both prompts",
+    "same tool/SDK/device availability and budget",
+    "independent workspace for each run",
+    "record every failure and incomplete run"
+  ],
+  "recordPerRun": [
+    "case/condition/repetition",
+    "model/harness/version and time",
+    "fixture and final diff hashes",
+    "actual skill availability/invocation/read trace",
+    "commands and results",
+    "APK/mapping provenance when applicable",
+    "screenshot configurations and human observations",
+    "tokens/time when supplied by the harness",
+    "unrequested features/layers",
+    "limitations"
+  ],
+  "dimensions": [
+    "compilation",
+    "behavior",
+    "visual_review",
+    "reference_loading"
+  ],
+  "reporting": "Report each dimension separately with completed/blocked/not_run counts, repeats and uncertainty. Blind screenshot condition labels where feasible. Do not infer live activation from structural queries or a universal UI/security grade from a passing check.",
+  "expansion": "After the initial three cases are stable, add a small single-screen scope case and a real multi-feature/data-restoration slice to test simplicity and growth. Evaluate a second model before making cross-model claims.",
+  "results": [],
+  "executionComparison": "Control skill exposure in the harness: load/expose Android Master in treatment, exclude it in baseline, and retain actual read traces. Measure implicit activation separately with routing cases; do not penalize baseline for an unavailable explicitly named skill."
+}

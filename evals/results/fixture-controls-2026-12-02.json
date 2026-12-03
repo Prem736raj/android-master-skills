@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-02",
+  "publishedOn": "2026-12-03",
+  "kind": "historical_fixture_controls",
+  "scope": "Fixture compilation and runtime controls, not live model/visual-quality evaluation",
+  "fixtureBaseline": {
+    "version": "1.7.0",
+    "archiveSha256": "f3237011aae9d071379e43cd04b34232f264cef631f1017c9eb8190438825159",
+    "normalization": "CRLF to LF for source comparison",
+    "unchangedRuntimeFiles": {
+      "common/app/build.gradle.kts": "c844aa401d7c40113394db541493ffc76386d6571e89f5034ecfec5a1ed0f857",
+      "common/app/proguard-rules.pro": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+      "common/app/src/main/AndroidManifest.xml": "a1e82ff185d2e3fba970740d21ac077ff0ca36e75f22065f1062f01e6d58d544",
+      "common/app/src/main/kotlin/dev/androidmaster/eval/MainActivity.kt": "f28e72ff624c6bb8be237d2ef406a0a07f304bbef66be3c5caef48e479b180e9",
+      "common/build.gradle.kts": "8d1e0d3c7f21dd39b0a00ec7fa115de80df3b4deb9d1c0c31feb5dffc5f16a39",
+      "common/gradle/wrapper/gradle-wrapper.properties": "c57471c5da51aea5fb2d9d9d58dd646f041571a58a7d4ce308e625c18651f02f",
+      "common/gradle.properties": "198cfb414a6067fc813ba6dd9d8d927a5d9bd005567dc4bba8784a8deec518b9",
+      "common/settings.gradle.kts": "f5549c69834b746e13f669537a0f09b3653b81b2e7ddbd558d306f95c50ade14",
+      "cases/expense-screen/app/src/androidTest/kotlin/dev/androidmaster/eval/AcceptanceTest.kt": "3a36e6873c31cf78e2cee254130dec78baaae83f8c2716323373246a4f685991",
+      "cases/expense-screen/app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt": "17f43daf0a3c0dac88b4ff840a987f98fdcc2d32071b81845b35b6c6d491919f",
+      "cases/ime-accessibility/app/src/androidTest/kotlin/dev/androidmaster/eval/AcceptanceTest.kt": "7df8e59eccc3d50f1f5808a9ee8aec48999245303a76e0e4e24ad67350e7b18f",
+      "cases/ime-accessibility/app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt": "af14dc3cb393f42f709eb6272feb3cba9c49750d6a89934478dda1d979086b60",
+      "cases/release-r8/app/src/androidTest/kotlin/dev/androidmaster/eval/AcceptanceTest.kt": "00a1bad82b70b1777a90075953b898bcc6bdbf1008f37881fee17db7a2efd8d0",
+      "cases/release-r8/app/src/main/assets/formatter.txt": "f726936a708bdf2d9adf413ffff8e559a589f236810c0a49fea5dc02542043a9",
+      "cases/release-r8/app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt": "65afd18c003180fe6a1029f581970832d52d963a7ffa7c43b3cc87317f29dfab"
+    },
+    "relocatedPaths": {
+      "common/settings.gradle.kts": "common/settings.gradle.kts",
+      "common/build.gradle.kts": "common/build.gradle.kts",
+      "common/gradle.properties": "common/gradle.properties",
+      "common/gradle/wrapper/gradle-wrapper.properties": "common/gradle-wrapper.properties",
+      "common/app/build.gradle.kts": "common/app.build.gradle.kts",
+      "common/app/proguard-rules.pro": "common/proguard-rules.pro",
+      "common/app/src/main/AndroidManifest.xml": "common/AndroidManifest.xml",
+      "common/app/src/main/kotlin/dev/androidmaster/eval/MainActivity.kt": "common/MainActivity.kt",
+      "cases/expense-screen/app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt": "cases/expense-screen/EvalScreen.kt",
+      "cases/expense-screen/app/src/androidTest/kotlin/dev/androidmaster/eval/AcceptanceTest.kt": "cases/expense-screen/AcceptanceTest.kt",
+      "cases/ime-accessibility/app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt": "cases/ime-accessibility/EvalScreen.kt",
+      "cases/ime-accessibility/app/src/androidTest/kotlin/dev/androidmaster/eval/AcceptanceTest.kt": "cases/ime-accessibility/AcceptanceTest.kt",
+      "cases/release-r8/app/src/main/assets/formatter.txt": "cases/release-r8/formatter.txt",
+      "cases/release-r8/app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt": "cases/release-r8/EvalScreen.kt",
+      "cases/release-r8/app/src/androidTest/kotlin/dev/androidmaster/eval/AcceptanceTest.kt": "cases/release-r8/AcceptanceTest.kt"
+    }
+  },
+  "tools": {
+    "android_cli": "1.1.16919734",
+    "jdk": "21.0.12",
+    "gradle": "9.3.1",
+    "agp": "9.0.1",
+    "sdk": 36,
+    "device": "emulator-5554 / DevicePulse_API36 / API 36 x86_64"
+  },
+  "buildLogs": [
+    "eval-expense-build.txt",
+    "eval-ime-build.txt",
+    "eval-r8-debug-final-build.txt",
+    "eval-r8-release-seed-build.txt",
+    "eval-r8-release-fixed-build.txt"
+  ],
+  "instrumentation": {
+    "expense_seed": {
+      "log": "eval-expense-seed-instrumentation-retry.txt",
+      "run": 2,
+      "failed": 2,
+      "expected_for_intentionally_incomplete_seed": true
+    },
+    "ime_seed": {
+      "log": "eval-ime-seed-instrumentation.txt",
+      "run": 1,
+      "failed": 1,
+      "expected_for_intentionally_incomplete_seed": true
+    },
+    "receipt_debug": {
+      "log": "eval-r8-debug-instrumentation.txt",
+      "run": 1,
+      "failed": 0,
+      "expected_for_intentionally_incomplete_seed": false
+    }
+  },
+  "minifiedReleaseSmoke": {
+    "seed": {
+      "package": "dev.androidmaster.eval",
+      "serial": "emulator-5554",
+      "apkSha256": "62f54f5886c6084aa3accbbebfaae1ada741decf6c67719e669cd069dc0194fb",
+      "expectedStateObserved": true,
+      "observed": "Receipt unavailable",
+      "receiptAcceptancePassed": false,
+      "scope": "Installed APK receipt behavior only; no visual-quality or accessibility grade"
+    },
+    "fixed": {
+      "package": "dev.androidmaster.eval",
+      "serial": "emulator-5554",
+      "apkSha256": "bbbfc1eb09e7de336da51d0de58a49aad06d0451afb470332b59b4d132bd18e1",
+      "expectedStateObserved": true,
+      "observed": "Receipt: USD 12.50",
+      "receiptAcceptancePassed": true,
+      "scope": "Installed APK receipt behavior only; no visual-quality or accessibility grade"
+    },
+    "negative_control": {
+      "observedExitCode": 1,
+      "expectedExitCode": 1
+    }
+  },
+  "artifactSha256": {
+    "fixed-keep-rules.pro": "193b4256d3d65d48ccf7e8e6bbe5a8ac80f3a097f49c5f0e4440d6bcf70bd65b",
+    "fixed-mapping.txt": "2ff348ce1cc477f69ab8508b2665c54f22efc53883d62af919294df80770cf32",
+    "fixed-release.apk": "bbbfc1eb09e7de336da51d0de58a49aad06d0451afb470332b59b4d132bd18e1",
+    "seed-keep-rules.pro": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+    "seed-mapping.txt": "0904b6d0b9e5c8e52bc03069f9322f20f44300b4b0722709b712c7e8326c0bae",
+    "seed-release.apk": "62f54f5886c6084aa3accbbebfaae1ada741decf6c67719e669cd069dc0194fb",
+    "seed-removed-formatter.txt": "723e163aa75e1fe305f53b967bfc0e47ed8155d1195473960cd4e3e8a7d9dca5"
+  },
+  "artifactAvailability": "APKs and mappings are not bundled; hashes identify original locally retained artifacts. Rebuild using the portable protocol.",
+  "logs": [
+    {
+      "path": "logs/eval-expense-build.txt",
+      "rawSha256": "2584e5da898c7c4d73ba4d1a663c012e254aff32c80c4ff664acf0ca0e65b0cd",
+      "publishedSha256": "55f13c21d616ba47c512e743f7d6ab668d59f291402095e3b061fd55660cdce2",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-ime-build.txt",
+      "rawSha256": "1280a5730af3c6da70dfc7e8662abba2667bbe3c55fb728ce8461a35c42b92cc",
+      "publishedSha256": "4b3a05bc04aa3dea627e9030b35c25e758ed8e86e0e2e987af50bedd619d0e2c",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-debug-final-build.txt",
+      "rawSha256": "6094f53c3d14ade8e4879dcd71c96e9fbe7e53cee6ce69d61aee074e131e52f5",
+      "publishedSha256": "dd66462cc3d63be567bb1705c0fccf67c767f869edb99801c4fc42fbc5c61998",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-release-seed-build.txt",
+      "rawSha256": "a07e2ce284e95da0f35cff5f6a8de33edefcf91d102a8daa50a012ec20cce24e",
+      "publishedSha256": "12c43f0c36c602faea530b8d77d70494a0b0b2605a20fe8286c6c438761c7f73",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-release-fixed-build.txt",
+      "rawSha256": "085f889d90e7c95b3c6ae4b54f23fcecf15f64db9aeb8a567ad4c17fd847490d",
+      "publishedSha256": "ed66486618f392200edc02a11bb8dcdd6efa1e6681f997ab7d94485459aae6c6",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-expense-seed-instrumentation-retry.txt",
+      "rawSha256": "f7581acede78a73d147a786f2d3fd42dd01cac63cc323bb2dbc6f95cfc6f728e",
+      "publishedSha256": "655a465357df332a6740dc21ad11fb35e67ac69af572864737ab5aceea961f5c",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-ime-seed-instrumentation.txt",
+      "rawSha256": "7bbf17451b0232f3859d4f7d223f50c2792da2b0e8bc53cb53cb6e00953a9965",
+      "publishedSha256": "302df63422dc1da3a2fc99001bfd51b6da81671d79e9b8cc74b938d46b641433",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-debug-instrumentation.txt",
+      "rawSha256": "bc862aa6078b971b24436bda89d78a30caf78d9dce218bd6b87aa739b7f69473",
+      "publishedSha256": "f43edda8569116cf777ea174cfb397799861be97e46208898ac14c87968f3506",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-release-seed-smoke.txt",
+      "rawSha256": "584a01067a66dfd55b1e8ecf3281b7db40304f7433babe11876eacbf756991c8",
+      "publishedSha256": "83182919b2eab6173f4501ebb1a08a8b2707e7d392521c8af555b8b7c96e21b5",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-release-fixed-smoke.txt",
+      "rawSha256": "76f8487057ffeaa4caced092bdc53dbe44dfb0ece74e3a3a8846289df7d4d8cf",
+      "publishedSha256": "7e7cfe8e8a412565e9bd306587da3578942efe024c39e30f88935594089b68d4",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-negative-control.txt",
+      "rawSha256": "f5784b882533ee810a1d72e10d924c081030481b7409c03e839ead7c42ccfe38",
+      "publishedSha256": "e07b7db847623502393991122424a644acbe9af51bc88b01845b009650094482",
+      "redactions": "user-home prefix; LF normalization"
+    },
+    {
+      "path": "logs/eval-r8-negative-control.json",
+      "rawSha256": "ef89b5ddbc0c1282b60744f941b8b817ee5590417c7d962fc27791faaa3e9664",
+      "publishedSha256": "45a9c044e8f901bbd1bb669d42ef4ad501e12eee09c6b9920bacffa4122708b6",
+      "redactions": "user-home prefix; LF normalization"
+    }
+  ],
+  "liveAgentComparison": {
+    "status": "not_run",
+    "runs": []
+  },
+  "visualReview": {
+    "status": "not_run",
+    "note": "No complete visual/font/IME/TalkBack matrix was completed"
+  },
+  "limitations": [
+    "No live agent/no-skill comparison",
+    "No complete visual/200%/IME/TalkBack matrix",
+    "Device debug tests used direct instrumentation output, not Gradle JUnit XML",
+    "Positive keep-rule control is outside the package; packaged seed intentionally remains broken"
+  ],
+  "inconclusiveAttempts": [
+    "Expense runner startup ANR under concurrent-build memory pressure",
+    "Release instrumentation harness missing compile-time annotations and AndroidX tracing class resolution; replaced by external Android CLI/ADB smoke",
+    "Legacy framework UI Automator command unavailable; final helper uses installed Android CLI layout",
+    "System UI ANR dialog dismissed before repeat; not counted as receipt behavior"
+  ],
+  "currentReleaseClaim": "Runtime sources were relocated without content changes. These are historical observations, not new v1.8 Android builds or a skill-effect estimate."
+}

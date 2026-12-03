@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "android-master",
   "displayName": "Android Master",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Android app engineering with deliberate Compose/Material 3 UI/UX, adaptive accessibility, Kotlin architecture, security, measured performance, and evidence-backed verification.",
   "homepage": "https://github.com/Prem736raj/android-master-skills",
   "repository": "https://github.com/Prem736raj/android-master-skills",

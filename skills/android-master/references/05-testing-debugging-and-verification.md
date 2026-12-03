@@ -1,5 +1,7 @@
 # Testing, Debugging & Verification Playbook
 
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Vertical-Slice TDD, Fakes & Compose v2 Test Seams · 2. Pre-Fix Evidence, Debugging & Root-Cause Tracing · 3. Proportional Verification Gate · 4. High-Risk Diff Review & Chesterton's Fence Simplification · 5. Helper Script Contracts · Evaluate app-building behavior, not only routing.
+
 > Consult `https://github.com/android/nowinandroid` for working Hilt, screenshot, and baseline-profile test setups.
 
 ---
@@ -67,6 +69,18 @@
 
 ## 3. Proportional Verification Gate
 
+### Requirement-to-Evidence Mapping
+
+For substantial features, multiple requested outcomes, security boundaries or releases, name observable acceptance criteria before implementation and match each to a suitable check. Reuse existing task notes or a short inline table; a small edit can need only one row. This is a workflow instruction, not a host-enforced completion lock.
+
+| Requirement | Proving check | Observed result and evidence |
+| :--- | :--- | :--- |
+| Draft survives recreation | Relevant instrumented recreation test | Actual test count/result and log; distinguish this from process death |
+| Save remains reachable with IME | Actual device interaction and inspected state | Device/font/window/IME configuration and capture observations |
+| Release formatter works | Same changed path in the minified APK | Command result, exact APK hash and matching mapping provenance |
+
+Use `pass`, `fail`, `blocked` or `not_run` for the check with its exact scope. A passing unrelated test does not close an uncovered requirement. Recheck after the last relevant edit; preserve a failing baseline or negative control where practical. For visual judgments, retain observations instead of converting screenshot existence into a pass. If the project already uses Gravitas or another evidence system, reuse its supported mechanism and report its actual host capabilities; installing a second runtime is not a prerequisite.
+
 - Select verification checks **proportional to risk and changed behavior** (don't claim a doc change needs a full device suite, and don't claim a single unit test covers an IPC or R8 release change).
 - **Gate**: Identify the proving Gradle/Lint/test commands → run them after your final edit → read full output & exit code → report exact scope, observed results, and any unrun checks (or host toolchain gaps).
 - **Non-Destructive Regression Sensitivity Proof**: When proving a regression test catches the bug, use an isolated git worktree, temporary test fixture, or narrowly scoped reversible edit—**never** `git reset`/`checkout`/`stash` over unrelated user changes.
@@ -100,11 +114,11 @@ python /absolute/skill/scripts/android_audit.py /target/repo --staged --fail-on-
 ### R8 Reports and Routing Fixtures
 
 - Follow [03's R8 workflow](./03-compose-performance-r8-anr.md). Install `scripts/requirements-r8.txt` into an isolated environment; `r8_report_guard.py` validates the bundled protobuf report schema and score/blast-radius references before invoking the unmodified upstream analyzer. Invalid/no-data reports exit **2**. Scores describe that report, not a universal performance grade; source ownership is heuristic and dependency caches are never editable project inputs.
-- Export local routing cases with `python /absolute/skill/scripts/export_skill_reach.py --output /temporary/queries.jsonl`. Abstention cases become `out_of_scope` with a null oracle; `neighbor_negative` in Skill Reach requires an actual other-skill oracle. Invalid local fixtures exit **2**. The bundled tests validate structure and regressions; they do not prove live skill activation or reference loading. For an empirical evaluation, discover the installed [Skill Reach](https://github.com/google/skill-reach) CLI/version and inspect invocation/file-read traces, including expected and forbidden references. Do not claim live routing was tested when only exporting fixtures.
+- Export bundled `assets/routing-evals.json` cases with `python /absolute/skill/scripts/export_skill_reach.py --output /temporary/queries.jsonl`. Abstention cases become `out_of_scope` with a null oracle; `neighbor_negative` in Skill Reach requires an actual other-skill oracle. Invalid local fixtures exit **2**. The bundled tests validate structure and regressions; they do not prove live skill activation or reference loading. For an empirical evaluation, discover the installed [Skill Reach](https://github.com/google/skill-reach) CLI/version and inspect invocation/file-read traces, including expected and forbidden references. Do not claim live routing was tested when only exporting fixtures.
 
 ## Evaluate app-building behavior, not only routing
 
-For skill maintenance, load the on-demand [app evaluation protocol](../../../evals/README.md) and [three case contracts](../../../evals/cases.json): expense screen, IME/accessibility repair, and minified-release R8 failure. `prepare_app_eval.py` creates a fresh external workspace from original fixtures plus a trusted external Gradle wrapper; it neither runs tests nor grades the result.
+For skill maintenance, load the on-demand [app evaluation protocol](../assets/evals/README.md) and [three case contracts](../assets/evals/cases.json): expense screen, IME/accessibility repair, and minified-release R8 failure. `prepare_app_eval.py` creates a fresh external workspace from original fixtures plus a trusted external Gradle wrapper; it neither runs tests nor grades the result.
 
 Keep **compilation**, **behavior**, **inspected visual quality** and **observed reference loading** as separate results. Preserve failing seed evidence, acceptance tests and final diffs; inspect actual read traces for progressive disclosure. Use an explicitly targeted emulator and preserve fresh command output/results: JUnit XML for Gradle-connected tests, raw runner output for direct instrumentation, and JSON plus APK hashes for external CLI smokes. Missing device/render/trace access remains `blocked` or `not_run`, even if the plugin's Python suite passes. These intentionally incomplete fixture sources must never be copied as production guidance. For shipping changes, also preserve [release diagnostics provenance](./03-compose-performance-r8-anr.md#production-diagnostics-and-release-provenance).
 

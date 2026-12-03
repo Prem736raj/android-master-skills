@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Export tests/routing-evals.json into google/skill-reach JSONL query fixtures.
+"""Export bundled routing cases into google/skill-reach JSONL query fixtures.
 
 Usage (from scripts/ directory or anywhere):
-  python export_skill_reach.py [--input ../../../tests/routing-evals.json] [--output queries.jsonl]
+  python export_skill_reach.py [--input custom-cases.json] [--output queries.jsonl]
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ def convert_to_skill_reach_records(evals_payload: dict) -> list[dict]:
 
 
 def main() -> int:
-    default_in = Path(__file__).resolve().parents[3] / "tests" / "routing-evals.json"
+    default_in = Path(__file__).resolve().parents[1] / "assets" / "routing-evals.json"
     parser = argparse.ArgumentParser(description="Convert routing-evals.json to google/skill-reach query JSONL.")
     parser.add_argument("--input", type=Path, default=default_in, help="Path to routing-evals.json")
     parser.add_argument("--output", type=Path, default=None, help="Output JSONL file path (default: stdout)")
@@ -59,11 +59,15 @@ def main() -> int:
         print(f"Invalid routing fixtures: {exc}", file=sys.stderr)
         return 2
     out_text = "\n".join(lines) + "\n"
-    if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(out_text, encoding="utf-8")
-    else:
-        print(out_text, end="")
+    try:
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(out_text, encoding="utf-8")
+        else:
+            print(out_text, end="")
+    except OSError as exc:
+        print(f"Could not write routing queries: {exc}", file=sys.stderr)
+        return 2
     return 0
 
 
