@@ -13,3 +13,5 @@ This standalone distribution includes unmodified Apache-2.0 R8 analyzer artifact
 The bundled license is byte-identical to upstream `LICENSE.txt`: SHA-256 `58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd`.
 
 Other referenced tools and skills are not installed or vendored by this skill. Concepts are independently expressed; no GPL-3.0 implementation or verbatim GPL prose is bundled. The full source repository maintains additional provenance in [UPSTREAM-SOURCES.md](https://github.com/Prem736raj/android-master-skills/blob/main/UPSTREAM-SOURCES.md). License notices and source attribution do not certify an app or prove skill effectiveness.
+
+Reference 07 adds original optional companion-integration guidance. Gravitas and the linked Android/Compose/design providers retain their own upstream licenses; none of their runtimes, hooks or skill implementations are bundled here.

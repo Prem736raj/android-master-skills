@@ -16,7 +16,7 @@ The output folder must be new and outside the source. Packaging emits full-plugi
 
 ## Canonical resources
 
-- Keep the entrypoint small; route to relevant headings in references 00–06. Do not duplicate manuals or make every task load the whole set.
+- Keep the entrypoint small; route to relevant headings in references 00–07. Reference 07 is conditional agentic/companion guidance; do not load it for every small edit. Do not duplicate manuals or make every task load the whole set.
 - Routing cases live in `skills/android-master/assets/routing-evals.json`.
 - Original app fixtures, their protocol and receipt helper live in `skills/android-master/assets/evals/`. `evals/check_receipt.py` is only a compatibility wrapper. Stored fixture files are flat to avoid Windows path limits; `COMMON_FILES`/`CASE_FILES` in the preparation helper project them into normal Android source sets.
 - Keep `skills/android-master/LICENSE.txt` byte-identical to the root upstream Apache license; retain standalone notices.

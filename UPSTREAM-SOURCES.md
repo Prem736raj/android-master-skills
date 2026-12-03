@@ -87,3 +87,18 @@ The December 3 read-only comparison checked metadata for 26 repositories and tar
 - [GitHub checkout](https://github.com/actions/checkout/tree/v6) and [setup-python](https://github.com/actions/setup-python/tree/v6): supported CI action versions; CI is configured, not claimed executed before publication.
 
 Runtime fixture sources were moved into skill assets without normalized-content changes. Published historical controls keep their original observation date and clearly mark model comparison and visual review as unrun. Audit JSON remains schema 1.6.0.
+
+## Unreleased agentic companion integration (checked 2026-12-03)
+
+Reference 07 is original interoperability guidance. The providers below were inspected to confirm their scope, discovery/installation boundaries and supported evidence semantics. They remain external; no skill implementation, runtime, hooks or design database is copied. Existing vendored artifact hashes and the audit schema are unchanged.
+
+| External provider | Reviewed revision | License context | Integration evidence |
+| :--- | :--- | :--- | :--- |
+| [Gravitas](https://github.com/udaysharmadev/Gravitas) | `35b8b155d0690018ea0dabfa133182ce536972c0` | MIT | [Host modes](https://github.com/udaysharmadev/Gravitas/blob/35b8b155d0690018ea0dabfa133182ce536972c0/docs/hosts.md), [receipt/freshness boundaries](https://github.com/udaysharmadev/Gravitas/blob/35b8b155d0690018ea0dabfa133182ce536972c0/docs/proof.md) |
+| [Official Android skills](https://github.com/android/skills) | `7f7b21730a605d112ca9f79b6e40105ce7b670ee` | Apache-2.0 | [Catalog installation](https://github.com/android/skills/blob/7f7b21730a605d112ca9f79b6e40105ce7b670ee/README.md) |
+| [Chris Banes' skills](https://github.com/chrisbanes/skills) | `61e9239f857da711b8e27bad7d7a684ea053f1b7` | Apache-2.0 | [Focused routing](https://github.com/chrisbanes/skills/blob/61e9239f857da711b8e27bad7d7a684ea053f1b7/skills/using-chrisbanes-skills/SKILL.md), [evaluation protocol](https://github.com/chrisbanes/skills/blob/61e9239f857da711b8e27bad7d7a684ea053f1b7/evals/README.md) |
+| [Skydoves' performance skills](https://github.com/skydoves/compose-performance-skills) | `1b32f81724c0d71fe9ef093ca44697f559fdab6e` | Apache-2.0 | [Narrow performance workflows](https://github.com/skydoves/compose-performance-skills/blob/1b32f81724c0d71fe9ef093ca44697f559fdab6e/README.md) |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f` | MIT | [Query/stack selection](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f/.claude/skills/ui-ux-pro-max/SKILL.md) |
+| [Anthropic skill evaluation](https://github.com/anthropics/skills) | `6e83444ffacecd38b93d1be8381967de84a427f6` | Upstream per-skill terms; linked only | [Baseline and blind-comparison workflow](https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/skills/skill-creator/SKILL.md) |
+
+Inspection of upstream instructions does not demonstrate live interoperation in a host. Routing fixtures and portable-install tests cover structure only; provider invocation, runtime enforcement and with/without-skill effectiveness remain unmeasured for this integration.

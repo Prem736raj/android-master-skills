@@ -228,6 +228,69 @@
       "expectNotLoaded": [
         "references/06-specialized-android-systems.md"
       ]
+    },
+    {
+      "id": "android-gravitas-agentic-feature",
+      "kind": "implicit",
+      "prompt": "Use the installed Gravitas workflow to implement offline editing in this Android app, track each acceptance criterion and verify the integrated result",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/07-agentic-workflows-and-companions.md",
+        "references/04-kotlin-architecture-and-footguns.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "android-companions-unavailable",
+      "kind": "implicit",
+      "prompt": "Implement this multi-step Kotlin Android feature with a recovery checkpoint; no Gravitas or other companion skills are installed",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/07-agentic-workflows-and-companions.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "android-resume-shared-workers",
+      "kind": "implicit",
+      "prompt": "Resume our interrupted Compose Android feature. Two workers planned edits to the same ViewModel and emulator; reconcile their work and stale test evidence first",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/07-agentic-workflows-and-companions.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "small-compose-fix-no-orchestration",
+      "kind": "implicit",
+      "prompt": "Fix the clipped label in this one Compose button using the existing theme; keep this a small local change",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/01-compose-design-and-polish.md"
+      ],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md",
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "neg-gravitas-python-server",
+      "kind": "out_of_scope",
+      "prompt": "Use Gravitas to refactor a Python server CLI; there is no Android application or Android target",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md"
+      ]
     }
   ]
 }

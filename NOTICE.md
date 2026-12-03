@@ -26,3 +26,5 @@ Copied byte-for-byte (LF bytes from commit `7f7b21730a605d112ca9f79b6e40105ce7b6
 - Android and Jetpack Compose are trademarks of Google LLC. This plugin is an independent community work and is not affiliated with, sponsored by, or endorsed by Google LLC.
 
 Standalone distributions retain their own `skills/android-master/LICENSE.txt` and `NOTICE.md`. v1.8.0 adds original release packaging, CI, portable-install tests and guidance; the upstream analyzer bytes are unchanged.
+
+The unreleased agentic-companion playbook is original integration guidance. Gravitas, official Android skills, Chris Banes' skills, Skydoves' performance skills, UI UX Pro Max and skill-evaluation references are external links, not bundled dependencies. No additional third-party code or skill text is copied; the existing vendored artifact list is unchanged.

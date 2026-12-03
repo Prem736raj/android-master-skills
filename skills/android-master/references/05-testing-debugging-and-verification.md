@@ -81,6 +81,8 @@ For substantial features, multiple requested outcomes, security boundaries or re
 
 Use `pass`, `fail`, `blocked` or `not_run` for the check with its exact scope. A passing unrelated test does not close an uncovered requirement. Recheck after the last relevant edit; preserve a failing baseline or negative control where practical. For visual judgments, retain observations instead of converting screenshot existence into a pass. If the project already uses Gravitas or another evidence system, reuse its supported mechanism and report its actual host capabilities; installing a second runtime is not a prerequisite.
 
+For companion selection, supported Gravitas modes, worker ownership and interrupted-task recovery, read only the relevant section of [07 — Agentic workflows](./07-agentic-workflows-and-companions.md).
+
 - Select verification checks **proportional to risk and changed behavior** (don't claim a doc change needs a full device suite, and don't claim a single unit test covers an IPC or R8 release change).
 - **Gate**: Identify the proving Gradle/Lint/test commands → run them after your final edit → read full output & exit code → report exact scope, observed results, and any unrun checks (or host toolchain gaps).
 - **Non-Destructive Regression Sensitivity Proof**: When proving a regression test catches the bug, use an isolated git worktree, temporary test fixture, or narrowly scoped reversible edit—**never** `git reset`/`checkout`/`stash` over unrelated user changes.

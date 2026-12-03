@@ -8,6 +8,12 @@ Android Master steers an AI coding agent through deliberate UI/UX design, ground
 
 ---
 
+## Development update — optional agentic companions (unreleased)
+
+The development checkout adds [07 — Agentic workflows and companions](skills/android-master/references/07-agentic-workflows-and-companions.md): selective Gravitas/Android specialist integration, scoped worker ownership, shared-device coordination and interruption recovery. It is available in this source tree; the published v1.8.0 ZIPs retain their original contents.
+
+These are optional workflow instructions. Companion runtimes, hooks and skills are not bundled or automatically installed, and live integration/model comparisons remain unrun.
+
 ## What's new in v1.8.0
 
 - **Portable standalone skill:** routing cases, app-evaluation fixtures and legal files now travel with the skill folder. Its default helpers work without the parent repository.
@@ -47,7 +53,7 @@ Then ask: **Use android-master to build or improve this Android feature.** For m
 
 Installing the full repository as an Antigravity plugin gives you **both**:
 
-1. The **skill** (`skills/android-master/SKILL.md` + 7 on-demand reference playbooks + helper scripts).
+1. The **skill** (`skills/android-master/SKILL.md` + on-demand reference playbooks + helper scripts).
 2. The **auto-routing rule** (`rules/android-engineering.md`) so Antigravity can discover `android-master` for relevant Android tasks. Its `model_decision` trigger loads the rule on demand; activation is not guaranteed by file presence alone.
 
 #### A. Clone with Git (easiest to keep updated)
@@ -150,6 +156,32 @@ Their absence does not block normal Android development with this skill.
 
 **Which CLI does what?** `agy` installs and validates Antigravity plugins. The separate `android` CLI operates Android projects, SDKs, emulators and app inspection. Android Master supplies guidance and bounded Python helpers; it does not bundle either CLI, the Android SDK, a JDK or an emulator. An installed `android-cli` skill supplies instructions, so discover the actual executable with `android --help` before relying on it.
 
+### Optional Agentic Companions (Development Checkout)
+
+Android Master can coordinate skills already available in the host:
+
+| Provider | Use it for |
+| :--- | :--- |
+| [Gravitas](https://github.com/udaysharmadev/Gravitas) | Scoped tasks, acceptance criteria and fresh validator evidence; Native enforcement depends on an active, supported host integration. Core supplies instructions only. |
+| [Official Android skills](https://github.com/android/skills) | Focused CLI, adaptive/insets, navigation, testing, security and release workflows. |
+| [Chris Banes' skills](https://github.com/chrisbanes/skills) | Compose component/state/focus and Kotlin API/Flow decisions. |
+| [Skydoves' performance skills](https://github.com/skydoves/compose-performance-skills) | Diagnose an evidenced Compose performance problem. |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Optional visual exploration using Compose guidance, translated into native theme tokens and semantics. |
+
+Choose a companion for a concrete need; do not install or load every provider. Existing Superpowers or other project workflows can remain the process owner. A small edit stays direct, and a missing optional companion does not block ordinary Android work.
+
+If you choose to install Gravitas Core separately, its upstream instructions use:
+
+```text
+npx skills add udaysharmadev/Gravitas --skill gravitas
+```
+
+Review the provider and the skills CLI's installation targets first. Core installation does not activate Native hooks. Use the upstream [installation guide](https://github.com/udaysharmadev/Gravitas/blob/main/docs/install.md) for host-specific setup; this repository does not modify host permissions or configuration. Official Android skills are managed separately through the installed Android CLI; inspect `android --help` and its skills commands before installing.
+
+Example with an installed companion:
+
+> Use android-master with the installed Gravitas workflow to add offline expense editing. Keep the existing UI and architecture, map acceptance criteria to real checks, and use an Android specialist only for a concrete gap. Report which runtime capabilities and checks actually ran.
+
 ---
 
 ## How to Use the Skills
@@ -200,6 +232,7 @@ To avoid flooding the model's context window, `SKILL.md` stays compact and instr
 | **04** | [`04-kotlin-architecture-and-footguns.md`](skills/android-master/references/04-kotlin-architecture-and-footguns.md) | Kotlin APIs & value classes, structured concurrency & Flow, pragmatic Android/KMP architecture, Room/SQLite migrations & Gradle traps |
 | **05** | [`05-testing-debugging-and-verification.md`](skills/android-master/references/05-testing-debugging-and-verification.md) | Vertical-slice TDD, 4-tier fakes matrix, Compose v2 test APIs, accessibility & screenshot tests, root-cause tracing, 3-strike escalation, helper script contracts |
 | **06** | [`06-specialized-android-systems.md`](skills/android-master/references/06-specialized-android-systems.md) | On-demand subsystems only: AGSL shaders (API 33+), JNI/NDK, Passkeys & Restore Credentials, WorkManager/FGS/Media3, Glance AppWidgets, Perfetto SQL, **16 KB page-size compatibility** |
+| **07** *(unreleased)* | [`07-agentic-workflows-and-companions.md`](skills/android-master/references/07-agentic-workflows-and-companions.md) | Multi-step Android work, optional Gravitas/specialists, delegation ownership, integrated verification and recovery; skip for small self-contained edits |
 
 ---
 
@@ -277,7 +310,7 @@ android-master/
 │       ├── SKILL.md                   # Core skill entrypoint
 │       ├── LICENSE.txt / NOTICE.md    # Legal files retained by standalone installs
 │       ├── assets/                    # Canonical evaluation fixtures and routing cases
-│       ├── references/                # On-demand playbooks (00 through 06)
+│       ├── references/                # On-demand playbooks (00–06 released; 07 in development)
 │       └── scripts/                   # Audit, R8 guard, eval prep & Skill Reach helpers
 ├── evals/                             # Study plan, historical results and compatibility entrypoint
 ├── scripts/                           # Structural validation and release packaging
@@ -288,6 +321,13 @@ android-master/
 ---
 
 ## Release History
+
+### Unreleased — agentic companion integration
+
+- Added an original, conditional playbook for Gravitas and external Android/Compose/design specialists.
+- Added worker/file/device ownership, integration verification and resume guidance while preserving the direct path for small changes.
+- Added routing evaluation cases for optional companions, simple-task restraint and non-Android exclusions. These fixtures do not establish live activation or model performance.
+- No companion code, hooks or new runtime dependencies are bundled. Plugin release and audit-schema versions remain unchanged until a separate release is prepared.
 
 ### v1.8.0 changes — 2026-12-03
 
