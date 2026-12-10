@@ -28,3 +28,7 @@ Copied byte-for-byte (LF bytes from commit `7f7b21730a605d112ca9f79b6e40105ce7b6
 Standalone distributions retain their own `skills/android-master/LICENSE.txt` and `NOTICE.md`. v1.8.0 adds original release packaging, CI, portable-install tests and guidance; the upstream analyzer bytes are unchanged.
 
 The unreleased agentic-companion playbook is original integration guidance. Gravitas, official Android skills, Chris Banes' skills, Skydoves' performance skills, UI UX Pro Max and skill-evaluation references are external links, not bundled dependencies. No additional third-party code or skill text is copied; the existing vendored artifact list is unchanged.
+
+The v1.9.0 candidate adds original Android guidance and manual evaluation cases informed by the pinned December 10 research in `UPSTREAM-SOURCES.md`, including Gravitas, Chris Banes, Matt Pocock, Superpowers, Addy Osmani, official Android skills and Anthropic's skill-creator. No additional upstream implementation, wrapper, runtime or skill text is vendored. Linked sources retain their own licenses; the original R8 artifact hashes are unchanged.
+
+The broader December 10 review in [RESEARCH-REVIEW.md](RESEARCH-REVIEW.md) records additional design/engineering sources and user-feedback limitations. Its original Android adaptations and manual scenarios do not bundle the reviewed catalogs or their runtimes. Consult the pinned per-path license context before separately importing upstream content.

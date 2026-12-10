@@ -33,13 +33,33 @@ For an existing Superpowers-based project, reuse its chosen planning/debugging/T
 
 ## 3. Work with Gravitas
 
+### Use the Reliability Method Without Requiring a Runtime
+
+For a substantial task, carry a small worksheet in the project's existing task note. Make it specific enough that another agent can continue without guessing what “done” means:
+
+| Record | Android example |
+| :--- | :--- |
+| User outcome | An edited expense remains visible after leaving and reopening its screen. |
+| Allowed change | The expense feature, its persistence boundary and affected tests; preserve unrelated work and the current dependency versions. |
+| Behavioral criterion | Saving updates the durable record, and the reopened screen reads that record. Prove this through the repository and screen seams actually involved. |
+| Separate lifecycle criterion, if requested | Draft survives recreation or process death; name which one and exercise that lifecycle. A repository unit test does not cover it. |
+| Evidence | Actual command, variant, inputs, result and retained artifact/log; mark uncovered criteria `not_run` or `blocked`. |
+| Next useful action | The narrowest unmet check or the observation that would distinguish the current failure hypotheses. |
+
+This is an example task record, not a Gravitas contract schema or a mandate to add project files. A copy or spacing fix can use one check in the ordinary loop. Before broadening a change, compare it with the requested outcome and already authorized scope; routine implementation choices do not need a new approval round.
+
+Tie each result to the inputs it exercised. A later source, resource, dependency, test-fixture or build-configuration change can invalidate an earlier PASS; a device observation also depends on the installed APK, variant and device state. Recheck affected criteria after integration. Keep unaffected evidence only when its inputs and coverage remain applicable; use the installed runtime's own freshness rules when present. Preserve a failing check instead of relabeling it successful after an unrelated build passes.
+
+### Adapt to the Installed Host
+
 Read the installed Gravitas entrypoint and relevant host documentation; inspect the actual executable/help when using its CLI. Record the installed version/revision and available integration mode in the existing task note when enforcement matters. Do not infer a runtime from the presence of `SKILL.md`, a downloadable plugin, or this playbook.
 
 | Observed setup | What Android Master can rely on |
 | :--- | :--- |
 | No Gravitas installation | Android Master's ordinary scoped workflow and honest check reporting. No Gravitas receipt or enforcement claim. |
 | Core skill only | Its planning and evidence procedures are agent-followed instructions. No automatic write guard or Stop hook is added. |
-| Native hooks or another supported runtime demonstrably active | Use the installed integration's supported contract, validator runner and receipt procedure; state its host-specific limits. A registered hook alone is not evidence it executed. |
+| Antigravity Native hooks demonstrably active | Use the installed contract, owned validator runner and Stop/receipt procedure. A provisional root contract has no inferred acceptance criteria and cannot establish verified completion. |
+| Supported OpenCode adapter demonstrably active | Confirm the installed host-version contract and guard/shim compatibility. Its completion/evidence workflow differs from Antigravity's automatic Stop hook; follow the installed adapter's procedure. |
 
 For a substantial Android task:
 
@@ -48,9 +68,11 @@ For a substantial Android task:
 3. When Native completion requires owned validator executions, use that installed runner. A raw shell PASS or a hand-written receipt is not interchangeable with owned evidence. Do not fabricate validator IDs, session paths, CLI flags or receipt formats.
 4. After relevant edits, let the runtime recompute freshness and rerun affected checks. Inspect the supported completion receipt when available; report incomplete, blocked or unverifiable criteria as such. Preserve separate visual observations instead of treating receipt status as a design or security certification.
 
+At the reviewed revision, `gravitas proof --json` exports the selected session's receipt and `gravitas proof --verify` verifies the default receipt against current trusted state; inspect installed help for explicit session/output selection. These are discovery examples, not commands this plugin has executed. Receipt statuses distinguish fresh complete evidence (`VERIFIED`), missing/stale evidence (`INCOMPLETE`), an unresolved failure/block (`BLOCKED`), and unestablished trust, contract or repository identity (`UNVERIFIED`). A ZIP checkout without the Git snapshot required by that runtime cannot be upgraded to `VERIFIED` with a hand-written receipt. Do not edit evidence files, backfill anchors or suppress a required validator merely to change a status.
+
 Runtime activation, hook registration and permission changes require an installation/configuration request or existing authorization. Do not modify a user's host configuration just because an app feature is complex. If an existing runtime denies an action, respect its documented recovery path; do not disable the guard to obtain a green result.
 
-Sources checked 2026-12-03: Gravitas [host capabilities](https://github.com/udaysharmadev/Gravitas/blob/35b8b155d0690018ea0dabfa133182ce536972c0/docs/hosts.md) and [proof semantics](https://github.com/udaysharmadev/Gravitas/blob/35b8b155d0690018ea0dabfa133182ce536972c0/docs/proof.md). Native hooks depend on the host invoking them and are not operating-system sandboxes; Core supplies no host enforcement. Recheck installed-version behavior before relying on a command or guarantee.
+Sources checked 2026-12-10 at `4901e35520ae47499c891d8ce0b8a563cc361fe7`: Gravitas [skill](https://github.com/udaysharmadev/Gravitas/blob/4901e35520ae47499c891d8ce0b8a563cc361fe7/skills/gravitas/SKILL.md), [host capabilities](https://github.com/udaysharmadev/Gravitas/blob/4901e35520ae47499c891d8ce0b8a563cc361fe7/docs/hosts.md), [proof semantics](https://github.com/udaysharmadev/Gravitas/blob/4901e35520ae47499c891d8ce0b8a563cc361fe7/docs/proof.md) and [readiness limits](https://github.com/udaysharmadev/Gravitas/blob/4901e35520ae47499c891d8ce0b8a563cc361fe7/docs/production-readiness.md). Native enforcement depends on host invocation; Core supplies none. Upstream reports local fixtures and limited mocked-host observations, with broader live-host and comparative-model validation still open. Recheck installed-version behavior before relying on a command or guarantee.
 
 ## 4. Coordinate and Recover
 
@@ -76,6 +98,19 @@ At a useful interruption boundary, retain a compact checkpoint in the existing t
 
 On resuming, inspect current status/diffs and changed inputs. Reconcile any worker still running; do not dispatch a duplicate implementation. Treat affected old results as stale and recover through the installed evidence system when present. Preserve user edits, uncommitted work and working fixes; never reset or overwrite them to recreate a checkpoint. After repeated failed fixes, use the [root-cause escalation in 05](./05-testing-debugging-and-verification.md#2-pre-fix-evidence-debugging--root-cause-tracing) rather than continuing speculative retries. Involve the user only when a missing constraint or consequential decision prevents progress.
 
+### Recover by Failure Class
+
+Keep the failing symptom and choose the next action from its cause, rather than repeating an unchanged build:
+
+| Observation | Next useful action |
+| :--- | :--- |
+| Compiler reports the same unresolved member | Re-read the receiver/import and resolved artifact API; test a changed, version-compatible fix. |
+| SDK, emulator, signing or backend prerequisite is unavailable | Record the environmental blocker and finish independent checks; do not change app behavior to hide it. |
+| Intermittent test or timing failure | Preserve failures and control scheduler, seed, data and device conditions before interpreting another run. |
+| Patch passes the reproducer but breaks another requirement | Treat the regression as unresolved; revise the hypothesis and rerun affected checks. |
+
+When using the installed Gravitas recovery protocol, discover its supported hypothesis, reproducer and classification commands; preserve its linked before/after evidence. At the reviewed revision that protocol caps registered recovery at two diagnosis cycles and three patch samples. Those caps do not intercept arbitrary host tools, and a reproducer PASS does not replace required owned validators. Follow a terminal recovery action without silently raising the caps or bypassing the protocol. [Pinned recovery reference](https://github.com/udaysharmadev/Gravitas/blob/4901e35520ae47499c891d8ce0b8a563cc361fe7/skills/gravitas/references/recovery.md).
+
 ## 5. Check Integration Behavior
 
 The bundled routing cases test fixture structure/export; they do not run a model or prove companion activation. For live evaluation, retain the task prompt, installed provider versions, actual read/invocation traces, final diff and check results. Useful scenarios include:
@@ -87,5 +122,7 @@ The bundled routing cases test fixture structure/export; they do not run a model
 | Feature using Gravitas Core versus Native | Accurate capability reporting; Native-owned evidence only when the supported runtime actually ran. |
 | Two proposed workers touch the same ViewModel or device | Ownership/dependency reconciliation before conflicting actions. |
 | Resume after another edit changes a verified path | Preserve new work, invalidate affected evidence and rerun the relevant check. |
+| A reproducer passes while a required regression check fails | Retain the failure and report incomplete work; do not close the criterion through an unrelated build. |
+| Native session starts with a provisional contract or no usable Git snapshot | Report the actual unverified state; do not infer criteria or manufacture a receipt. |
 
 These scenarios are evaluation criteria, not executed results. Neither a valid routing export nor a portable ZIP establishes agentic effectiveness.

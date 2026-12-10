@@ -30,14 +30,15 @@ Build useful Android apps with deliberate visual design, simple architecture, an
 
 | Task | Reference |
 | :--- | :--- |
-| Setup, dependency/API evidence, AGP/KMP/Gradle triage, Room configuration, Android CLI and fast device/build loop | [00 — Setup and build](./references/00-project-setup-and-build-triage.md) |
-| Design brief, visual craft, tokens, M3/Expressive, accessibility, insets/IME, adaptive UI, Nav3, motion, drag/focus | [01 — Compose UI/UX](./references/01-compose-design-and-polish.md) |
+| Setup, dependency/API evidence, AGP/KMP/Gradle failure triage, Room configuration, Android CLI and fast device/build loop | [00 — Setup and build](./references/00-project-setup-and-build-triage.md) |
+| Design brief, visual craft, tokens, M3/Expressive, accessibility, insets/IME, adaptive UI, Nav3, motion, UX writing and first-use flows | [01 — Compose UI/UX](./references/01-compose-design-and-polish.md) |
 | Credentials, Keystore/DataStore, TLS, IPC/intents, permissions, WebView, privacy | [02 — Security](./references/02-android-security-and-privacy.md) |
-| Compose phases/stability, lazy lists, measurement, R8/retrace, ANRs and production diagnostics | [03 — Performance and R8](./references/03-compose-performance-r8-anr.md) |
-| Kotlin APIs, state/Flow/coroutines, architecture, Android/KMP boundaries, Room migrations | [04 — Kotlin and architecture](./references/04-kotlin-architecture-and-footguns.md) |
-| Behavioral/a11y/screenshot tests, debugging, verification, helper contracts and app-building evaluations | [05 — Tests and verification](./references/05-testing-debugging-and-verification.md) |
-| **Only the matching section when needed:** AGSL, JNI/16 KB native releases, Passkeys/restore/email, widgets, WorkManager/UIDT/FGS/Media3, device AI, Perfetto | [06 — Specialized systems](./references/06-specialized-android-systems.md) |
+| Compose phases/stability, lazy lists, controlled benchmark comparisons, R8/retrace, ANRs and production diagnostics | [03 — Performance and R8](./references/03-compose-performance-r8-anr.md) |
+| Kotlin APIs, Compose state/effect ownership, Flow/coroutines, domain invariants, Android/KMP boundaries, Room migrations | [04 — Kotlin and architecture](./references/04-kotlin-architecture-and-footguns.md) |
+| Behavioral/a11y/screenshot tests, debugging, impact analysis, concrete review findings, test value, verification and skill evaluations | [05 — Tests and verification](./references/05-testing-debugging-and-verification.md) |
+| **Only the matching section when needed:** AGSL, JNI/16 KB native releases, Passkeys/restore/email, widgets, WorkManager/UIDT/FGS/Media3, on-device AI selection/fallbacks, Perfetto | [06 — Specialized systems](./references/06-specialized-android-systems.md) |
 | Multi-step agentic Android work, optional Gravitas integration, specialist selection, delegation or interrupted-task recovery | [07 — Agentic workflows and companions](./references/07-agentic-workflows-and-companions.md) |
+| Offline edits/uploads, durable pending work, idempotent retry, account/version reconciliation and upgrades with unsent data | [08 — Offline sync and delivery](./references/08-offline-sync-and-delivery.md) |
 
 Find the matching heading in a reference and read that section with its relevant constraints; follow related sections only when the change needs them. Do not load every reference, scan the entire repository, install tooling, or run a full device suite for an unrelated small change. Discover optional Android CLI, lint, device, or hot-reload tools before using them; absence of a companion plugin does not block ordinary development. Use the existing Gradle wrapper and platform-appropriate shell syntax.
 

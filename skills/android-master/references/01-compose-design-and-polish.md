@@ -1,6 +1,6 @@
 # Jetpack Compose UI Design, Polish & Anti-AI-Slop Playbook
 
-> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 0. Design Intent -> Working Screen -> Visual Review · 1. Anti-AI-Slop Visual Craft & Material 3 Tokens · 2. Composable API & Slot Design · 3. Edge-to-Edge, Insets, Adaptive Layouts, Navigation 3 & Predictive Back · 4. Animations & Custom Drawing · 5. Selected Compose Visual & Interaction Pitfalls.
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 0. Design Intent -> Working Screen -> Visual Review · 1. Anti-AI-Slop Visual Craft & Material 3 Tokens · 2. Composable API & Slot Design · 3. Edge-to-Edge, Insets, Adaptive Layouts, Navigation 3 & Predictive Back · 4. Animations & Custom Drawing · 5. Selected Compose Visual & Interaction Pitfalls · 6. Comprehension, First Use and Task Continuity.
 
 > **Version check required:** Verify resolved Compose UI, Material 3, Navigation 3, and `compileSdk` versions in `libs.versions.toml` / `dependencyInsight` before using version-gated APIs. Enforce component/modifier lint contracts via `https://github.com/slackhq/compose-lints` where compatible.
 
@@ -149,3 +149,32 @@ Use this section when navigation is actually needed or the project already uses 
 8. **Lazy Spacing & Drag-Reorder**: Keep `if` checks *outside* `LazyColumn` `item {}` blocks (empty `item {}` slots still receive `Arrangement.spacedBy` gaps). For drag-reorder lists, coordinate gesture detection cleanly so scrolling isn't blocked (handling cancellation, auto-scroll when needed, `zIndex(1f)` + `graphicsLayer`, and committing on drag end), and provide `CustomAccessibilityAction` alternatives for keyboard/TalkBack users.
 9. **Theme-Scope & Inset Siblings**: Compose `Dialog`s within the same composition tree inherit caller `CompositionLocal`s/`MaterialTheme`, whereas independent root windows (`ComposeView`, `DialogFragment`, Service overlays, AppWidgets) do not unless wrapped explicitly. Inset consumption flows parent → child only (zero `WindowInsets(0)` on lower stacked bars while keeping horizontal cutouts via `WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)`).
 10. **Editable Drafts & Slider Extremes**: Key editable drafts by record identity + explicit reset policy (never silently clobber unsaved edits on every upstream refresh); choose explicit confirm or guarded focus-loss auto-save deliberately. Ensure `Slider` `valueRange` (or `SliderState` in M3 `1.2.0+` / `1.5.0`) covers stored/migrated values so taps don't clamp real data; trigger haptics/confetti from tap handlers rather than async boolean edges.
+
+## 6. Comprehension, First Use and Task Continuity
+
+### Make Each Message Explain the Actual Outcome
+
+Review the affected flow's language alongside its behavior. Use the same product term across controls, validation and confirmation; name an action's object when the surrounding context is insufficient. A destructive confirmation should identify the affected object and scope, rather than ask an ambiguous yes/no question. Preserve established domain terminology and factual/legal meaning.
+
+| Observed state | Information the user needs |
+| :--- | :--- |
+| Local save completed; upload pending | Distinguish saved on this device from accepted remotely; do not announce completion of an unfinished operation. |
+| Validation failed | Identify the field and how to correct it; retain entered values and keep the explanation associated with that field. |
+| Request failed; cause unknown | State the failed operation and available recovery without inventing a cause, completion time or progress percentage. |
+| Action unavailable | Explain the relevant prerequisite near the action when it would otherwise be unclear; offer a usable alternative where one exists. |
+
+Keep visible labels and accessibility names consistent. Announce meaningful status changes without flooding TalkBack with every progress tick; prefer polite announcements unless the event warrants interruption. Test complete localized messages, plurals and dynamic values in context. This extends [Impeccable's clarity workflow](https://github.com/pbakaus/impeccable/blob/6b31da1dc1b88259f599e00dd33099cf17b0dda2/skill/reference/clarify.md) with [Compose semantics](https://developer.android.com/develop/ui/compose/accessibility/semantics); a wording change alone cannot fix an incorrect operation state.
+
+### Reach First Value Without Forcing a Tour
+
+For requested onboarding or an observed first-use obstacle, identify the first useful task and remove unnecessary prerequisites. Reuse an empty state or contextual hint before adding tutorial screens. Keep optional teaching dismissible and honor its dismissal in the appropriate account/feature scope; another account's completion must not hide required guidance. A fresh screen does not automatically need onboarding, sample data, analytics or an account flow.
+
+Ask for a runtime permission when the user enters the feature that needs it. Explain its effect and preserve cancellation or denial as a usable state; do not repeatedly prompt on every recomposition or block unrelated features. Recheck actual permission/capability state rather than treating a dismissed explanation as a granted permission. See [Android permission UX](https://developer.android.com/training/permissions/requesting) and [02's permission boundaries](./02-android-security-and-privacy.md#3-ipc-intents-permissions-providers-services--deep-links).
+
+The approach is informed by [contextual onboarding](https://github.com/pbakaus/impeccable/blob/6b31da1dc1b88259f599e00dd33099cf17b0dda2/skill/reference/onboard.md) and [UI UX Pro Max's outcome-focused guidance](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/7a2be2524d438f1b9518172cdefcafde63d8ef9a/.claude/skills/ui-ux-pro-max/SKILL.md). Apply the useful decision pattern, not web libraries, pixel defaults or mandatory design-system generation.
+
+### Preserve the Task When Motion or Work Is Interrupted
+
+Keep the final state, controls and success/error meaning usable with system animations disabled. Inspect custom loops, shaders and decorative motion separately rather than assuming a standard transition's behavior covers them. Rapid repeated input, navigation away and returning during an operation must not strand a hidden action, steal focus or announce stale success. Check the resolved [motion-duration contract](https://developer.android.com/reference/kotlin/androidx/compose/ui/MotionDurationScale) before introducing custom handling.
+
+Exercise first use, dismissal/return, denial and recovery only where affected; inspect normal and disabled-animation states for changed motion. Record observations rather than infer completion from a static screenshot. The optional [design workflow cases](../assets/evals/design-workflow-cases.md) are maintenance inputs, not executed UX or device evidence. Sources checked 2026-12-10; no upstream workflow runtime is bundled.

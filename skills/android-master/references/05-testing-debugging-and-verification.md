@@ -1,6 +1,6 @@
 # Testing, Debugging & Verification Playbook
 
-> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Vertical-Slice TDD, Fakes & Compose v2 Test Seams · 2. Pre-Fix Evidence, Debugging & Root-Cause Tracing · 3. Proportional Verification Gate · 4. High-Risk Diff Review & Chesterton's Fence Simplification · 5. Helper Script Contracts · Evaluate app-building behavior, not only routing.
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Vertical-Slice TDD, Fakes & Compose v2 Test Seams · 2. Pre-Fix Evidence, Debugging & Root-Cause Tracing · 3. Proportional Verification Gate · 4. High-Risk Diff Review & Chesterton's Fence Simplification (including review feedback) · 5. Helper Script Contracts · Evaluate app-building behavior, not only routing · Improve the skill with held-out workflow cases.
 
 > Consult `https://github.com/android/nowinandroid` for working Hilt, screenshot, and baseline-profile test setups.
 
@@ -94,7 +94,27 @@ For companion selection, supported Gravitas modes, worker ownership and interrup
 - **Lightweight Adversarial Check (High-Risk Diffs Only)**: For security boundaries, concurrency, DB migrations, or tricky invariants, re-read **only the final diff + stated contract** skeptically (ignoring your earlier implementation narrative), checking **Spec Compliance** separately from **Code Standards** (Fowler smells like *Middle Man*, *Primitive Obsession*, *Shotgun Surgery*).
 - **Chesterton's Fence Simplification**: Before rewriting or deleting working code, inspect callers, error paths, pinning tests, and `git blame` rationale. Scan for (1) existing helpers to reuse, (2) flatter control flow, (3) dead/redundant work, and (4) cleaner clarity—changing **one piece at a time** while keeping behavior and error semantics intact.
 
+### Trace Impact and Make Findings Reproducible
+
+For a cross-module change or risky data/interface boundary, follow actual callers and consumers before editing. Include affected Room schemas, serialized payloads, background workers, generated/merged artifacts and the release variant where relevant. Use the existing task note for uncertainties and proving checks; directory names alone do not establish dependencies. After implementation, compare this affected surface with the actual diff and investigate unplanned changes. Adapted from [change-impact](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/change-impact/SKILL.md).
+
+Name the snapshot being reviewed: committed range, index, working tree and untracked files are different inputs. Review the candidate that will ship, including new files; do not interpret an empty committed diff as an unchanged working tree. One path may affect UI, tests and persistence together. A [historical diff-scope report](https://github.com/garrytan/gstack/issues/2299) illustrates that failure class; it does not establish a current upstream defect.
+
+For each defect finding, state the triggering input/state, observed or demonstrable wrong behavior, source location, user consequence and smallest adequate correction. Judge load against the real product: a finite local list and an unbounded shared queue need different evidence. Label unverified concerns and areas not checked rather than inventing findings from style preferences. Search callers, dynamic/configuration references and relevant history before declaring behavior dead. This follows the evidence standard in [Ponytail audit](https://github.com/DietrichGebert/ponytail/blob/386199a97450e45314772049c268b9a7f1312380/skills/ponytail-audit/SKILL.md).
+
+### Check That Tests Protect a Real Failure
+
+Before adding or removing a test, name its observable contract, a plausible regression that should fail it, overlap with existing coverage and the real production boundary it exercises. Extend an existing table/fixture when that covers the gap. Avoid adding production-only exports, flags or injection hooks that no actual caller needs just to test private mechanics.
+
+When practical, show the regression fails for the relevant broken behavior and passes after repair, using an isolated fixture or scoped reversible change. A fixture/import/environment failure is not evidence that an assertion detected the bug. Preserve useful protocol, migration, packaging and screenshot contracts even when they inspect exact output; meaningful goldens are not automatically low-value tests. A fake backend can prove retry/state behavior while leaving provider acceptance unverified. Report that limit explicitly. Derived from [test-audit's value criteria](https://github.com/garrytan/gstack/blob/3d086382832aa8835f8c9f0d30fe4e0db19f469e/test-audit/SKILL.md); no test-deletion sweep or external runner is required.
+
 ---
+
+### Evaluate Review Feedback Against This App
+
+Turn each review suggestion into a checkable claim before editing: affected behavior, source location, supported versions and proposed evidence. Check callers and existing decisions; a confident reviewer or newer documentation does not establish that an API exists in the resolved artifact. Explain a declined suggestion using project evidence, and apply justified fixes within the requested scope. Clarify only consequential ambiguity; continue independent, understood work.
+
+For example, a recommendation to migrate a working screen to a newer effect API needs its dependency/SDK requirements checked first. A compatibility-preserving fix can be preferable to a toolchain migration the user did not request. After an accepted change, rerun the check covering that claim. Distinguish correctness findings from optional preferences. This adapts [evidence-based review reception](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review/SKILL.md) to Android's artifact and lifecycle boundaries.
 
 ## 5. Helper Script Contracts
 
@@ -123,4 +143,14 @@ python /absolute/skill/scripts/android_audit.py /target/repo --staged --fail-on-
 For skill maintenance, load the on-demand [app evaluation protocol](../assets/evals/README.md) and [three case contracts](../assets/evals/cases.json): expense screen, IME/accessibility repair, and minified-release R8 failure. `prepare_app_eval.py` creates a fresh external workspace from original fixtures plus a trusted external Gradle wrapper; it neither runs tests nor grades the result.
 
 Keep **compilation**, **behavior**, **inspected visual quality** and **observed reference loading** as separate results. Preserve failing seed evidence, acceptance tests and final diffs; inspect actual read traces for progressive disclosure. Use an explicitly targeted emulator and preserve fresh command output/results: JUnit XML for Gradle-connected tests, raw runner output for direct instrumentation, and JSON plus APK hashes for external CLI smokes. Missing device/render/trace access remains `blocked` or `not_run`, even if the plugin's Python suite passes. These intentionally incomplete fixture sources must never be copied as production guidance. For shipping changes, also preserve [release diagnostics provenance](./03-compose-performance-r8-anr.md#production-diagnostics-and-release-provenance).
+
+## Improve the Skill with Held-Out Workflow Cases
+
+When changing Android Master, use the [manual workflow cases](../assets/evals/workflow-cases.md) to assess decisions that app compilation alone misses. Select realistic prompts before revising guidance, hold some unseen variations aside, and compare the same model/harness, initial artifacts and budget with and without the skill. Keep tuning prompts separate from held-out prompts; do not edit an oracle after seeing an inconvenient result. Add a variation from a demonstrated failure rather than accumulating generic instructions.
+
+Record actual tool/read traces, changed files, observed outcomes and unnecessary work. Keep failures, incomplete runs, token/time cost and tool-access differences visible. A review-only case can assess diagnosis and restraint but cannot establish a working runtime fix. Require app/device evidence for behavior claims. Use repeat trials and blinded output review when feasible within existing authorization and budget; this file does not start agents or purchase API runs. Report unrun comparisons plainly.
+
+The [skill evaluation approach](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md) informs this maintenance loop. Portable files and Python regression passes establish packaging/helper behavior; comparative skill effectiveness requires recorded live evaluations.
+
+For the matching new scope, use the [design/first-use cases](../assets/evals/design-workflow-cases.md) or [offline/delivery cases](../assets/evals/offline-workflow-cases.md). Do not load all catalogs for an ordinary app edit; these are manual evaluation inputs, not extra cases executable by `prepare_app_eval.py`.
 

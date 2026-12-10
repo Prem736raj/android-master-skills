@@ -16,7 +16,7 @@ The output folder must be new and outside the source. Packaging emits full-plugi
 
 ## Canonical resources
 
-- Keep the entrypoint small; route to relevant headings in references 00–07. Reference 07 is conditional agentic/companion guidance; do not load it for every small edit. Do not duplicate manuals or make every task load the whole set.
+- Keep the entrypoint small; route to relevant headings in references 00–08. References 07 (agentic companions) and 08 (offline sync/delivery) are conditional; do not load them for unrelated small edits. Do not duplicate manuals or make every task load the whole set.
 - Routing cases live in `skills/android-master/assets/routing-evals.json`.
 - Original app fixtures, their protocol and receipt helper live in `skills/android-master/assets/evals/`. `evals/check_receipt.py` is only a compatibility wrapper. Stored fixture files are flat to avoid Windows path limits; `COMMON_FILES`/`CASE_FILES` in the preparation helper project them into normal Android source sets.
 - Keep `skills/android-master/LICENSE.txt` byte-identical to the root upstream Apache license; retain standalone notices.
@@ -38,6 +38,8 @@ Published [fixture controls](evals/results/fixture-controls-2026-12-02.json) are
 For bugs, include the smallest prompt/reproduction, expected versus actual behavior, versions, installation mode and redacted evidence. For guidance changes, explain the observed failure, why the advice changes a decision, how it was checked and what remains unverified.
 
 ## Release documentation checklist
+
+The current `1.9.0` manifest identifies an **unreleased candidate**. Keep published v1.8.0 download links and historical results intact until v1.9.0 assets actually exist. Candidate packages must be described as local previews. Review the new [workflow cases](skills/android-master/assets/evals/workflow-cases.md) alongside routing and app cases; do not count a Markdown scenario as an executed evaluation.
 
 - Update `plugin.json` for a new plugin release; keep the audit's independent schema version unchanged unless its contract changes.
 - Update the README's **What's new**, release table, versioned download links, installation examples, repository layout label and **Release History** together. Describe user-visible changes and link to detailed evidence; do not turn planned work into a shipped feature.

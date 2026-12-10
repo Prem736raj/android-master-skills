@@ -15,3 +15,7 @@ The bundled license is byte-identical to upstream `LICENSE.txt`: SHA-256 `58d1e1
 Other referenced tools and skills are not installed or vendored by this skill. Concepts are independently expressed; no GPL-3.0 implementation or verbatim GPL prose is bundled. The full source repository maintains additional provenance in [UPSTREAM-SOURCES.md](https://github.com/Prem736raj/android-master-skills/blob/main/UPSTREAM-SOURCES.md). License notices and source attribution do not certify an app or prove skill effectiveness.
 
 Reference 07 adds original optional companion-integration guidance. Gravitas and the linked Android/Compose/design providers retain their own upstream licenses; none of their runtimes, hooks or skill implementations are bundled here.
+
+The v1.9.0 candidate adds independently worded build, state/effects, benchmark, review, AI-selection and reliability guidance plus manual workflow evaluation cases. Pinned source revisions and inclusion decisions are recorded in the repository provenance manifest linked above. External skill authors retain their original licenses; no additional third-party code or skill text is included.
+
+Further original adaptations cover UX comprehension/first use, offline synchronization, change impact, test value and CI evidence. The repository's [broader research review](https://github.com/Prem736raj/android-master-skills/blob/main/RESEARCH-REVIEW.md) records the additional pinned sources and external-feedback limits; none of their implementations or runtime machinery is included in this standalone skill.

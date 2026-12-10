@@ -1,6 +1,6 @@
 # Kotlin Idioms, Clean Architecture & Room Traps Playbook
 
-> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Kotlin API Design, Value Classes & Control Flow · 2. Structured Concurrency & Flow Primitives · 3. Clean Android/KMP Architecture Without Bloat · 4. Room, SQLite & Gradle Traps.
+> **Read selectively:** Find the matching `##` heading below, then read its constraints and required cross-references. Sections: 1. Kotlin API Design, Value Classes & Control Flow · 2. Structured Concurrency & Flow Primitives · 3. Clean Android/KMP Architecture Without Bloat (including domain meaning) · 4. Room, SQLite & Gradle Traps · 5. Compose State and Effect Lifetimes.
 
 > Discover whether the project already configures `https://github.com/detekt/detekt` and run its configured Gradle tasks (respecting its baseline) instead of relying solely on regex checks.
 
@@ -40,6 +40,12 @@
 - **Deep Modules & The Deletion Test**: Prefer deep modules (narrow interface, rich hidden implementation). Apply the **Deletion Test** to `UseCase`s and helpers: if deleting a `UseCase` removes complexity instead of concentrating it, delete it and call the repository directly. For consequential new interfaces, compare distinct design shapes on depth, locality, and seam placement.
 - **KMP Boundaries**: Keep `commonMain` free of platform types (`Context`, `Activity`, `Uri`, `Bundle`, `UIViewController`). Use `expect`/`actual` for simple compile-time bindings and a common `interface` + DI platform binding whenever tests need fakes, runtime choice, or lifecycle ownership.
 
+### Preserve Domain Meaning Across Boundaries
+
+Before changing a consequential model, read existing terminology and decisions. Follow one concrete scenario across API payload, Room entity and displayed state: does "saved" mean persisted locally, queued for upload, or confirmed remotely? Preserve distinct meanings when they change user behavior. Give each invariant a real owner and test its boundary, including a failed write or retry when relevant; renaming fields alone cannot settle a product ambiguity.
+
+Reuse the project's glossary or decision notes when they exist. Add a short term definition only when resolving an actual ambiguity, and an architecture decision only for a costly, non-obvious tradeoff with real alternatives. A small feature needs no new documentation hierarchy or domain layer. [Domain-modeling source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/domain-modeling/SKILL.md).
+
 ---
 
 ## 4. Room, SQLite & Gradle Traps
@@ -62,3 +68,21 @@
 
 ### Gradle Early Configuration-Resolution Trap
 If adding a dependency triggers *"cannot mutate configuration after child `runtimeClasspath` was resolved"*, a plugin is resolving configurations during `apply()`. Bisect with `--no-configuration-cache :<mod>:tasks`, check `plugins {}` order, and run `dependencyInsight` per configuration for `strictly` transitive pins.
+
+## 5. Compose State and Effect Lifetimes
+
+For stale callbacks, duplicate navigation, reset input or leaking listeners, inventory the affected state and imperative work. Assign each value to the lowest owner that can preserve its required lifetime. Keep focus, scroll and animation runtime objects with composition or a UI state holder; keep durable screen data and business operations in their existing screen/data owner.
+
+When a screen needs a wiring boundary, expose plain content accepting state and callbacks, callable with sample data without a ViewModel, repository or navigation controller. Keep lifecycle collection in the wiring composable. Add Preview tooling only if already available or needed within scope; the rendering seam does not require an annotation.
+
+| Work | Lifetime choice |
+| :--- | :--- |
+| UI coroutine following an item, query or owner | `LaunchedEffect` keyed by that identity; replacement cancels old work. |
+| Click-triggered UI suspension, such as a snackbar | Launch from the callback using `rememberCoroutineScope`. |
+| Observer/listener registration | `DisposableEffect` with matching removal in `onDispose`; key the actual registration owner. |
+| Publish a value after successful composition | `SideEffect`; not a durable operation queue. |
+| Long-lived work needing a changed callback | Read `rememberUpdatedState` at invocation time when callback replacement should not restart the work. |
+
+Choose keys from restart semantics: switching accounts must replace account-specific work, while a new callback need not restart an existing timer. `Unit` means the call site's composition lifetime, not "once per app". Leaving composition can cancel UI work; use an appropriate durable owner when completion must survive it. [Official effect lifetimes](https://developer.android.com/develop/ui/compose/side-effects).
+
+Prove the reported symptom: recompose with a replacement callback and check which callback runs; change an item identity and check old work is cancelled; replace/remove an observer owner and check registrations balance. Exercise recreation separately when restoration matters. A screenshot or a recomposition count cannot establish these behaviors. See [05 — test seams](./05-testing-debugging-and-verification.md#1-vertical-slice-tdd-fakes--compose-v2-test-seams).

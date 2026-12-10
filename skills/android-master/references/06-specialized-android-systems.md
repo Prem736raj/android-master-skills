@@ -39,7 +39,22 @@ Read **only the matching section** below if the task actually uses these special
 ## 5. Glance AppWidgets, XML-to-Compose Migration & Device AI
 - **Jetpack Glance (`AppWidget`)**: Respect strict `RemoteViews` bitmap/Binder transaction limits (downsample images, bound list items, never hold heavy state in memory); update widget state via `updateAppWidgetState` + `update` reliably.
 - **Incremental XML-to-Compose Migration**: Match `ViewCompositionStrategy` to the hosting lifecycle—use `ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed` in **`Fragment` views** (`viewLifecycleOwner` tears down compositions cleanly before re-attaching views), whereas in **`RecyclerView`** / pooled item views use **`DisposeOnDetachedFromWindowOrReleasedFromPool`** (default on modern Compose) so detached/recycled items aren't leaked until Fragment destruction or disposed mid-scroll. Bridge XML themes explicitly and verify pixel parity with screenshots before deleting legacy XML layouts.
-- **On-Device AI (Android 16/17)**: Check official `android docs` for `AppFunctions` and `LiteRT-LM` (`litert-lm`) Kotlin APIs and model-download/memory constraints if integrating on-device Gemini Nano / LiteRT inference.
+- **On-device AI**: Select the runtime and failure behavior below before choosing a dependency. Android OS version alone does not establish model availability.
+
+### Choose an on-device AI path
+
+| User outcome | Candidate to verify against the project |
+| :--- | :--- |
+| Summarize or rewrite text; generate a structured record | ML Kit GenAI Prompt API; use a task-specific ML Kit API when it fits. |
+| Answer a boolean question, classify among named choices, or score an ordered rubric | ML Kit GenAI Decisions API; its alpha status requires an explicit compatibility check. |
+| Conduct a multi-turn conversation that invokes app tools | ML Kit GenAI Agent API; expose eligible app operations through AppFunctions when needed. |
+| Run an app-selected model file | LiteRT for `.tflite` inference; LiteRT-LM for supported language-model workloads and files. |
+
+Check the actual supported device, SDK/artifact, model status, download size and execution limits. Give unsupported devices and unavailable/download-failed models a usable UI path. Preserve cancellation, bound retries and release resources through their owner. A local inference design must not silently upload user content when unavailable; use a cloud fallback only when the product authorizes that transfer.
+
+For decision outputs, separate the selected answer from its confidence: high confidence in **false** does not authorize a positive action. Include an out-of-domain choice where inputs can fall outside the offered labels, and calibrate action thresholds on representative cases. Model output cannot grant permissions or replace application validation. For tools, validate arguments and authorization at the operation boundary; do not execute an irreversible action solely because a model proposed it.
+
+Prove the affected behavior with available, unavailable, interrupted/download-failed and cancelled cases. Keep observed startup/latency/memory results specific to the measured device. Check exact APIs before adding code; these are selection criteria, not compiled integration examples. Sources checked 2026-12-10: [ML Kit overview](https://developers.google.com/ml-kit/genai), [Decisions API](https://developers.google.com/ml-kit/genai/decision/android), [AppFunctions](https://developer.android.com/ai/appfunctions), [LiteRT-LM](https://developers.google.com/edge/litert-lm).
 
 ---
 

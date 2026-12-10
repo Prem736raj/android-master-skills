@@ -291,6 +291,213 @@
       "expectNotLoaded": [
         "references/07-agentic-workflows-and-companions.md"
       ]
+    },
+    {
+      "id": "compose-current-callback-owner",
+      "kind": "implicit",
+      "prompt": "Fix a stale Compose countdown callback without restarting on recomposition; switching account must cancel the old effect and listeners must be removed",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/04-kotlin-architecture-and-footguns.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md",
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "gradle-repeated-diagnostic-no-source",
+      "kind": "implicit",
+      "prompt": "Our Android compile task failed twice with the same unresolved reference and unit tests returned NO-SOURCE. Diagnose before trying another build; no companion wrapper is installed",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/00-project-setup-and-build-triage.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md",
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "benchmark-order-reversal",
+      "kind": "implicit",
+      "prompt": "Android CPU frame duration rankings reverse when we swap A/B benchmark run order; check iteration coverage, thermal traces and the reported pooled p95 before choosing a default",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/03-compose-performance-r8-anr.md"
+      ],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md",
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "offline-domain-meaning",
+      "kind": "implicit",
+      "prompt": "In our Kotlin Android app saved means local Room persistence in the UI but remote submission in the API. Preserve the architecture and fix this state distinction with behavior tests",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/04-kotlin-architecture-and-footguns.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "device-ai-decisions-versus-generation",
+      "kind": "implicit",
+      "prompt": "Choose on-device Android APIs for classifying a note into closed choices and separately rewriting it; handle unavailable models without silently uploading content",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/06-specialized-android-systems.md"
+      ],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "gravitas-stale-evidence-no-git",
+      "kind": "implicit",
+      "prompt": "In this Android ZIP checkout we have only Gravitas Core. The source changed after a build passed and recreation was never tested. Assess completion evidence without inventing a verified runtime receipt",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/07-agentic-workflows-and-companions.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "review-unavailable-effect-api",
+      "kind": "implicit",
+      "prompt": "An Android review requests a newer Compose effect overload absent from our pinned artifact; fix the stale callback while preserving the no-upgrade scope",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/00-project-setup-and-build-triage.md",
+        "references/04-kotlin-architecture-and-footguns.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/06-specialized-android-systems.md",
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "neg-general-skill-authoring",
+      "kind": "out_of_scope",
+      "prompt": "Create a reusable skill for writing meeting summaries. This has no Android app, Kotlin code or Android engineering task",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "offline-commit-enqueue-loss",
+      "kind": "implicit",
+      "prompt": "Recover unsent Android edits after Room commit before WorkManager enqueue, and avoid duplicated uploads after a server response is lost",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/08-offline-sync-and-delivery.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md",
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "offline-account-revision-ack",
+      "kind": "implicit",
+      "prompt": "Fix a late upload acknowledgement clearing a newer Android edit after account switching; preserve pending work and account identity",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/08-offline-sync-and-delivery.md",
+        "references/02-android-security-and-privacy.md"
+      ],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "offline-upgrade-pending-data",
+      "kind": "implicit",
+      "prompt": "Review an Android update that migrates pending uploads and removes request IDs; fresh-install tests pass but upgrade data was not checked",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/08-offline-sync-and-delivery.md",
+        "references/04-kotlin-architecture-and-footguns.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md"
+      ]
+    },
+    {
+      "id": "contextual-permission-copy",
+      "kind": "implicit",
+      "prompt": "Improve first-use Compose permission UX and replace Uploaded text for a locally saved unsent item while preserving branding",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/01-compose-design-and-polish.md"
+      ],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md",
+        "references/06-specialized-android-systems.md"
+      ]
+    },
+    {
+      "id": "zero-motion-task-completion",
+      "kind": "implicit",
+      "prompt": "Fix a Compose confirmation screen that can only continue when an animation callback finishes; it must work with animation duration zero",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/01-compose-design-and-polish.md",
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "impact-untracked-migration-tests",
+      "kind": "implicit",
+      "prompt": "Review pending Android save-handler edits and an untracked Room migration when the committed diff is empty; assess a self-comparing test",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/05-testing-debugging-and-verification.md"
+      ],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md",
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "ci-current-commit-matrix",
+      "kind": "implicit",
+      "prompt": "Diagnose Android repository CI when an old commit badge is green but the current SHA has a failing setup job and a pending Windows job",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/00-project-setup-and-build-triage.md"
+      ],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md",
+        "references/06-specialized-android-systems.md",
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "neg-react-native-js-style",
+      "kind": "out_of_scope",
+      "prompt": "Optimize this React Native shared TypeScript component using Expo styling and JavaScript memoization only; there is no native Android, Kotlin, Compose or Gradle engineering work",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": [
+        "references/01-compose-design-and-polish.md"
+      ]
     }
   ]
 }

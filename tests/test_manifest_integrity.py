@@ -129,7 +129,7 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
     def test_skill_links_and_plugin_manifest_consistency(self):
         manifest = json.loads((PLUGIN_ROOT / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "android-master")
-        self.assertEqual(manifest["version"], "1.8.0")
+        self.assertEqual(manifest["version"], "1.9.0")
         self.assertIsInstance(manifest["author"], dict)
         self.assertTrue((PLUGIN_ROOT / manifest["logo"]).is_file())
         skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
