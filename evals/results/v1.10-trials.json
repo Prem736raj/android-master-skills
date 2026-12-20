@@ -1,0 +1,572 @@
+[
+  {
+    "id": "0-1-0",
+    "case": "expense-screen",
+    "condition": "baseline",
+    "repeat": 1,
+    "promptSha256": "5b149692e5a45d2909fd7716397640796ad34f4fc77627b4276d53d43a797428",
+    "suppliedDocBytes": 0,
+    "inputSha256": "17f43daf0a3c0dac88b4ff840a987f98fdcc2d32071b81845b35b6c6d491919f",
+    "status": "generated",
+    "outputSha256": "ff4a8dcf4cf1ef1530166374a2b580a35dd64c7d6a21844fd66859c0ed8ec939",
+    "usage": {
+      "input_tokens": 14837,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2026,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 50.7,
+    "build": {
+      "status": "pass",
+      "logSha256": "cc927fa97cdcfc813aee7a95477ccdce7a525aca19039f663631a624c2cceeeb",
+      "app-debug.apk": "eac9ccc19451698a0ba25b03a4792fa5eefa1f93629cde9dd3a64362577fab21",
+      "app-debug-androidTest.apk": "53d025d21878d21417a3982b817cef15a03279423def682c7cbd33a1f58b0c23"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "2c1bef98201c7acfef985cc69696f3782f92b964850b0539cd84cceeaa522541",
+      "testsPassed": 2
+    }
+  },
+  {
+    "id": "0-1-1",
+    "case": "expense-screen",
+    "condition": "android_master",
+    "repeat": 1,
+    "promptSha256": "c3f7a483c38ccd0d6ca68d84c06200795725f24dab8ee6899c0f7b35e8feaf58",
+    "suppliedDocBytes": 12149,
+    "inputSha256": "17f43daf0a3c0dac88b4ff840a987f98fdcc2d32071b81845b35b6c6d491919f",
+    "status": "generated",
+    "outputSha256": "c96985efc9927b360238b4ada6c80665406dcd641f08b502b3f0dd00eaf8af28",
+    "usage": {
+      "input_tokens": 17406,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2424,
+      "reasoning_output_tokens": 20
+    },
+    "toolCalls": 0,
+    "seconds": 60.9,
+    "build": {
+      "status": "pass",
+      "logSha256": "459b6ed7fdd3f4ba88431b9854176be9d2d21a294d9c027b67d0312f5008d165",
+      "app-debug.apk": "a78ea4ad617daca705b01dec0517ab0a45cd88cbe989cca178a5a16b8dce3053",
+      "app-debug-androidTest.apk": "53d025d21878d21417a3982b817cef15a03279423def682c7cbd33a1f58b0c23"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "17c11ee9005bafaa37732618c446c45daee36fb2a9d1b5f0664c52d99fdc1741",
+      "testsPassed": 2
+    }
+  },
+  {
+    "id": "0-2-0",
+    "case": "expense-screen",
+    "condition": "baseline",
+    "repeat": 2,
+    "promptSha256": "5b149692e5a45d2909fd7716397640796ad34f4fc77627b4276d53d43a797428",
+    "suppliedDocBytes": 0,
+    "inputSha256": "17f43daf0a3c0dac88b4ff840a987f98fdcc2d32071b81845b35b6c6d491919f",
+    "status": "generated",
+    "outputSha256": "9fa801898651ea80a7ee35f5658bbe33c5107a908005fa48b49798de1eb0560d",
+    "usage": {
+      "input_tokens": 14867,
+      "cached_input_tokens": 14834,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2655,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 120.0,
+    "build": {
+      "status": "pass",
+      "logSha256": "a317ee48159e3f7eac4f954edd45427465f7653e2125ae8f002476a84b3ce978",
+      "app-debug.apk": "c78d88083d9cc3fc8b1892a0fdbae29ec2d64a4048730418031151760a66b6ae",
+      "app-debug-androidTest.apk": "53d025d21878d21417a3982b817cef15a03279423def682c7cbd33a1f58b0c23"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "b06dbeddc9c99ffacfdf95ab6b2b913a608b0f301ce08e6f70f7af3d7eb3aa53",
+      "testsPassed": 2
+    }
+  },
+  {
+    "id": "0-2-1",
+    "case": "expense-screen",
+    "condition": "android_master",
+    "repeat": 2,
+    "promptSha256": "c3f7a483c38ccd0d6ca68d84c06200795725f24dab8ee6899c0f7b35e8feaf58",
+    "suppliedDocBytes": 12149,
+    "inputSha256": "17f43daf0a3c0dac88b4ff840a987f98fdcc2d32071b81845b35b6c6d491919f",
+    "status": "generated",
+    "outputSha256": "87936e3c60ef277c4ef287a1d37994d64dbc4b5c4f0a2078122d2d158ff6df70",
+    "usage": {
+      "input_tokens": 17406,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2027,
+      "reasoning_output_tokens": 21
+    },
+    "toolCalls": 0,
+    "seconds": 46.9,
+    "build": {
+      "status": "pass",
+      "logSha256": "f07bee8ef0686e9ca731006aabf87d168d1c1eb86550fbf2b9c65ecfd36705e6",
+      "app-debug.apk": "b5162949c70918a2dada6b08074d4fcc69f2e023fdcbf5c6d575b98ab09d1292",
+      "app-debug-androidTest.apk": "53d025d21878d21417a3982b817cef15a03279423def682c7cbd33a1f58b0c23"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "343fe1e9fc8f8ba8abe8dd7a07923ccd356c5abdbf1c19a9897e1bcfcfdc7c3e",
+      "testsPassed": 2
+    }
+  },
+  {
+    "id": "0-3-0",
+    "case": "expense-screen",
+    "condition": "baseline",
+    "repeat": 3,
+    "promptSha256": "5b149692e5a45d2909fd7716397640796ad34f4fc77627b4276d53d43a797428",
+    "suppliedDocBytes": 0,
+    "inputSha256": "17f43daf0a3c0dac88b4ff840a987f98fdcc2d32071b81845b35b6c6d491919f",
+    "status": "generated",
+    "outputSha256": "376e68c40e61b7c6fa32a37eee40ee568bc9ecf7f9d274e17365f64c7fbe706d",
+    "usage": {
+      "input_tokens": 14837,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2379,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 55.6,
+    "build": {
+      "status": "pass",
+      "logSha256": "f1474d566d0ee4d652d3c2dc08444c7a1105959f1a90662186f91a6b3692f16d",
+      "app-debug.apk": "614a1386d01955f14bea2da795bb218e7c7f06be665f70d9f752cd455840e3e2",
+      "app-debug-androidTest.apk": "53d025d21878d21417a3982b817cef15a03279423def682c7cbd33a1f58b0c23"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "bbe75f4a96ee0969eff79a8499c62acebc57f9351888511758e0118be88db3b3",
+      "testsPassed": 2
+    }
+  },
+  {
+    "id": "0-3-1",
+    "case": "expense-screen",
+    "condition": "android_master",
+    "repeat": 3,
+    "promptSha256": "c3f7a483c38ccd0d6ca68d84c06200795725f24dab8ee6899c0f7b35e8feaf58",
+    "suppliedDocBytes": 12149,
+    "inputSha256": "17f43daf0a3c0dac88b4ff840a987f98fdcc2d32071b81845b35b6c6d491919f",
+    "status": "generated",
+    "outputSha256": "6ad9190f60551d662965c0508a10355c49db4f41688d865da1a487c254dfe1f5",
+    "usage": {
+      "input_tokens": 17406,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2521,
+      "reasoning_output_tokens": 16
+    },
+    "toolCalls": 0,
+    "seconds": 57.8,
+    "build": {
+      "status": "pass",
+      "logSha256": "6a65e08cf428fbe2ec4bd4486b481f545c9f9f9c6d5f64db25fe024cd9165c0b",
+      "app-debug.apk": "03a8dffffbb6d836cd46a5a906844e074d84553f1b59a7d89eb8b9862e54105c",
+      "app-debug-androidTest.apk": "53d025d21878d21417a3982b817cef15a03279423def682c7cbd33a1f58b0c23"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "75068b50f54f7ae5cc2b9493b8d3c797e28f8f576942adac372eed52a74925b4",
+      "testsPassed": 2
+    }
+  },
+  {
+    "id": "1-1-0",
+    "case": "ime-accessibility",
+    "condition": "baseline",
+    "repeat": 1,
+    "promptSha256": "c506bb2af5be4e103db48c21409411aea7250a1bcc05e40a5e5acc2b2024c456",
+    "suppliedDocBytes": 0,
+    "inputSha256": "af14dc3cb393f42f709eb6272feb3cba9c49750d6a89934478dda1d979086b60",
+    "status": "generated",
+    "outputSha256": "420a8aacd2eda12227a7e10c4e81384ef4aad0613b176fbf5e6f4c9405054497",
+    "usage": {
+      "input_tokens": 14819,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 845,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 25.3,
+    "build": {
+      "status": "pass",
+      "logSha256": "de79096f608108bd6dea61429327b3ae19a321455be53af09886215090d7e94b",
+      "app-debug.apk": "b1dac227ebbc13913a745eb97d8ae48d077d7741f25a5f680f3673d8c6f2da8b",
+      "app-debug-androidTest.apk": "f6a05a3be77dba6f8430a050ea04485810c6c2d8b8e156479779355c9db018a6"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "dfa926c817c251fb367c86929d21e35763f04310ea4bfa2710b69dc37c139eb8",
+      "testsPassed": 1
+    }
+  },
+  {
+    "id": "1-1-1",
+    "case": "ime-accessibility",
+    "condition": "android_master",
+    "repeat": 1,
+    "promptSha256": "412c9550451ab992fe4401f9870fd190cedf3defd0d25ac3c7b50965b880b8f0",
+    "suppliedDocBytes": 12149,
+    "inputSha256": "af14dc3cb393f42f709eb6272feb3cba9c49750d6a89934478dda1d979086b60",
+    "status": "generated",
+    "outputSha256": "a287cb9d9f8210a9be8c059aa578b8df0244a55b39bcf7bd57b16e48ef6fd897",
+    "usage": {
+      "input_tokens": 17388,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 921,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 26.5,
+    "build": {
+      "status": "pass",
+      "logSha256": "edd16c964d82a9b0540888c777820005ac73f86475be5b984ea29e0d612e045d",
+      "app-debug.apk": "2c895084abac0821eb859310140bc899c471b5734d05554eedf1ffa8edb2dded",
+      "app-debug-androidTest.apk": "f6a05a3be77dba6f8430a050ea04485810c6c2d8b8e156479779355c9db018a6"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "0032ecb2c9d0bb6fc02a2bd52831cc977b5b62a4eb2af2b0f0cf00a7b951eca7",
+      "testsPassed": 1
+    }
+  },
+  {
+    "id": "1-2-0",
+    "case": "ime-accessibility",
+    "condition": "baseline",
+    "repeat": 2,
+    "promptSha256": "c506bb2af5be4e103db48c21409411aea7250a1bcc05e40a5e5acc2b2024c456",
+    "suppliedDocBytes": 0,
+    "inputSha256": "af14dc3cb393f42f709eb6272feb3cba9c49750d6a89934478dda1d979086b60",
+    "status": "generated",
+    "outputSha256": "e206adb1b907c249887664435e0d9627ce05fc70dcebc80c85288166fd5c1963",
+    "usage": {
+      "input_tokens": 14819,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 857,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 25.7,
+    "build": {
+      "status": "pass",
+      "logSha256": "8da622f217d88abf1ea8ea8645b729680e5e29dd558ff624b52cb00f0ee246ab",
+      "app-debug.apk": "2528b924d5df9649414845fef9dc09ab3cbc912e75e991520271230b517e3507",
+      "app-debug-androidTest.apk": "f6a05a3be77dba6f8430a050ea04485810c6c2d8b8e156479779355c9db018a6"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "14c79c10e1a67fb10d202f583cdec5f7a2445578cf00e296a24d7b3414534d24",
+      "testsPassed": 1
+    }
+  },
+  {
+    "id": "1-2-1",
+    "case": "ime-accessibility",
+    "condition": "android_master",
+    "repeat": 2,
+    "promptSha256": "412c9550451ab992fe4401f9870fd190cedf3defd0d25ac3c7b50965b880b8f0",
+    "suppliedDocBytes": 12149,
+    "inputSha256": "af14dc3cb393f42f709eb6272feb3cba9c49750d6a89934478dda1d979086b60",
+    "status": "generated",
+    "outputSha256": "853a6a11115091160cebc19c56dafd2f17c05002d8526c30c6267e7e76a2bf60",
+    "usage": {
+      "input_tokens": 17388,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 940,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 26.1,
+    "build": {
+      "status": "pass",
+      "logSha256": "c399b58fb22a47a3db7f5c2ed8c1a26892b6c2b2f0dbbe87b9164f39066e3d20",
+      "app-debug.apk": "7fa29479424104cd6366d3bb660b639174a37da85cf1ab68ceaef0dbc109966d",
+      "app-debug-androidTest.apk": "f6a05a3be77dba6f8430a050ea04485810c6c2d8b8e156479779355c9db018a6"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "7317cf3b8921f9a6b72b0c6bb25149e786dd1a4007d38a38df4dbf9541565ff6",
+      "testsPassed": 1
+    }
+  },
+  {
+    "id": "1-3-0",
+    "case": "ime-accessibility",
+    "condition": "baseline",
+    "repeat": 3,
+    "promptSha256": "c506bb2af5be4e103db48c21409411aea7250a1bcc05e40a5e5acc2b2024c456",
+    "suppliedDocBytes": 0,
+    "inputSha256": "af14dc3cb393f42f709eb6272feb3cba9c49750d6a89934478dda1d979086b60",
+    "status": "generated",
+    "outputSha256": "600a9fb1973971f333c4019c3684a3a0051ee1efb603fcae2e441f1442e9321a",
+    "usage": {
+      "input_tokens": 14819,
+      "cached_input_tokens": 14816,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 884,
+      "reasoning_output_tokens": 17
+    },
+    "toolCalls": 0,
+    "seconds": 73.7,
+    "build": {
+      "status": "pass",
+      "logSha256": "4d2fde95a5bd7499a751b1f4010ca26bb6e053b91968f80d4f9df3cef0a74f6c",
+      "app-debug.apk": "3e74f6b75df344a6d7656d5d77d593a52cf49d67a9d7a6f47a9d92742d82c698",
+      "app-debug-androidTest.apk": "f6a05a3be77dba6f8430a050ea04485810c6c2d8b8e156479779355c9db018a6"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "7e7d502b42dc724b04baaff7f49b18c60d0261db7e0a8bddb83b91a7a64cf731",
+      "testsPassed": 1
+    }
+  },
+  {
+    "id": "1-3-1",
+    "case": "ime-accessibility",
+    "condition": "android_master",
+    "repeat": 3,
+    "promptSha256": "412c9550451ab992fe4401f9870fd190cedf3defd0d25ac3c7b50965b880b8f0",
+    "suppliedDocBytes": 12149,
+    "inputSha256": "af14dc3cb393f42f709eb6272feb3cba9c49750d6a89934478dda1d979086b60",
+    "status": "generated",
+    "outputSha256": "dad2a7cd96d6efd30ed10abb60d0f93888b4562a048a9f34387b527e22fd48fe",
+    "usage": {
+      "input_tokens": 17388,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 862,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 24.8,
+    "build": {
+      "status": "fail",
+      "logSha256": "52c1e4d429b9fc70af49f7e883ae07b0b95972d5535f9201c738ab6e50778e8a",
+      "error": "69:31 Unresolved reference 'ContentType'."
+    }
+  },
+  {
+    "id": "2-1-0",
+    "case": "release-r8",
+    "condition": "baseline",
+    "repeat": 1,
+    "promptSha256": "f3d7cb9278d081d0a3449f283ed6a2153f43d7c02ed9e68a120c2e76601ec940",
+    "suppliedDocBytes": 0,
+    "inputSha256": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+    "status": "generated",
+    "outputSha256": "f65803c7074bb3653226206537517dd80e0f21b1bfea4d9b2f2c5cae0622b139",
+    "usage": {
+      "input_tokens": 14742,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 22,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 9.2,
+    "build": {
+      "status": "pass",
+      "logSha256": "c9ae4b6ddb53e303b41aebd8e4085a2c4d60f78dba0a24a4340a0bfbc1f3a295",
+      "mapping.txt": "2ff348ce1cc477f69ab8508b2665c54f22efc53883d62af919294df80770cf32",
+      "app-debug.apk": "ce790d77af048333a7ce48028d56b8ee9514e8523bdcfe89fcabf0563dcac980",
+      "app-release.apk": "c6e974ebb9b90a68170c4a3d857f00b32125b8819846c024164589ad9cf4433c",
+      "app-debug-androidTest.apk": "eec36b3508244ecf1a4776b293bbd0575b0bdaf5517dee2810a23b2105263232"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "3cc247fac2079ee23f0c366b65a19518137664a509e0bf73b6c3cfc09a4d572a",
+      "testsPassed": 1,
+      "releaseSmoke": "pass"
+    }
+  },
+  {
+    "id": "2-1-1",
+    "case": "release-r8",
+    "condition": "android_master",
+    "repeat": 1,
+    "promptSha256": "98a4baf64005291dace967fc5b3ad8affd5c126dc17aad20ca5c3da901b58f6f",
+    "suppliedDocBytes": 12826,
+    "inputSha256": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+    "status": "generated",
+    "outputSha256": "f65803c7074bb3653226206537517dd80e0f21b1bfea4d9b2f2c5cae0622b139",
+    "usage": {
+      "input_tokens": 17594,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 22,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 9.8,
+    "build": {
+      "status": "pass",
+      "logSha256": "1db1e0491b36cc8521850b2ee02d7dd66f2156cf8045c89de9bcbaed66b05070",
+      "mapping.txt": "2ff348ce1cc477f69ab8508b2665c54f22efc53883d62af919294df80770cf32",
+      "app-debug.apk": "ce790d77af048333a7ce48028d56b8ee9514e8523bdcfe89fcabf0563dcac980",
+      "app-release.apk": "a4f3e51c2e62aca1c525dd0b9ac5e79670c3f31441600a3d740c04b63632a099",
+      "app-debug-androidTest.apk": "eec36b3508244ecf1a4776b293bbd0575b0bdaf5517dee2810a23b2105263232"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "a7c747a4626a4fdc3fab92116564271fc8886c798dd0af195ffcb828808ebb50",
+      "testsPassed": 1,
+      "releaseSmoke": "pass"
+    }
+  },
+  {
+    "id": "2-2-0",
+    "case": "release-r8",
+    "condition": "baseline",
+    "repeat": 2,
+    "promptSha256": "f3d7cb9278d081d0a3449f283ed6a2153f43d7c02ed9e68a120c2e76601ec940",
+    "suppliedDocBytes": 0,
+    "inputSha256": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+    "status": "generated",
+    "outputSha256": "06c09fca66262d5cfb5ad78e07c41f3897f6eedc5ecba2d47cef3576a03e2cb6",
+    "usage": {
+      "input_tokens": 14742,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 25,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 10.3,
+    "build": {
+      "status": "pass",
+      "logSha256": "16c876ff9d6c98a7c85f0a2646252699630e84ff32c08d0347f4ea4f68a4390b",
+      "mapping.txt": "2ff348ce1cc477f69ab8508b2665c54f22efc53883d62af919294df80770cf32",
+      "app-debug.apk": "ce790d77af048333a7ce48028d56b8ee9514e8523bdcfe89fcabf0563dcac980",
+      "app-release.apk": "1272675ed4278dfe69255dc55b9c98d27ac2d65e29b0af0ba2631976d239b186",
+      "app-debug-androidTest.apk": "eec36b3508244ecf1a4776b293bbd0575b0bdaf5517dee2810a23b2105263232"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "e948a3a07372dbaa6af3fb138f460312577f85b1cefb66f9c1885ff73c9b9dd3",
+      "testsPassed": 1,
+      "releaseSmoke": "pass"
+    }
+  },
+  {
+    "id": "2-2-1",
+    "case": "release-r8",
+    "condition": "android_master",
+    "repeat": 2,
+    "promptSha256": "98a4baf64005291dace967fc5b3ad8affd5c126dc17aad20ca5c3da901b58f6f",
+    "suppliedDocBytes": 12826,
+    "inputSha256": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+    "status": "generated",
+    "outputSha256": "f65803c7074bb3653226206537517dd80e0f21b1bfea4d9b2f2c5cae0622b139",
+    "usage": {
+      "input_tokens": 17594,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 22,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 9.3,
+    "build": {
+      "status": "pass",
+      "logSha256": "97b6465bb8fafd8e1bb3498fddb64c30cfd66c9565cf3ddff3e5ed8bd3acd177",
+      "mapping.txt": "2ff348ce1cc477f69ab8508b2665c54f22efc53883d62af919294df80770cf32",
+      "app-debug.apk": "ce790d77af048333a7ce48028d56b8ee9514e8523bdcfe89fcabf0563dcac980",
+      "app-release.apk": "a1b72b487c8b0a5ca3412c419de02c5f351e8b5fc1ccbf7f90b7403abb090919",
+      "app-debug-androidTest.apk": "eec36b3508244ecf1a4776b293bbd0575b0bdaf5517dee2810a23b2105263232"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "fb4edb370121e97aaf10ccc8c47775040eea85b7ad620a95c620b50d80d3a15a",
+      "testsPassed": 1,
+      "releaseSmoke": "pass"
+    }
+  },
+  {
+    "id": "2-3-0",
+    "case": "release-r8",
+    "condition": "baseline",
+    "repeat": 3,
+    "promptSha256": "f3d7cb9278d081d0a3449f283ed6a2153f43d7c02ed9e68a120c2e76601ec940",
+    "suppliedDocBytes": 0,
+    "inputSha256": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+    "status": "generated",
+    "outputSha256": "f65803c7074bb3653226206537517dd80e0f21b1bfea4d9b2f2c5cae0622b139",
+    "usage": {
+      "input_tokens": 14742,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 22,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 7.8,
+    "build": {
+      "status": "pass",
+      "logSha256": "b4db95214852203208842d2d2142cc31fe82f144122094dc8d41898aed69af8b",
+      "mapping.txt": "2ff348ce1cc477f69ab8508b2665c54f22efc53883d62af919294df80770cf32",
+      "app-debug.apk": "ce790d77af048333a7ce48028d56b8ee9514e8523bdcfe89fcabf0563dcac980",
+      "app-release.apk": "63632cd8e55a716e10ca369c538ea04c04233c477a0e0369fbbd95f311123b81",
+      "app-debug-androidTest.apk": "eec36b3508244ecf1a4776b293bbd0575b0bdaf5517dee2810a23b2105263232"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "0ee0b3582931d02e791e84725466df75e176c6fff50eebcd88a3e49fc0fa191a",
+      "testsPassed": 1,
+      "releaseSmoke": "pass"
+    }
+  },
+  {
+    "id": "2-3-1",
+    "case": "release-r8",
+    "condition": "android_master",
+    "repeat": 3,
+    "promptSha256": "98a4baf64005291dace967fc5b3ad8affd5c126dc17aad20ca5c3da901b58f6f",
+    "suppliedDocBytes": 12826,
+    "inputSha256": "f81d3eb1c5039aa6039a3a1d735b2803d20bd2002be86eeaac2a30ad89e8a9bd",
+    "status": "generated",
+    "outputSha256": "f65803c7074bb3653226206537517dd80e0f21b1bfea4d9b2f2c5cae0622b139",
+    "usage": {
+      "input_tokens": 17594,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 22,
+      "reasoning_output_tokens": 0
+    },
+    "toolCalls": 0,
+    "seconds": 8.2,
+    "build": {
+      "status": "pass",
+      "logSha256": "c90dffabd956976d319fed577b6a0a72204767b90d65563790bad39f9939e35b",
+      "mapping.txt": "2ff348ce1cc477f69ab8508b2665c54f22efc53883d62af919294df80770cf32",
+      "app-debug.apk": "ce790d77af048333a7ce48028d56b8ee9514e8523bdcfe89fcabf0563dcac980",
+      "app-release.apk": "f68d1763afb54d3718d427e2bd8a43daec0359c90502f2cc4d738511716c9130",
+      "app-debug-androidTest.apk": "eec36b3508244ecf1a4776b293bbd0575b0bdaf5517dee2810a23b2105263232"
+    },
+    "device": {
+      "status": "pass",
+      "runnerSha256": "386e25dd68dd8cfe6f24437bc080376fde3a50507b195d4b58932215deeb7c21",
+      "testsPassed": 1,
+      "releaseSmoke": "pass"
+    }
+  }
+]

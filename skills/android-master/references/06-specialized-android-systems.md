@@ -61,7 +61,7 @@ Prove the affected behavior with available, unavailable, interrupted/download-fa
 ## 6. Perfetto SQL & ANR Trace Forensics
 - **ANR Verdicts**: Classify trace evidence into `APP_DEFECT`, `APP_RESOURCE_OVERLOAD`, `EXTERNAL_BOTTLENECK` (system freezer/`kswapd0` starvation—don't propose app code fixes), **`MIXED_CAUSE`**, or **`INDETERMINATE`** (such as Android 15+ `Debug Store` `LooperMsg` delayed snapshot where `tid=1` finished a >2s `ActivityThread$H` transaction right before dump).
 - **Perfetto SQL**: Check schema via `SELECT * FROM <table> LIMIT 0`; join strictly on `utid`/`upid` (never `tid`/`pid`); handle incomplete slices (`IIF(dur = -1, trace_end() - ts, dur)`); materialize/partition inputs for `SPAN_JOIN` when required by join semantics; choose `LIKE`, `GLOB`, or `regexp()` based on case-sensitivity, performance, and trace-processor function support.
-- **Useful Tables**: `actual_frame_timeline_slice` vs `expected_frame_timeline`, `sched_blocked_reason`, `binder_transaction`, `lmk_kill_occurred`, `android_graphics_allocs`, `android_bitmaps`, `heap_graph_reference`.
+- **FrameTimeline** (Android 12+ with the data source enabled). Compare `actual_frame_timeline_slice` with `expected_frame_timeline_slice` by process and matching frame tokens. Check for multiple layers per frame before aggregating. Start with the [Perfetto queries](https://perfetto.dev/docs/data-sources/frametimeline). Discover available scheduler, Binder and memory tables in the installed trace processor.
 
 ## 16 KB page-size release compatibility
 

@@ -8,27 +8,28 @@ Android Master steers an AI coding agent through deliberate UI/UX design, ground
 
 ---
 
-## Next version — v1.9.0 candidate (unreleased)
+## Start here
 
-This checkout prepares **v1.9.0** with focused improvements researched on **2026-12-10**. The latest published download remains **v1.8.0**; local candidate ZIPs are previews, not a published release.
+**v1.10.0 is a development candidate on main.** For these features, use the [Git installation](#how-to-download--install) or copy [the skill folder](skills/android-master) from main. The [published v1.8.0 ZIPs](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) predate these additions.
 
-| Improvement | What the agent can do better |
-| :--- | :--- |
-| [Gravitas reliability methods](skills/android-master/references/07-agentic-workflows-and-companions.md#3-work-with-gravitas) | Track actual Android acceptance criteria, authorized scope, evidence freshness and recovery; adapt to installed Core/Native capabilities. The portable workflow also works without Gravitas. |
-| [Gradle failure triage](skills/android-master/references/00-project-setup-and-build-triage.md) | Inspect recurring diagnostics before rebuilding, choose a narrow task, and distinguish a successful build from executed tests. |
-| [Compose state and effects](skills/android-master/references/04-kotlin-architecture-and-footguns.md) | Choose the owner, lifetime, restart key and cleanup for each effect; preserve current callbacks without unnecessary restarts. |
-| [Controlled performance comparisons](skills/android-master/references/03-compose-performance-r8-anr.md) | Compare matching workloads with balanced run order, complete run counts and variability before choosing a faster configuration. |
-| [Review and evaluation discipline](skills/android-master/references/05-testing-debugging-and-verification.md) | Verify reviewer suggestions against the actual project and evaluate skill changes on held-out scenarios. |
-| [On-device AI selection](skills/android-master/references/06-specialized-android-systems.md#choose-an-on-device-ai-path) | Choose generation, decisions, tool orchestration or custom-model inference and handle unsupported/download-failed devices. |
-| [User comprehension and first-use UX](skills/android-master/references/01-compose-design-and-polish.md#6-comprehension-first-use-and-task-continuity) | Match success copy to actual outcomes, explain permissions in context, and keep tasks usable when motion or work is interrupted. |
-| [Offline sync and delivery](skills/android-master/references/08-offline-sync-and-delivery.md) | Recover unsent edits, retry under the backend's identity contract, isolate account/revision races, and test upgrades containing pending work. |
-| [Impact, test value and CI](skills/android-master/references/05-testing-debugging-and-verification.md#trace-impact-and-make-findings-reproducible) | Trace affected consumers, require concrete failure findings, protect real contracts and tie CI results to the candidate commit/job. |
+Open your Android project in a skill-compatible coding agent. Start with one outcome. If the agent does not select the skill automatically, include `Use android-master` in your request.
 
-Research includes **Gravitas, official Android skills, Chris Banes, Matt Pocock, Superpowers, Addy Osmani and Anthropic**. See the [pinned research and inclusion decisions](UPSTREAM-SOURCES.md#v190-candidate-research--2026-12-10). Useful methods are synthesized into Android-specific guidance; external runtimes and wrappers are not bundled or automatically installed. Popularity is a discovery signal, not proof of quality.
+| I want to… | Try this prompt |
+| --- | --- |
+| Understand an unfamiliar project | Use android-master to inspect this project without editing it. Explain which module builds the app, what's installed and the first check to run. |
+| Repair a screen | Use android-master to keep Save reachable on a small phone at 200% text with the keyboard open. Preserve my theme. Show what changed and which checks ran. |
+| Fix missing uploads | Use android-master to trace what happens if the app closes after saving. Preserve my newest edit when an older upload finishes. |
+| Diagnose Google sign-in | Use android-master to compare the debug and Play signers for this Firebase variant. Explain any mismatch without displaying credentials. |
+| Prepare for Play | Use android-master to review this bundle for internal testing. List blockers and draft release notes. Leave Play Console unchanged. |
 
-A broader second pass reviewed popular design and engineering packs including **ECC, Ponytail, Impeccable, UI UX Pro Max, Taste, gstack, OpenAI Skills, Awesome Copilot, Vercel, Graphify and Planning with Files**, plus the official Now in Android sample. The [research and user-feedback review](RESEARCH-REVIEW.md) records stars, source revisions, review limitations and exactly which ideas were included or excluded. New methods remain on demand; installing Android Master does not install those catalogs.
+## What's new in v1.10.0
 
-The new [workflow evaluation scenarios](skills/android-master/assets/evals/workflow-cases.md) and expanded routing fixtures are evaluation inputs. Live companion integration and comparative model outcomes remain unrun. Existing app/device controls retain their historical dates.
+- [Android doctor](skills/android-master/references/00-project-setup-and-build-triage.md#read-only-project-diagnostics) inspects conventional projects, wrapper files, declared versions and local SDK availability without running build scripts.
+- [Offline notes](examples/offline-notes/README.md) is a small Kotlin, Compose and Room app. Save, lose a simulated acknowledgement, restart and retry. Its test suite covers interrupted delivery and account changes.
+- [Screenshot walkthrough](evals/visual-review.md) shows how to connect a visual observation to an interaction check and a specific correction.
+- [Firebase, authentication and API integration](skills/android-master/references/09-firebase-auth-and-api.md) and [Play release readiness](skills/android-master/references/10-play-release-readiness.md) cover identity, error recovery, signing, release checks and rollout scope.
+- The [entrypoint](skills/android-master/SKILL.md) is shorter. [Section lookup](#read-only-project-and-guide-helpers) returns a single heading and its subsections. Corrected the visibility callback example, Perfetto table, external R8 command and offline guide expectation.
+- See [evaluation results and limits](evals/results/v1.10-review.md) for the scope of model, build and device checks. The full plugin and source checkout include examples and evaluation reports. A standalone installation includes all guides, helpers and portable fixtures.
 
 ## What's new in v1.8.0
 
@@ -56,7 +57,7 @@ Then ask: **Use android-master to build or improve this Android feature.** For m
 
 | Version | Release Date | Release Notes & Tag | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **v1.9.0 candidate** *(Unreleased)* | — | [Candidate changes](#next-version--v190-candidate-unreleased) | Build locally with `scripts/package_release.py`; no published assets yet |
+| **v1.10.0 candidate** *(Unreleased)* | — | [Candidate changes](#whats-new-in-v1100) | Build locally with `scripts/package_release.py`; no published assets yet |
 | **v1.8.0** *(Latest published)* | **2026-12-03** | [Release v1.8.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) | [Plugin ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-plugin.zip) · [Standalone ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-standalone.zip) |
 | **v1.7.0** | **2026-12-02** | [Release v1.7.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.7.0) | [v1.7.0 Source ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip) |
 | **v1.6.0** | **2026-12-02** | [v1.6.0 Maintenance Notes](#v160-changes--2026-12-02) | — |
@@ -254,7 +255,23 @@ To avoid flooding the model's context window, `SKILL.md` stays compact and instr
 
 ---
 
+| **09** | [Firebase and APIs](skills/android-master/references/09-firebase-auth-and-api.md) | Sign-in, API sessions, Firestore authorization and recovery |
+| **10** | [Play release](skills/android-master/references/10-play-release-readiness.md) | Signing, bundle tests, Data safety, tracks and staged updates |
+
 ## Bundled Helper Scripts
+
+### Read-only project and guide helpers
+
+Run from the source checkout with Python 3.10+. Replace the project path. For a standalone install, replace `skills/android-master` with the absolute path of the installed folder.
+
+```text
+python -I skills/android-master/scripts/android_doctor.py "/path/to/gradle-root"
+python -I skills/android-master/scripts/read_section.py 01 --list
+python -I skills/android-master/scripts/read_section.py 01 --section "Render, Inspect"
+```
+
+Add `--json` to the doctor for structured output. It reads literal declarations and checks for tool files. Confirm versions with the project's trusted wrapper. A section selector must match one heading. Neither helper requires an Android device or modifies the project.
+
 
 Core helper scripts live in [`skills/android-master/scripts/`](skills/android-master/scripts/); the receipt smoke helper ships in [`assets/evals/`](skills/android-master/assets/evals/README.md). Helpers take explicit target inputs; write generated outputs to a fresh directory outside the plugin.
 
@@ -314,7 +331,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 android-master/
 ├── LICENSE                            # Apache License 2.0 (repository license)
 ├── APACHE-2.0-LICENSE.txt             # Apache License 2.0 (exact upstream bytes)
-├── plugin.json                        # Antigravity plugin manifest (v1.9.0 candidate)
+├── plugin.json                        # Antigravity plugin manifest (v1.10.0 candidate)
 ├── README.md                          # Documentation, installation & usage guide
 ├── CONTRIBUTING.md                    # Change, verification & release checklist
 ├── NOTICE.md                          # Attribution & raw SHA-256 verification ledger
@@ -328,8 +345,9 @@ android-master/
 │       ├── SKILL.md                   # Core skill entrypoint
 │       ├── LICENSE.txt / NOTICE.md    # Legal files retained by standalone installs
 │       ├── assets/                    # Canonical evaluation fixtures and routing cases
-│       ├── references/                # On-demand playbooks (00–06 released; 07–08 in development)
-│       └── scripts/                   # Audit, R8 guard, eval prep & Skill Reach helpers
+│       ├── references/                # 11 on-demand guides, 00–10
+│       └── scripts/                   # Diagnostics, section lookup, audit, R8 and evaluation helpers
+├── examples/offline-notes/            # Compose, Room and a local delivery simulator
 ├── evals/                             # Study plan, historical results and compatibility entrypoint
 ├── scripts/                           # Structural validation and release packaging
 ├── .github/                           # CI, dependency updates and bug-report form
@@ -340,16 +358,31 @@ android-master/
 
 ## Release History
 
-### v1.9.0 candidate — unreleased, researched 2026-12-10
+### v1.10.0 candidate
 
-- Added portable Gravitas-inspired Android scope, acceptance/evidence and recovery procedures, with current Core/Native/OpenCode capability boundaries.
-- Added focused Gradle failure diagnosis, Compose effect lifetimes and domain-invariant guidance from researched specialist skills.
-- Added controlled benchmark comparisons, evidence-based review feedback and held-out skill evaluation guidance.
-- Added on-device AI SDK selection and failure-path criteria, plus portable workflow scenarios and positive/negative routing cases.
-- Added clearer first-use/permission flows, outcome-accurate UX writing and interruption-safe task completion. Added offline-sync/delivery, bounded change-impact review, test-value and commit-specific CI guidance after broader high-star repository and user-feedback research.
-- Retained optional worker/file/device ownership and recovery guidance. No external runtime, hooks or wrappers are bundled. Plugin metadata advances to `1.9.0`; the audit schema remains `1.6.0`.
-- This is a local candidate, not a published release. Android execution, live companion integration and model comparisons for these additions remain unrun.
-- Local verification on 2026-12-10: **38 Python tests passed** on Python 3.14.7; skill frontmatter validation and portable structure/vendor checks passed. The [qualitative forward-check record](evals/results/qualitative-forward-check-2026-12-10.md) retains three fresh-context sessions, their proposed actions, read-trace limits and an intermediate scope/routing limitation. It ran no Android code and had no baseline condition. These results do not establish comparative superiority or replace the planned model/device study.
+See [the current changes](#whats-new-in-v1100). Preview packages are local builds. No separate v1.9.0 release was published.
+
+### v1.9.0 development notes
+
+These v1.9.0 changes are included in the v1.10.0 candidate.
+
+| Improvement | What the agent can do better |
+| :--- | :--- |
+| [Gravitas reliability methods](skills/android-master/references/07-agentic-workflows-and-companions.md#3-work-with-gravitas) | Track actual Android acceptance criteria, authorized scope, evidence freshness and recovery; adapt to installed Core/Native capabilities. The portable workflow also works without Gravitas. |
+| [Gradle failure triage](skills/android-master/references/00-project-setup-and-build-triage.md) | Inspect recurring diagnostics before rebuilding, choose a narrow task, and distinguish a successful build from executed tests. |
+| [Compose state and effects](skills/android-master/references/04-kotlin-architecture-and-footguns.md) | Choose the owner, lifetime, restart key and cleanup for each effect; preserve current callbacks without unnecessary restarts. |
+| [Controlled performance comparisons](skills/android-master/references/03-compose-performance-r8-anr.md) | Compare matching workloads with balanced run order, complete run counts and variability before choosing a faster configuration. |
+| [Review and evaluation discipline](skills/android-master/references/05-testing-debugging-and-verification.md) | Verify reviewer suggestions against the actual project and evaluate skill changes on held-out scenarios. |
+| [On-device AI selection](skills/android-master/references/06-specialized-android-systems.md#choose-an-on-device-ai-path) | Choose generation, decisions, tool orchestration or custom-model inference and handle unsupported/download-failed devices. |
+| [User comprehension and first-use UX](skills/android-master/references/01-compose-design-and-polish.md#6-comprehension-first-use-and-task-continuity) | Match success copy to actual outcomes, explain permissions in context, and keep tasks usable when motion or work is interrupted. |
+| [Offline sync and delivery](skills/android-master/references/08-offline-sync-and-delivery.md) | Recover unsent edits, retry under the backend's identity contract, isolate account/revision races, and test upgrades containing pending work. |
+| [Impact, test value and CI](skills/android-master/references/05-testing-debugging-and-verification.md#trace-impact-and-make-findings-reproducible) | Trace affected consumers, require concrete failure findings, protect real contracts and tie CI results to the candidate commit/job. |
+
+Research includes **Gravitas, official Android skills, Chris Banes, Matt Pocock, Superpowers, Addy Osmani and Anthropic**. See the [pinned research and inclusion decisions](UPSTREAM-SOURCES.md#v190-candidate-research--2026-12-10). Useful methods are synthesized into Android-specific guidance; external runtimes and wrappers are not bundled or automatically installed. Popularity is a discovery signal, not proof of quality.
+
+A broader second pass reviewed popular design and engineering packs including **ECC, Ponytail, Impeccable, UI UX Pro Max, Taste, gstack, OpenAI Skills, Awesome Copilot, Vercel, Graphify and Planning with Files**, plus the official Now in Android sample. The [research and user-feedback review](RESEARCH-REVIEW.md) records stars, source revisions, review limitations and exactly which ideas were included or excluded. New methods remain on demand; installing Android Master does not install those catalogs.
+
+The [workflow evaluation scenarios](skills/android-master/assets/evals/workflow-cases.md) were evaluation inputs at this milestone. See the [v1.10 comparison](evals/results/v1.10-review.md) for later observations.
 
 ### v1.8.0 changes — 2026-12-03
 

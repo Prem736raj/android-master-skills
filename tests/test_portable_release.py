@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import hashlib
+import shlex
 import shutil
 import subprocess
 import sys
@@ -28,6 +29,23 @@ class PortableReleaseTests(unittest.TestCase):
         expected = json.loads((skill / "assets/routing-evals.json").read_text(encoding="utf-8"))["cases"]
         self.assertEqual(len(records), len(expected))
         self.assertTrue(any(row["expected_skill"] is None for row in records))
+        section = self.run_helper(skill, "read_section.py", ["01", "--section", "Render, Inspect"], base)
+        self.assertEqual(section.returncode, 0, section.stderr)
+        self.assertIn("Render, Inspect, Refine", section.stdout)
+        self.assertNotIn("Composable API & Slot Design", section.stdout)
+        guide = (skill / "references/03-compose-performance-r8-anr.md").read_text(encoding="utf-8")
+        example = next(line.strip() for line in guide.splitlines()
+                       if line.strip().startswith("python ") and "r8_report_guard.py" in line)
+        report = base / "empty report.pb"
+        report.write_bytes(b"")
+        values = {"<skill>": skill, "<report.pb>": report, "<new-directory>": base / "output",
+                  "<android-project>": base}
+        args = shlex.split(example)[1:]
+        for key, value in values.items():
+            args = [item.replace(key, str(value)) for item in args]
+        r8 = subprocess.run([sys.executable, *args], cwd=base, capture_output=True, text=True)
+        self.assertEqual(r8.returncode, 2)
+        self.assertIn("NO_DATA", r8.stderr)
         bootstrap = base / "bootstrap"
         for name in ("gradlew", "gradlew.bat", "gradle/wrapper/gradle-wrapper.jar"):
             p = bootstrap / name
@@ -39,6 +57,11 @@ class PortableReleaseTests(unittest.TestCase):
             prepared = self.run_helper(skill, "prepare_app_eval.py", [case["id"], str(target), "--bootstrap", str(bootstrap)], base)
             self.assertEqual(prepared.returncode, 0, prepared.stderr)
             self.assertTrue((target / "app/src/main/kotlin/dev/androidmaster/eval/EvalScreen.kt").is_file())
+            doctor = self.run_helper(skill, "android_doctor.py", [str(target), "--json"], base)
+            self.assertEqual(doctor.returncode, 0, doctor.stderr)
+            report = json.loads(doctor.stdout)
+            self.assertEqual(report["androidCandidates"][0]["project"], ":app")
+            self.assertFalse(report["wrapper"]["missing"])
             evidence = json.loads((target / "evaluation-evidence.json").read_text(encoding="utf-8"))
             self.assertTrue(all(item["status"] == "not_run" for item in evidence["dimensions"].values()))
         receipt = subprocess.run([sys.executable, str(skill / "assets/evals/check_receipt.py"), "--help"], cwd=base, capture_output=True, text=True)
@@ -94,6 +117,8 @@ class PortableReleaseTests(unittest.TestCase):
             (root / ".git").write_text("gitdir: private host path", encoding="utf-8")
             (root / "__pycache__").mkdir()
             (root / "__pycache__/cache.pyc").write_bytes(b"cache")
+            for private in ("local.properties", "google-services.json", "key.properties", ".env", "upload.JKS", "notes.apk"):
+                (root / private).write_bytes(b"local only")
             (root / "SKILL.md").write_text("skill", encoding="utf-8")
             self.assertEqual([p.name for p in package_release.files(root)], ["SKILL.md"])
 

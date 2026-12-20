@@ -8,6 +8,37 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/android-master/scripts"))
 import prepare_app_eval
+sys.path.insert(0, str(prepare_app_eval.EVALS))
+import check_receipt
+
+
+class ReceiptLayoutTests(unittest.TestCase):
+    def test_uses_fresh_json_artifact_even_when_cli_prints_diagnostics(self):
+        outputs = []
+
+        def command(args):
+            self.assertEqual(args[:3], ["android", "layout", "--device=test"])
+            path = Path(args[3].removeprefix("--output="))
+            self.assertFalse(path.exists())
+            outputs.append(path)
+            path.write_bytes(b'[{"active":true}]')
+            return b"Starting layout service"
+
+        for _ in range(2):
+            self.assertEqual(check_receipt.read_layout(command, "android", "test"), [{"active": True}])
+            self.assertFalse(outputs[-1].exists())
+        self.assertNotEqual(outputs[0], outputs[1])
+
+    def test_fails_closed_on_missing_malformed_oversized_or_nonlist_output(self):
+        for payload, error in ((None, OSError), (b"", ValueError), (b"{}", RuntimeError),
+                               (b" " * 1_000_001, RuntimeError)):
+            def command(args):
+                if payload is not None:
+                    Path(args[3].removeprefix("--output=")).write_bytes(payload)
+                return b"[]"
+
+            with self.subTest(payload_size=len(payload or b"")), self.assertRaises(error):
+                check_receipt.read_layout(command, "android", "test")
 
 
 class AppEvaluationPreparationTests(unittest.TestCase):

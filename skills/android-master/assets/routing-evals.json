@@ -235,6 +235,7 @@
       "prompt": "Use the installed Gravitas workflow to implement offline editing in this Android app, track each acceptance criterion and verify the integrated result",
       "expectSkillActive": true,
       "expectReferences": [
+        "references/08-offline-sync-and-delivery.md",
         "references/07-agentic-workflows-and-companions.md",
         "references/04-kotlin-architecture-and-footguns.md",
         "references/05-testing-debugging-and-verification.md"
@@ -497,6 +498,79 @@
       "expectReferences": [],
       "expectNotLoaded": [
         "references/01-compose-design-and-polish.md"
+      ]
+    },
+    {
+      "id": "android-project-doctor",
+      "kind": "implicit",
+      "prompt": "Inspect my Android project setup and identify the available SDK, Gradle wrapper and first useful check without changing files.",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/00-project-setup-and-build-triage.md"
+      ],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "android-firebase-play-signin",
+      "kind": "implicit",
+      "prompt": "Google sign-in with Firebase Auth works in Android debug but fails for Google Play testers. Check the actual certificate and variant.",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/09-firebase-auth-and-api.md",
+        "references/10-play-release-readiness.md"
+      ],
+      "expectNotLoaded": [
+        "references/03-compose-performance-r8-anr.md"
+      ]
+    },
+    {
+      "id": "android-api-client",
+      "kind": "implicit",
+      "prompt": "Handle a 401 versus a 403 in a Kotlin Android bearer API client without losing a newer session.",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/09-firebase-auth-and-api.md",
+        "references/02-android-security-and-privacy.md"
+      ],
+      "expectNotLoaded": [
+        "references/10-play-release-readiness.md"
+      ]
+    },
+    {
+      "id": "android-play-readiness",
+      "kind": "implicit",
+      "prompt": "Review our Android App Bundle for a Play internal testing release. Check signing, Data safety and upgrade readiness without uploading.",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/10-play-release-readiness.md"
+      ],
+      "expectNotLoaded": [
+        "references/07-agentic-workflows-and-companions.md"
+      ]
+    },
+    {
+      "id": "android-perfetto-frame",
+      "kind": "implicit",
+      "prompt": "Inspect Android Perfetto FrameTimeline data to diagnose jank in a Compose list.",
+      "expectSkillActive": true,
+      "expectReferences": [
+        "references/03-compose-performance-r8-anr.md",
+        "references/06-specialized-android-systems.md"
+      ],
+      "expectNotLoaded": [
+        "references/09-firebase-auth-and-api.md"
+      ]
+    },
+    {
+      "id": "neg-firebase-web",
+      "kind": "out_of_scope",
+      "prompt": "Set up Firebase Auth for my React web app only. No Android app or native SDK is involved.",
+      "expectSkillActive": false,
+      "expectReferences": [],
+      "expectNotLoaded": [
+        "references/09-firebase-auth-and-api.md"
       ]
     }
   ]

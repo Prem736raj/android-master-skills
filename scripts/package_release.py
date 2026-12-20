@@ -34,7 +34,9 @@ def files(root: Path) -> list[Path]:
             if (Path(directory) / name).is_symlink():
                 raise ValueError(f"Symlink is not a release input: {Path(directory) / name}")
         for name in sorted(names):
-            if name not in SKIP and not name.endswith((".pyc", ".pyo", ".tmp", ".bak")):
+            if name.lower() in {"local.properties", "google-services.json", "key.properties", ".env"}:
+                continue
+            if name not in SKIP and not name.lower().endswith((".pyc", ".pyo", ".tmp", ".bak", ".jks", ".keystore", ".apk", ".aab")):
                 result.append(Path(directory) / name)
     return sorted(result)
 
@@ -61,7 +63,8 @@ def validate(root: Path) -> dict:
     for name, expected in VENDOR.items():
         if digest((skill / name).read_bytes()) != expected:
             raise ValueError(f"Upstream artifact bytes changed: {name}")
-    for required in ("SKILL.md", "NOTICE.md", "assets/routing-evals.json", "assets/evals/cases.json"):
+    for required in ("SKILL.md", "NOTICE.md", "assets/routing-evals.json", "assets/evals/cases.json",
+                     "scripts/android_doctor.py", "scripts/read_section.py", "scripts/r8_report_guard.py"):
         if not (skill / required).is_file():
             raise ValueError(f"Incomplete standalone skill: {required}")
     validate_tree(root)

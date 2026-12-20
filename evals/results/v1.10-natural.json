@@ -1,0 +1,107 @@
+[
+  {
+    "prompt": "My Compose form under the Android keyboard hides Submit on a small phone. Diagnose it.",
+    "reads": [],
+    "usage": {
+      "input_tokens": 13470,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 51,
+      "reasoning_output_tokens": 13
+    }
+  },
+  {
+    "prompt": "Our Android release crashes only after shrinking, a method is missing. What would you check?",
+    "reads": [],
+    "usage": {
+      "input_tokens": 13471,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 55,
+      "reasoning_output_tokens": 8
+    }
+  },
+  {
+    "prompt": "How should our Kotlin Android app distinguish saved in Room from accepted by the service? Add tests for the state transitions.",
+    "reads": [
+      "SKILL.md",
+      "04"
+    ],
+    "usage": {
+      "input_tokens": 56152,
+      "cached_input_tokens": 50105,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 237,
+      "reasoning_output_tokens": 15
+    }
+  },
+  {
+    "prompt": "Diagnose why our Google Play internal build fails Firebase login on Android.",
+    "reads": [
+      "SKILL.md",
+      "09",
+      "10"
+    ],
+    "usage": {
+      "input_tokens": 57024,
+      "cached_input_tokens": 50661,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 199,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "prompt": "Help me parse a CSV using only the Python standard library.",
+    "reads": [],
+    "usage": {
+      "input_tokens": 13465,
+      "cached_input_tokens": 8832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 47,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "prompt": "We use Gravitas on a FastAPI project. Review a server-only change.",
+    "reads": [
+      "SKILL.md"
+    ],
+    "usage": {
+      "input_tokens": 41295,
+      "cached_input_tokens": 27084,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 122,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "prompt": "Our Android app has a late offline upload that erases a newer change. Fix it and verify behavior.",
+    "reads": [
+      "SKILL.md",
+      "08",
+      "05"
+    ],
+    "usage": {
+      "input_tokens": 56197,
+      "cached_input_tokens": 46744,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 208,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "prompt": "Review our Play Store Android update before we roll it out.",
+    "reads": [
+      "SKILL.md",
+      "SKILL.md",
+      "10"
+    ],
+    "usage": {
+      "input_tokens": 70619,
+      "cached_input_tokens": 64659,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 239,
+      "reasoning_output_tokens": 0
+    }
+  }
+]

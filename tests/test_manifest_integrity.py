@@ -66,6 +66,11 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
         self.assertGreaterEqual(len(cases), 10)
         self.assertTrue(any(c["expectSkillActive"] for c in cases))
         self.assertTrue(any(not c["expectSkillActive"] for c in cases))
+        required = {p.relative_to(SKILL_DIR).as_posix() for p in (SKILL_DIR / "references").glob("*.md")}
+        covered = {r for c in cases if c["expectSkillActive"] for r in c["expectReferences"]}
+        self.assertEqual(required, covered)
+        offline = next(c for c in cases if c["id"] == "android-gravitas-agentic-feature")
+        self.assertIn("references/08-offline-sync-and-delivery.md", offline["expectReferences"])
         for c in cases:
             for ref in c["expectReferences"] + c.get("expectNotLoaded", []):
                 self.assertTrue((SKILL_DIR / ref).is_file(), f"Missing ref: {ref}")
@@ -129,7 +134,7 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
     def test_skill_links_and_plugin_manifest_consistency(self):
         manifest = json.loads((PLUGIN_ROOT / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "android-master")
-        self.assertEqual(manifest["version"], "1.9.0")
+        self.assertEqual(manifest["version"], "1.10.0")
         self.assertIsInstance(manifest["author"], dict)
         self.assertTrue((PLUGIN_ROOT / manifest["logo"]).is_file())
         skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")

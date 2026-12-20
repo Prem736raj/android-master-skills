@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: Apply to Android, Jetpack Compose, Android-targeted KMP, or Android Gradle Plugin tasks.
+description: Apply to Android, Jetpack Compose, Android-targeted KMP, Android Firebase clients, Play releases or Android Gradle Plugin tasks. Skip non-Android work and prose-only summaries.
 ---
 
 1. Load the `android-master` skill for Android app, Jetpack Compose, Android-targeted KMP, or Android Gradle Plugin tasks (skip pure JVM/server Kotlin or non-Android KMP targets).

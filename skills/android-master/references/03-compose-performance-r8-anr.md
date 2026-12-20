@@ -26,7 +26,7 @@ Reading `State.value` invalidates the active phase and downstream phases. Push h
 - **NOT a Backwards Write (`Write -> Read`)**: Initializing `var x by remember { mutableStateOf(...) }; x = newVal` before any read is redundant state wrapping—replace with plain `val` or direct phase read.
 
 ### Coordinates & Visibility (Replace `onGloballyPositioned`)
-- Viewport/impression tracking → `Modifier.onVisibilityChanged(minFractionVisible, minDurationMs)` (`Compose UI 1.9+`, prefer `1.9.2+`).
+- Viewport/impression tracking → [`Modifier.onVisibilityChanged`](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/onVisibilityChanged.modifier) (Compose UI 1.9+, prefer 1.9.2+). Choose thresholds for the product. For example, with a `(Boolean) -> Unit` callback use `Modifier.onVisibilityChanged(minDurationMs = 500L, minFractionVisible = 0.5f) { visible -> onVisibility(visible) }`.
 - Dimensions only → `Modifier.onSizeChanged`; parent placement → `Modifier.onPlaced`; throttled bounds → `Modifier.onLayoutRectChanged(throttleMillis, debounceMillis)`.
 - Tap popups → `Modifier.pointerInput` (`detectTapGestures { offset -> ... }`); inside `Modifier.Node` → `requireLayoutCoordinates()`.
 
@@ -67,7 +67,14 @@ Reading `State.value` invalidates the active phase and downstream phases. Push h
   - Global `-dont*` flags in library consumer rules are ignored/stripped (and fail library publishing under `android.r8.globalOptionsInConsumerRules.disallowed=true`).
   - Remove blanket `-keep class androidx.compose.**`, `-keep class kotlin.Metadata`, `-dont*`, and negated rules. Inspect each library rule's origin and runtime reflection usage before deleting project rules—confirm equivalent consumer/generated rules exist (e.g., Gson `>= 2.11` `@SerializedName`, Retrofit `>= 2.10`, Coroutines `>= 1.7`, Room `_Impl`), and verify the minified release APK with targeted runtime smoke tests.
   - **AGP 9 Migration Scope**: Check module plugin type, built-in Kotlin mode, convention plugins, and KMP vs pure-Android paths before editing Gradle files (`com.android.kotlin.multiplatform.library` + `androidHostTest`/`androidDeviceTest`/`consumerProguardFiles` for KMP libs; `kotlinx.collections.immutable` 0.5.x compiler-driven renames).
-- **Running `r8-analyzer` (`scripts/`)**: Run `./gradlew :app:analyzeReleaseR8Config` (substitute actual module/variant). Inspect the HTML report if emitted, or for `.pb` output install `scripts/requirements-r8.txt` in an isolated venv and run `scripts/r8_report_guard.py <pb-or-json> --out-dir <unique-temp-dir> --project-root "$PROJECT_ROOT"` from `$PROJECT_ROOT` (`r8_report_guard.py` rejects 0-byte/empty reports as `NO_DATA` before delegating to the unmodified upstream scripts; verify real source ownership before editing since `in_app_files` is only heuristic and never edit Gradle caches). On AGP `< 9.3`, prefer an isolated worktree or explicitly scoped reversible edit if temporarily pinning R8 `>= 9.4.34` in `settings.gradle(.kts)`, append `-Dcom.android.tools.r8.dumpkeepradiustodirectory=...` **without** replacing existing JVM memory/encoding flags in `org.gradle.jvmargs`, verify report freshness, and restore only your own edit afterward.
+- **Running `r8-analyzer` (`scripts/`)**: Run `./gradlew :app:analyzeReleaseR8Config` (substitute actual module/variant). Inspect the HTML report if emitted, or for `.pb` output use the installed skill's absolute path. In an isolated virtual environment, substitute the three input paths and a fresh output path. These commands work from a separate Android project directory.
+
+  ```text
+  python -m pip install -r "<skill>/scripts/requirements-r8.txt"
+  python "<skill>/scripts/r8_report_guard.py" "<report.pb>" --out-dir "<new-directory>" --project-root "<android-project>"
+  ```
+
+  JSON reports also work (`r8_report_guard.py` rejects 0-byte/empty reports as `NO_DATA` before delegating to the unmodified upstream scripts; verify real source ownership before editing since `in_app_files` is only heuristic and never edit Gradle caches). On AGP `< 9.3`, prefer an isolated worktree or explicitly scoped reversible edit if temporarily pinning R8 `>= 9.4.34` in `settings.gradle(.kts)`, append `-Dcom.android.tools.r8.dumpkeepradiustodirectory=...` **without** replacing existing JVM memory/encoding flags in `org.gradle.jvmargs`, verify report freshness, and restore only your own edit afterward.
 
 ---
 

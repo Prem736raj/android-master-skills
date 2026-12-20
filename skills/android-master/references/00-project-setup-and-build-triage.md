@@ -8,6 +8,22 @@ Verify resolved dependencies and toolchain constraints first so code matches wha
 
 ## 1. Version & Compatibility Triage (Check First)
 
+### Read-only project diagnostics
+
+When the module, wrapper or SDK is unclear, run the bundled [Android doctor](../scripts/android_doctor.py) from a trusted Python 3.10+ installation. Replace the two paths below. Use the Gradle root containing settings, even when the affected module is deeper.
+
+```text
+python -I "/path/to/android-master/scripts/android_doctor.py" "/path/to/project" --json
+```
+
+Omit `--json` for a short summary. The report identifies missing wrapper files, declared Gradle, plugin and Compose BOM versions, candidate Android modules and SDK levels. It checks tool file presence on absolute PATH entries and in JAVA_HOME, ANDROID_HOME, ANDROID_SDK_ROOT or the conventional SDK location. It never runs project code, launches a tool, installs packages, reads local.properties or prints distribution URLs. Module names appear in reports, so review them before sharing.
+
+Exit 0 means an inventory was produced. Exit 2 indicates an input problem such as a missing Gradle root, unsupported module path, linked input, unreadable file or exceeding 256 KiB per text input or 128 included modules. Use a stationary checkout. Static matching covers conventional Kotlin and Groovy scripts, literal includes, Kotlin plugin shorthand and simple one-line `libs.versions.toml` aliases. A missing version means it could not be identified statically. Custom paths, expressions, convention plugins, local SDK overrides and flavors require manual confirmation.
+
+Check the wrapper and build logic before executing them. For example, if the report suggests `:feature:feed:tasks --all`, use that module's task list to identify the actual variant. Choose its compile task for API errors, its focused test for a regression or its lint task for a lint failure. Tool files and declared versions alone cannot establish resolution, compatibility or runtime behavior.
+
+### Resolve dependencies for the affected variant
+
 1. Read `gradle/libs.versions.toml` (or `build.gradle.kts`) and `gradle.properties`, or query the resolved dependency graph:
    ```bash
    ./gradlew :app:dependencyInsight --dependency androidx.compose.runtime --configuration debugRuntimeClasspath

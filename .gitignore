@@ -8,3 +8,16 @@ venv/
 *.bak
 .DS_Store
 Thumbs.db
+
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+key.properties
+google-services.json
+*.jks
+*.keystore
+*.apk
+*.aab
+.env

@@ -8,10 +8,26 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 PACKAGE = "dev.androidmaster.eval"
 STATES = {"seed": "Receipt unavailable", "fixed": "Receipt: USD 12.50"}
+
+
+def read_layout(command, android: str, serial: str) -> list:
+    """Separate diagnostic output from UI data and never reuse a previous observation."""
+    with tempfile.TemporaryDirectory(prefix="receipt-layout-") as folder:
+        path = Path(folder) / "layout.json"
+        command([android, "layout", "--device=" + serial, "--output=" + str(path)])
+        with path.open("rb") as stream:
+            data = stream.read(1_000_001)
+    if len(data) > 1_000_000:
+        raise RuntimeError("Unexpectedly large fixture UI hierarchy")
+    windows = json.loads(data)
+    if not isinstance(windows, list):
+        raise RuntimeError("Unsupported Android CLI layout output; inspect current help")
+    return windows
 
 
 def main() -> int:
@@ -33,12 +49,7 @@ def main() -> int:
         return command([args.adb, "-s", args.serial, *items])
 
     def tree():
-        data = command([args.android, "layout", "--device=" + args.serial])
-        if len(data) > 1_000_000:
-            raise RuntimeError("Unexpectedly large fixture UI hierarchy")
-        windows = json.loads(data)
-        if not isinstance(windows, list):
-            raise RuntimeError("Unsupported Android CLI layout output; inspect current help")
+        windows = read_layout(command, args.android, args.serial)
 
         def flatten(node):
             yield node

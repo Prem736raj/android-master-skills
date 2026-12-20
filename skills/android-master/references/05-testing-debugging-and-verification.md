@@ -154,3 +154,5 @@ The [skill evaluation approach](https://github.com/anthropics/skills/blob/c82f95
 
 For the matching new scope, use the [design/first-use cases](../assets/evals/design-workflow-cases.md) or [offline/delivery cases](../assets/evals/offline-workflow-cases.md). Do not load all catalogs for an ordinary app edit; these are manual evaluation inputs, not extra cases executable by `prepare_app_eval.py`.
 
+
+For authentication, API and Play guide maintenance, use [integration and release scenarios](../assets/evals/integration-release-cases.md). These exercises require no account changes or publishing.

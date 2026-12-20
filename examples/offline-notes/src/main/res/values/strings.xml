@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Offline notes</string>
+    <string name="hint">Local demo · Delivery uses a simulator</string>
+    <string name="draft">New revision</string>
+    <string name="save">Save on device</string>
+    <string name="saved">Last saved</string>
+    <string name="pending">Saved on this device</string>
+    <string name="delivered">Confirmed by simulator</string>
+    <string name="empty">Save a revision to try delivery.</string>
+    <string name="retry">Deliver next</string>
+    <string name="drop">Simulate lost reply</string>
+    <string name="lost">Reply lost. Tap Deliver next to retry the same revision.</string>
+    <string name="confirmed">Simulator confirmed the oldest pending revision.</string>
+    <string name="failure">Could not access local storage. Try again.</string>
+    <string name="queue">Waiting for confirmation · %1$d</string>
+</resources>
