@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 import unittest
+from urllib.parse import urlsplit
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = PLUGIN_ROOT / "skills" / "android-master"
@@ -88,9 +89,11 @@ class ManifestAndArtifactIntegrityTests(unittest.TestCase):
 
     def test_source_pins_are_complete_sha1_commit_identifiers(self):
         provenance = (PLUGIN_ROOT / "UPSTREAM-SOURCES.md").read_text(encoding="utf-8")
-        rows = [line for line in provenance.splitlines() if line.startswith("| `") and "github.com" in line]
+        rows = [line for line in provenance.splitlines() if line.startswith("| `") and line.count("|") >= 5]
         self.assertEqual(len(rows), 13)
         for row in rows:
+            upstream = urlsplit(row.split("|")[2].strip(" `"))
+            self.assertEqual((upstream.scheme, upstream.netloc), ("https", "github.com"))
             source, commit = row.split("|")[1], row.split("|")[3].strip(" `")
             self.assertRegex(commit, r"^[0-9a-f]{40}$", source)
 

@@ -1,6 +1,23 @@
 # Android Master Skills (`android-master`)
 
-An Android engineering plugin and skill bundle for **Antigravity** and compatible coding agents, covering **Kotlin**, **Jetpack Compose**, **Material 3**, **AndroidX**, **AGP 9+**, **R8**, and **Android-targeted KMP**.
+<!-- project-tour -->
+![Android Master Skills · Python · Kotlin · GitHub Actions](docs/showcase/header.svg)
+
+Give a coding agent a repeatable way to check an Android project before proposing changes.
+
+[Releases](https://github.com/Prem736raj/android-master-skills/releases) · [Package checks](https://github.com/Prem736raj/android-master-skills/blob/main/.github/workflows/ci.yml) · [Portfolio](https://prem736raj.github.io/#android-master-skills) · [Report a security concern](SECURITY.md)
+
+## Try it
+
+Start with a disposable sample project. Ask the agent to identify the Android modules and build variants, then run a targeted verification task. Review the diff before accepting changes.
+
+## How it works
+
+**Project context → relevant skill guidance → local checks → evidence for review**
+
+The development branch and published builds have separate lifecycles. CI exercises the tooling and checks the release packages.
+
+<!-- /project-tour -->
 
 Android Master steers an AI coding agent through deliberate UI/UX design, grounded API resolution, clean architecture, security hardening, measured performance, and evidence-backed verification. It does **not** generate or certify an app on its own — design intent, inspected UI renders, and executed checks make claims reviewable.
 
@@ -22,6 +39,9 @@ Open your Android project in a skill-compatible coding agent. Start with one out
 | Diagnose Google sign-in | Use android-master to compare the debug and Play signers for this Firebase variant. Explain any mismatch without displaying credentials. |
 | Prepare for Play | Use android-master to review this bundle for internal testing. List blockers and draft release notes. Leave Play Console unchanged. |
 
+<details>
+<summary>Development and release notes</summary>
+
 ## What's new in v1.10.0
 
 - [Android doctor](skills/android-master/references/00-project-setup-and-build-triage.md#read-only-project-diagnostics) inspects conventional projects, wrapper files, declared versions and local SDK availability without running build scripts.
@@ -42,6 +62,8 @@ Open your Android project in a skill-compatible coding agent. Start with one out
 [Full version history](#release-history) · [v1.8.0 release and downloads](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) · [Passing v1.8.0 CI run](https://github.com/Prem736raj/android-master-skills/actions/runs/47006509669)
 
 These changes improve the agent's workflow; they do not guarantee an app's visual quality, security or correctness. Render inspection and checks in the app's own environment remain necessary.
+
+</details>
 
 ## Quick start
 
