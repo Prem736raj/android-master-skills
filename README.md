@@ -27,7 +27,7 @@ Android Master steers an AI coding agent through deliberate UI/UX design, ground
 
 ## Start here
 
-**v1.10.0 is a development candidate on main.** For these features, use the [Git installation](#how-to-download--install) or copy [the skill folder](skills/android-master) from main. The [published v1.8.0 ZIPs](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) predate these additions.
+**[Try v1.10.0 RC 1](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.10.0-rc.1)** for Android doctor and the offline example. The [stable release](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) remains v1.8.0. See the [installation guide](#how-to-download--install) for setup.
 
 Open your Android project in a skill-compatible coding agent. Start with one outcome. If the agent does not select the skill automatically, include `Use android-master` in your request.
 
@@ -79,8 +79,8 @@ Then ask: **Use android-master to build or improve this Android feature.** For m
 
 | Version | Release Date | Release Notes & Tag | Direct Download |
 | :--- | :--- | :--- | :--- |
-| **v1.10.0 candidate** *(Unreleased)* | — | [Candidate changes](#whats-new-in-v1100) | Build locally with `scripts/package_release.py`; no published assets yet |
-| **v1.8.0** *(Latest published)* | **2026-12-03** | [Release v1.8.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) | [Plugin ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-plugin.zip) · [Standalone ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-standalone.zip) |
+| **v1.10.0 RC 1** *(Pre-release)* | 2026-12-20 | [Release notes and checksums](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.10.0-rc.1) | [Plugin ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.10.0-rc.1/android-master-v1.10.0-plugin.zip) · [Standalone ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.10.0-rc.1/android-master-v1.10.0-standalone.zip) |
+| **v1.8.0** *(Latest stable)* | **2026-12-03** | [Release v1.8.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.8.0) | [Plugin ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-plugin.zip) · [Standalone ZIP](https://github.com/Prem736raj/android-master-skills/releases/download/v1.8.0/android-master-v1.8.0-standalone.zip) |
 | **v1.7.0** | **2026-12-02** | [Release v1.7.0](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.7.0) | [v1.7.0 Source ZIP](https://github.com/Prem736raj/android-master-skills/archive/refs/tags/v1.7.0.zip) |
 | **v1.6.0** | **2026-12-02** | [v1.6.0 Maintenance Notes](#v160-changes--2026-12-02) | — |
 | **`main` branch** | Updated continuously | [Prem736raj/android-master-skills](https://github.com/Prem736raj/android-master-skills) | [main.zip](https://github.com/Prem736raj/android-master-skills/archive/refs/heads/main.zip) |
@@ -272,8 +272,8 @@ To avoid flooding the model's context window, `SKILL.md` stays compact and instr
 | **04** | [`04-kotlin-architecture-and-footguns.md`](skills/android-master/references/04-kotlin-architecture-and-footguns.md) | Kotlin APIs & value classes, structured concurrency & Flow, pragmatic Android/KMP architecture, Room/SQLite migrations & Gradle traps |
 | **05** | [`05-testing-debugging-and-verification.md`](skills/android-master/references/05-testing-debugging-and-verification.md) | Vertical-slice TDD, 4-tier fakes matrix, Compose v2 test APIs, accessibility & screenshot tests, root-cause tracing, 3-strike escalation, helper script contracts |
 | **06** | [`06-specialized-android-systems.md`](skills/android-master/references/06-specialized-android-systems.md) | On-demand subsystems only: AGSL shaders (API 33+), JNI/NDK, Passkeys & Restore Credentials, WorkManager/FGS/Media3, Glance AppWidgets, Perfetto SQL, **16 KB page-size compatibility** |
-| **07** *(unreleased)* | [`07-agentic-workflows-and-companions.md`](skills/android-master/references/07-agentic-workflows-and-companions.md) | Multi-step Android work, optional Gravitas/specialists, delegation ownership, integrated verification and recovery; skip for small self-contained edits |
-| **08** *(unreleased)* | [`08-offline-sync-and-delivery.md`](skills/android-master/references/08-offline-sync-and-delivery.md) | Offline user contracts, durable intent, recoverable scheduling, retries, conflicts, account/version isolation and upgrade/recovery checks |
+| **07** *(preview)* | [`07-agentic-workflows-and-companions.md`](skills/android-master/references/07-agentic-workflows-and-companions.md) | Multi-step Android work, optional Gravitas/specialists, delegation ownership, integrated verification and recovery; skip for small self-contained edits |
+| **08** *(preview)* | [`08-offline-sync-and-delivery.md`](skills/android-master/references/08-offline-sync-and-delivery.md) | Offline user contracts, durable intent, recoverable scheduling, retries, conflicts, account/version isolation and upgrade/recovery checks |
 
 ---
 
@@ -382,7 +382,7 @@ android-master/
 
 ### v1.10.0 candidate
 
-See [the current changes](#whats-new-in-v1100). Preview packages are local builds. No separate v1.9.0 release was published.
+See [the current changes](#whats-new-in-v1100). The [first release candidate](https://github.com/Prem736raj/android-master-skills/releases/tag/v1.10.0-rc.1) packages the 1.10.0 manifest from commit 7c622a0. Both ZIPs passed integrity checks. No separate v1.9.0 release was published.
 
 ### v1.9.0 development notes
 
