@@ -1,23 +1,8 @@
 # Android Master Skills (`android-master`)
 
-<!-- project-tour -->
-![Android Master Skills · Python · Kotlin · GitHub Actions](docs/showcase/header.svg)
+This repository contains an Android-specific skill bundle, project checks and examples for coding agents. It helps inspect the local Android setup and verify changes rather than assuming generated code works.
 
-Give a coding agent a repeatable way to check an Android project before proposing changes.
-
-[Releases](https://github.com/Prem736raj/android-master-skills/releases) · [Package checks](https://github.com/Prem736raj/android-master-skills/blob/main/.github/workflows/ci.yml) · [Portfolio](https://prem736raj.github.io/#android-master-skills) · [Report a security concern](SECURITY.md)
-
-## Try it
-
-Start with a disposable sample project. Ask the agent to identify the Android modules and build variants, then run a targeted verification task. Review the diff before accepting changes.
-
-## How it works
-
-**Project context → relevant skill guidance → local checks → evidence for review**
-
-The development branch and published builds have separate lifecycles. CI exercises the tooling and checks the release packages.
-
-<!-- /project-tour -->
+[Releases](https://github.com/Prem736raj/android-master-skills/releases) · [CI package checks](.github/workflows/ci.yml) · [Security](SECURITY.md)
 
 Android Master steers an AI coding agent through deliberate UI/UX design, grounded API resolution, clean architecture, security hardening, measured performance, and evidence-backed verification. It does **not** generate or certify an app on its own — design intent, inspected UI renders, and executed checks make claims reviewable.
 
